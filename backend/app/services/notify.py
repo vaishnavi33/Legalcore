@@ -159,8 +159,12 @@ def _now_ist() -> str:
     return datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST")
 
 
-def _post_webhook(url: str, subject: str, body: str, reply_to: str, attachments: list[tuple[str, str, bytes]]) -> tuple[str, str]:
+def _post_webhook(
+    url: str, subject: str, body: str, reply_to: str, attachments: list[tuple[str, str, bytes]], sheet: str, fields: dict
+) -> tuple[str, str]:
     payload = {
+        "sheet": sheet,
+        "fields": fields,
         "subject": subject,
         "body": body,
         "replyTo": reply_to,
@@ -181,14 +185,23 @@ def _owner_alerts_on() -> bool:
 
 
 def owner_email(
-    db: Session, subject: str, body: str, *, request: LegalRequest | None = None, reply_to: str = "", attachments=None
+    db: Session,
+    subject: str,
+    body: str,
+    *,
+    request: LegalRequest | None = None,
+    reply_to: str = "",
+    attachments=None,
+    sheet: str = "Forms",
+    fields: dict | None = None,
 ) -> list[Notification]:
-    """Email the owner: through the Google Apps Script web app when OWNER_ALERT_WEBHOOK is set, otherwise by SMTP to
-    every address in OWNER_ALERT_EMAILS. Does nothing when neither is set."""
+    """Tell the owner about a form. With OWNER_ALERT_WEBHOOK set, the Google Apps Script saves `fields` as a row in the
+    `sheet` tab of their Google Sheet (files go to Google Drive; email is optional there). Otherwise, emails every
+    address in OWNER_ALERT_EMAILS by SMTP. Does nothing when neither is set."""
     hook = get_settings().owner_alert_webhook
     if hook:
-        status, error = _post_webhook(hook, subject, body, reply_to, attachments or [])
-        n = Notification(channel="email", recipient="owner (Google Apps Script)", subject=subject, body=body, status=status, error=error,
+        status, error = _post_webhook(hook, subject, body, reply_to, attachments or [], sheet, fields or {"Details": body})
+        n = Notification(channel="email", recipient="owner (Google Sheet)", subject=subject, body=body, status=status, error=error,
                          request_id=request.id if request else None)
         db.add(n)
         return [n]
@@ -205,7 +218,32 @@ def notify_owner(db: Session, req: LegalRequest, service_name: str) -> list[Noti
     attachments = _attachments(req.documents)
     who = req.organisation or req.contact_name
     subject = f"New request {req.request_number}: {service_name} from {who}"
-    return owner_email(db, subject, owner_alert_body(req, service_name, bool(attachments)), request=req, reply_to=req.contact_email, attachments=attachments)
+    fields = {
+        "Received": _now_ist(),
+        "Reference": req.request_number,
+        "Request from": AUDIENCE_LABELS.get(req.audience.value, req.audience.value),
+        "Service": service_name,
+        "Other service described": req.service_other,
+        "Topic": req.topic,
+        "Needed by": req.needed_by.strftime("%d %b %Y") if req.needed_by else "",
+        "Name": req.contact_name,
+        "Phone": req.contact_phone,
+        "Email": req.contact_email,
+        "Preferred contact": req.preferred_contact,
+        "Business / organisation": req.organisation,
+        "Signed-in account": "yes" if req.user_id else "no (guest)",
+        "Enrolment number (not verified)": req.enrolment_number,
+        "Court": req.court,
+        "Case number": req.case_number,
+        "Opposite party": req.opposite_party,
+        "Message": req.message,
+        "File names": ", ".join(d.filename for d in req.documents),
+        "Status": "New",
+    }
+    return owner_email(
+        db, subject, owner_alert_body(req, service_name, bool(attachments)), request=req, reply_to=req.contact_email,
+        attachments=attachments, sheet="Requests", fields=fields,
+    )
 
 
 def notify_owner_followup(db: Session, req: LegalRequest, author: str, message: str, docs) -> list[Notification]:
@@ -223,14 +261,24 @@ def notify_owner_followup(db: Session, req: LegalRequest, author: str, message: 
     if message:
         body += f"\nMessage\n{message}\n"
     body += _files_text(docs, bool(attachments)) + _admin_link(req.request_number)
-    return owner_email(db, subject, body, request=req, reply_to=req.contact_email, attachments=attachments)
+    fields = {
+        "Received": _now_ist(),
+        "Reference": req.request_number,
+        "From": author or req.contact_name,
+        "Phone": req.contact_phone,
+        "Email": req.contact_email,
+        "Message": message,
+        "File names": ", ".join(d.filename for d in docs),
+    }
+    return owner_email(db, subject, body, request=req, reply_to=req.contact_email, attachments=attachments, sheet="Follow-ups", fields=fields)
 
 
 def notify_owner_registration(db: Session, name: str, mobile: str, email: str | None) -> list[Notification]:
     """Someone created an account on the website."""
     body = "A new account was created on the website.\n\n"
     body += _line("Registered", _now_ist()) + _line("Name", name) + _line("Mobile", mobile) + _line("Email", email or "")
-    return owner_email(db, f"New account: {name}", body, reply_to=email or "")
+    fields = {"Registered": _now_ist(), "Name": name, "Mobile": mobile, "Email": email or ""}
+    return owner_email(db, f"New account: {name}", body, reply_to=email or "", sheet="Registrations", fields=fields)
 
 
 def delivered(ns: list[Notification]) -> list[str]:

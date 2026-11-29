@@ -143,5 +143,10 @@ def test_owner_alert_through_google_apps_script(api, monkeypatch):
         [p] = got
         assert r.json()["request_number"] in p["subject"] and "Test Person" in p["body"]
         assert p["replyTo"] == "client@example.com" and p["attachments"][0]["name"] == "lease.pdf"
+        assert p["sheet"] == "Requests" and p["fields"]["Name"] == "Test Person" and p["fields"]["Email"] == "client@example.com"
+        got.clear()
+        api.post("/api/v1/auth/register", json={"name": "Anita Rao", "mobile": "9876511111", "password": "secret123"})
+        assert got[0]["sheet"] == "Registrations" and got[0]["fields"]["Name"] == "Anita Rao"
+        assert "secret123" not in json.dumps(got[0])
     finally:
         srv.shutdown()
