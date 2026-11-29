@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NAV } from "@/lib/nav";
-import { SITE, telHref } from "@/lib/site";
+import { SITE, telHref, waHref } from "@/lib/site";
 import { Logo } from "./Icons";
 
 export default function Footer() {
@@ -39,6 +39,11 @@ export default function Footer() {
             <Link href="/track-request">Track Request</Link>
             <Link href="/contact">Contact Us</Link>
             {SITE.phone && <a href={telHref(SITE.phone)}>Call {SITE.phone}</a>}
+            {SITE.whatsapp && (
+              <a href={waHref(SITE.whatsapp)} target="_blank" rel="noopener noreferrer">
+                WhatsApp us
+              </a>
+            )}
             {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
           </div>
           <div>

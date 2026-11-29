@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BranchTiles, Crumbs } from "@/components/Blocks";
-import { SITE, telHref } from "@/lib/site";
+import { SITE, telHref, waHref } from "@/lib/site";
 
 export const metadata = { title: "Contact Us" };
 
@@ -45,7 +45,7 @@ export default function Contact() {
           </div>
           <div className="card">
             <span className="label">WhatsApp</span>
-            <V v={SITE.whatsapp} />
+            <V v={SITE.whatsapp} href={SITE.whatsapp ? waHref(SITE.whatsapp) : undefined} />
           </div>
         </div>
         <p className="wrap note" style={{ marginTop: 14 }}>
