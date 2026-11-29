@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BranchTiles, Crumbs } from "@/components/Blocks";
-import { SITE } from "@/lib/site";
+import { SITE, telHref } from "@/lib/site";
 
 export const metadata = { title: "Contact Us" };
 
@@ -36,7 +36,7 @@ export default function Contact() {
         <div className="wrap grid">
           <div className="card">
             <span className="label">Phone</span>
-            <V v={SITE.phone} href={SITE.phone ? `tel:${SITE.phone.replace(/\s/g, "")}` : undefined} />
+            <V v={SITE.phone} href={SITE.phone ? telHref(SITE.phone) : undefined} />
             {SITE.hours && <span className="note">{SITE.hours}</span>}
           </div>
           <div className="card">
