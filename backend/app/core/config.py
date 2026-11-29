@@ -35,6 +35,15 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from: str = ""
     smtp_starttls: bool = True
+    # Who gets an email with the full details of every new request. Comma-separated, e.g. "owner@example.com,office@example.com".
+    owner_alert_emails: str = ""
+    # Attach the customer's uploaded files to the owner alert while their total stays under this size (0 = never attach).
+    owner_alert_attach_mb: int = 15
+    # Alternative to SMTP: a Google Apps Script web app URL (ends in /exec) that emails the owner from their own Gmail
+    # and logs each form in a Google Sheet. When set, owner alerts go there and OWNER_ALERT_EMAILS/SMTP are not needed.
+    owner_alert_webhook: str = ""
+    # Public address of the website, used for the "open in admin" link in owner alerts, e.g. https://legalcore.in
+    public_site_url: str = ""
     sms_provider: str = ""  # not yet integrated; reserved for an Indian SMS gateway (DLT-registered templates)
     whatsapp_provider: str = ""  # not yet integrated; reserved for WhatsApp Business API
     otp_minutes: int = 10
@@ -44,7 +53,7 @@ class Settings(BaseSettings):
     # First super admin, created by `python -m app.seed` if no admin exists yet.
     admin_email: str = "admin@legalcore.in"
     admin_password: str = ""
-    admin_name: str = "Legal Core Admin"
+    admin_name: str = "Legal Core Solutions Admin"
 
     # Simple in-process rate limits (per client IP). Use a shared store such as Redis when running several API instances.
     rate_limit_login_per_min: int = 10
@@ -64,6 +73,10 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
+
+    @property
+    def owner_alert_list(self) -> list[str]:
+        return [e.strip() for e in self.owner_alert_emails.split(",") if e.strip()]
 
     @property
     def email_configured(self) -> bool:

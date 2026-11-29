@@ -42,6 +42,17 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
+      # Email for new-request alerts (see .env.example). Set these privately in the Render dashboard.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: OWNER_ALERT_EMAILS
+        sync: false
 
   - type: web
     name: legalcore-web-vaishnavi33
