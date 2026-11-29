@@ -6,7 +6,7 @@ export const SITE = {
   whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "",
   hours: process.env.NEXT_PUBLIC_CONTACT_HOURS || "",
   grievanceOfficer: process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER || "",
-  grievanceEmail: process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL || "",
+  grievanceEmail: process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL || "legalcoresolutions8@gmail.com",
 };
 
 // Digits only, for tel: links.
