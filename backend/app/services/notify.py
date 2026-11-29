@@ -1,7 +1,10 @@
 """Notifications. Each attempt is stored with its true result. When a provider is not configured the attempt is
 recorded as `not_configured`; it is never reported to anyone as sent."""
 
+import base64
+import json
 import smtplib
+import urllib.request
 from datetime import UTC, timedelta, timezone
 from email.message import EmailMessage
 
@@ -156,10 +159,39 @@ def _now_ist() -> str:
     return datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST")
 
 
+def _post_webhook(url: str, subject: str, body: str, reply_to: str, attachments: list[tuple[str, str, bytes]]) -> tuple[str, str]:
+    payload = {
+        "subject": subject,
+        "body": body,
+        "replyTo": reply_to,
+        "attachments": [{"name": n, "type": t or "application/octet-stream", "data": base64.b64encode(d).decode()} for n, t, d in attachments],
+    }
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            text = r.read(500).decode(errors="replace").strip()
+        return ("sent", "") if text.startswith("ok") else ("failed", text[:300] or "No reply from the script")
+    except OSError as e:
+        return "failed", str(e)[:300]
+
+
+def _owner_alerts_on() -> bool:
+    s = get_settings()
+    return bool(s.owner_alert_webhook or s.owner_alert_list)
+
+
 def owner_email(
     db: Session, subject: str, body: str, *, request: LegalRequest | None = None, reply_to: str = "", attachments=None
 ) -> list[Notification]:
-    """Send one email to every address in OWNER_ALERT_EMAILS. Does nothing when it is empty."""
+    """Email the owner: through the Google Apps Script web app when OWNER_ALERT_WEBHOOK is set, otherwise by SMTP to
+    every address in OWNER_ALERT_EMAILS. Does nothing when neither is set."""
+    hook = get_settings().owner_alert_webhook
+    if hook:
+        status, error = _post_webhook(hook, subject, body, reply_to, attachments or [])
+        n = Notification(channel="email", recipient="owner (Google Apps Script)", subject=subject, body=body, status=status, error=error,
+                         request_id=request.id if request else None)
+        db.add(n)
+        return [n]
     return [
         send(db, "email", to, subject, body, request=request, reply_to=reply_to, attachments=attachments)
         for to in get_settings().owner_alert_list
@@ -168,7 +200,7 @@ def owner_email(
 
 def notify_owner(db: Session, req: LegalRequest, service_name: str) -> list[Notification]:
     """A new request from any form on the website (lawyers, individuals, businesses, general request form)."""
-    if not get_settings().owner_alert_list:
+    if not _owner_alerts_on():
         return []
     attachments = _attachments(req.documents)
     who = req.organisation or req.contact_name
@@ -178,7 +210,7 @@ def notify_owner(db: Session, req: LegalRequest, service_name: str) -> list[Noti
 
 def notify_owner_followup(db: Session, req: LegalRequest, author: str, message: str, docs) -> list[Notification]:
     """The customer added a message or files to a request they already sent."""
-    if not get_settings().owner_alert_list:
+    if not _owner_alerts_on():
         return []
     attachments = _attachments(docs)
     what = "message" if message and not docs else "files" if not message else "message and files"

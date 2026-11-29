@@ -114,3 +114,34 @@ def test_owner_gets_customer_followup_not_staff_notes(make_api, smtp, monkeypatc
     a.allocate(num)
     a.post(url + "/notes", data={"body": "Thanks, received."})
     assert _owner(SENT) == []
+
+
+def test_owner_alert_through_google_apps_script(api, monkeypatch):
+    """With OWNER_ALERT_WEBHOOK set, alerts go to the owner's Apps Script and no SMTP settings are needed."""
+    import json
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    got = []
+
+    class H(BaseHTTPRequestHandler):
+        def do_POST(self):
+            got.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        monkeypatch.setattr(get_settings(), "owner_alert_webhook", f"http://127.0.0.1:{srv.server_port}/exec")
+        r = api.create(files=[("files", ("lease.pdf", PDF, "application/pdf"))], email="client@example.com")
+        assert r.status_code == 201
+        [p] = got
+        assert r.json()["request_number"] in p["subject"] and "Test Person" in p["body"]
+        assert p["replyTo"] == "client@example.com" and p["attachments"][0]["name"] == "lease.pdf"
+    finally:
+        srv.shutdown()
