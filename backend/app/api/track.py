@@ -164,6 +164,7 @@ async def upload(request: Request, db: DB, files: Annotated[list[UploadFile], Fi
     if not added:
         raise HTTPException(422, "Please choose at least one file.")
     audit(db, None, "request.guest_upload", "request", r.request_number, client_ip(request), files=len(added))
+    notify.notify_owner_followup(db, r, r.contact_name, "", added)
     db.commit()
     db.refresh(r)
     return track_out(r, x_track_token or "")

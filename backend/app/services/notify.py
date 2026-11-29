@@ -95,7 +95,6 @@ def _line(label: str, value) -> str:
 
 
 def owner_alert_body(req: LegalRequest, service_name: str, attached: bool) -> str:
-    s = get_settings()
     ist = req.created_at.astimezone(IST) if req.created_at.tzinfo else req.created_at.replace(tzinfo=UTC).astimezone(IST)
     out = "A new request was sent on the website.\n\n"
     out += _line("Reference", req.request_number)
@@ -119,40 +118,87 @@ def owner_alert_body(req: LegalRequest, service_name: str, attached: bool) -> st
         out += _line("Case number", req.case_number)
         out += _line("Opposite party", req.opposite_party)
     out += f"\nMessage\n{req.message}\n"
-    if req.documents:
-        out += f"\nFiles ({len(req.documents)}){' - attached to this email' if attached else ''}\n"
-        for d in req.documents:
-            out += f"- {d.filename} ({max(1, round(d.size / 1024))} KB)\n"
-    if s.public_site_url:
-        out += f"\nOpen in admin: {s.public_site_url.rstrip('/')}/dashboard/requests/{req.request_number}\n"
+    out += _files_text(req.documents, attached) + _admin_link(req.request_number)
     if req.contact_email:
         out += "\nReplying to this email goes to the customer.\n"
     return out
 
 
-def notify_owner(db: Session, req: LegalRequest, service_name: str) -> list[Notification]:
-    """Email the site owner(s) the full details of a new request. Recipients come from OWNER_ALERT_EMAILS."""
-    s = get_settings()
-    recipients = s.owner_alert_list
-    if not recipients:
+def _attachments(docs) -> list[tuple[str, str, bytes]]:
+    """Files to attach to an owner email, or none when they are too large together (they stay listed in the text)."""
+    limit = get_settings().owner_alert_attach_mb * 1024 * 1024
+    if not docs or not 0 < sum(d.size for d in docs) <= limit:
         return []
-    attachments: list[tuple[str, str, bytes]] = []
-    limit = s.owner_alert_attach_mb * 1024 * 1024
-    if req.documents and 0 < sum(d.size for d in req.documents) <= limit:
-        from app.services.storage import get_storage
+    from app.services.storage import get_storage
 
-        storage = get_storage()
-        try:
-            attachments = [(d.filename, d.content_type, storage.path_for(d.storage_key).read_bytes()) for d in req.documents]
-        except OSError:
-            attachments = []
+    storage = get_storage()
+    try:
+        return [(d.filename, d.content_type, storage.path_for(d.storage_key).read_bytes()) for d in docs]
+    except OSError:
+        return []
+
+
+def _files_text(docs, attached: bool) -> str:
+    if not docs:
+        return ""
+    out = f"\nFiles ({len(docs)}){' - attached to this email' if attached else ''}\n"
+    return out + "".join(f"- {d.filename} ({max(1, round(d.size / 1024))} KB)\n" for d in docs)
+
+
+def _admin_link(number: str) -> str:
+    url = get_settings().public_site_url
+    return f"\nOpen in admin: {url.rstrip('/')}/dashboard/requests/{number}\n" if url else ""
+
+
+def _now_ist() -> str:
+    from datetime import datetime
+
+    return datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST")
+
+
+def owner_email(
+    db: Session, subject: str, body: str, *, request: LegalRequest | None = None, reply_to: str = "", attachments=None
+) -> list[Notification]:
+    """Send one email to every address in OWNER_ALERT_EMAILS. Does nothing when it is empty."""
+    return [
+        send(db, "email", to, subject, body, request=request, reply_to=reply_to, attachments=attachments)
+        for to in get_settings().owner_alert_list
+    ]
+
+
+def notify_owner(db: Session, req: LegalRequest, service_name: str) -> list[Notification]:
+    """A new request from any form on the website (lawyers, individuals, businesses, general request form)."""
+    if not get_settings().owner_alert_list:
+        return []
+    attachments = _attachments(req.documents)
     who = req.organisation or req.contact_name
     subject = f"New request {req.request_number}: {service_name} from {who}"
-    body = owner_alert_body(req, service_name, bool(attachments))
-    return [
-        send(db, "email", to, subject, body, request=req, reply_to=req.contact_email, attachments=attachments)
-        for to in recipients
-    ]
+    return owner_email(db, subject, owner_alert_body(req, service_name, bool(attachments)), request=req, reply_to=req.contact_email, attachments=attachments)
+
+
+def notify_owner_followup(db: Session, req: LegalRequest, author: str, message: str, docs) -> list[Notification]:
+    """The customer added a message or files to a request they already sent."""
+    if not get_settings().owner_alert_list:
+        return []
+    attachments = _attachments(docs)
+    what = "message" if message and not docs else "files" if not message else "message and files"
+    subject = f"New {what} on request {req.request_number} from {author or req.contact_name}"
+    body = f"The customer added to request {req.request_number} ({req.service.name if req.service else ''}).\n\n"
+    body += _line("Received", _now_ist())
+    body += _line("From", author or req.contact_name)
+    body += _line("Phone", req.contact_phone)
+    body += _line("Email", req.contact_email)
+    if message:
+        body += f"\nMessage\n{message}\n"
+    body += _files_text(docs, bool(attachments)) + _admin_link(req.request_number)
+    return owner_email(db, subject, body, request=req, reply_to=req.contact_email, attachments=attachments)
+
+
+def notify_owner_registration(db: Session, name: str, mobile: str, email: str | None) -> list[Notification]:
+    """Someone created an account on the website."""
+    body = "A new account was created on the website.\n\n"
+    body += _line("Registered", _now_ist()) + _line("Name", name) + _line("Mobile", mobile) + _line("Email", email or "")
+    return owner_email(db, f"New account: {name}", body, reply_to=email or "")
 
 
 def delivered(ns: list[Notification]) -> list[str]:

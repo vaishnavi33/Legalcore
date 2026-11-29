@@ -433,6 +433,8 @@ async def add_note(
             if visible_docs:
                 msg += f" {len(visible_docs)} document(s) shared with you."
             notify.notify_requester(db, r, f"Legal Core Solutions: new message on {r.request_number}", msg)
+    if perm.is_requester(user, r) and not internal:
+        notify.notify_owner_followup(db, r, user.name, body.strip(), added)
     db.commit()
     db.refresh(r)
     return detail(r, user)

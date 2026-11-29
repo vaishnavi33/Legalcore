@@ -8,6 +8,7 @@ from app.core.ratelimit import client_ip, limiter
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models import Role, User, UserRole
 from app.schemas import LoginIn, RegisterIn, UserOut, normalize_mobile
+from app.services import notify
 from app.services.audit import audit
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -41,6 +42,7 @@ def register(body: RegisterIn, request: Request, response: Response, db: DB):
     db.add(user)
     db.flush()
     audit(db, user, "user.register", "user", str(user.id), client_ip(request))
+    notify.notify_owner_registration(db, user.name, user.mobile, user.email)
     db.commit()
     db.refresh(user)
     _set_cookie(response, user)

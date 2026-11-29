@@ -78,3 +78,39 @@ def test_owner_alert_logged_when_email_not_set_up(api, monkeypatch):
     admin = api.__class__().login("9000000001")
     log = admin.get("/api/v1/admin/notifications").json()
     assert any(n["recipient"] == "owner@example.com" and n["status"] == "not_configured" for n in log)
+
+
+def _owner(msgs):
+    return [m for m in msgs if m["To"] == "owner@example.com"]
+
+
+def test_owner_gets_registration(api, smtp, monkeypatch):
+    monkeypatch.setattr(smtp, "owner_alert_emails", "owner@example.com")
+    r = api.post("/api/v1/auth/register", json={"name": "Anita Rao", "mobile": "9876511111", "email": "anita@example.com", "password": "secret123"})
+    assert r.status_code == 201
+    [m] = _owner(SENT)
+    text = m.get_body(("plain",)).get_content()
+    assert "Anita Rao" in m["Subject"]
+    assert "9876511111" in text and "anita@example.com" in text
+    assert "secret123" not in text
+
+
+def test_owner_gets_customer_followup_not_staff_notes(make_api, smtp, monkeypatch):
+    from tests.conftest import admin
+
+    monkeypatch.setattr(smtp, "owner_alert_emails", "owner@example.com")
+    client = make_api().login("9000000006")
+    num = client.create().json()["request_number"]
+    SENT.clear()
+    url = f"/api/v1/requests/{num}"
+    r = client.post(url + "/notes", data={"body": "Here is the sale deed."}, files=[("files", ("deed.pdf", PDF, "application/pdf"))])
+    assert r.status_code == 200
+    [m] = _owner(SENT)
+    assert num in m["Subject"]
+    assert "Here is the sale deed." in m.get_body(("plain",)).get_content()
+    assert [a.get_filename() for a in m.iter_attachments()] == ["deed.pdf"]
+    SENT.clear()
+    a = admin(make_api)
+    a.allocate(num)
+    a.post(url + "/notes", data={"body": "Thanks, received."})
+    assert _owner(SENT) == []
