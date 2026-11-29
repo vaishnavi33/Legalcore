@@ -2,7 +2,7 @@
 // Branch addresses and phone numbers are edited from the dashboard (Branch details), not here.
 export const SITE = {
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 96181 82224",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "legalcoresolutions8@gmail.com",
   whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "",
   hours: process.env.NEXT_PUBLIC_CONTACT_HOURS || "",
   grievanceOfficer: process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER || "",

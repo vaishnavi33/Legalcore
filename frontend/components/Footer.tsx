@@ -39,6 +39,7 @@ export default function Footer() {
             <Link href="/track-request">Track Request</Link>
             <Link href="/contact">Contact Us</Link>
             {SITE.phone && <a href={telHref(SITE.phone)}>Call {SITE.phone}</a>}
+            {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
           </div>
           <div>
             <h4>Your data</h4>
