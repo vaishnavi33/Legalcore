@@ -85,6 +85,7 @@ GitHub Actions runs the backend tests against PostgreSQL and type-checks and bui
 - **Services.** Admins rename, switch off or add an internal fee note in Admin, Services. Fees are never shown publicly.
 - **Advocate verification.** Admins check enrolment numbers against the State Bar Council roll in Admin, Advocate verification. A submitted number is never treated as proof.
 - **Head office contact and grievance officer.** Set `NEXT_PUBLIC_CONTACT_*` and `NEXT_PUBLIC_GRIEVANCE_*` (see `.env.example`).
+- **New-request emails to the owner.** Set `SMTP_*` and `OWNER_ALERT_EMAILS`. Every new request is emailed with all its details, files attached (up to `OWNER_ALERT_ATTACH_MB`), and Reply-To set to the customer.
 - **Email, virus scanning.** Set `SMTP_*` and `CLAMD_HOST`. Admin, System shows what is set up and logs every notification attempt with its real result.
 - **Knowledge Centre articles.** Edit `frontend/lib/articles.ts`. Articles show "Awaiting review by a qualified advocate" until `reviewedBy` is filled in.
 - **Staff accounts and roles.** Admin, People and roles.

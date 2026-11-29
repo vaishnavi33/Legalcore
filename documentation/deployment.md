@@ -18,6 +18,7 @@ Fill in `.env`:
 - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: the first super admin.
 - `CORS_ORIGINS`: your domain, for example `["https://legalcore.in"]`.
 - `COOKIE_SECURE=true`: keep this on once HTTPS is set up.
+- `SMTP_*` and `OWNER_ALERT_EMAILS`: the address that gets an email with every new request. With Gmail, use `smtp.gmail.com`, port 587 and an app password.
 - `NEXT_PUBLIC_CONTACT_*`: head office phone, email and WhatsApp (optional).
 
 ## 2. Start it

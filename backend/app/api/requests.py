@@ -182,6 +182,7 @@ async def create_request(
         "You can track this request on our website with your reference number and a one-time code sent to you.\n\nLegal Core Solutions"
     )
     acks = notify.notify_requester(db, req, subject, text, sms=True)
+    notify.notify_owner(db, req, service.name)
     audit(db, user, "request.create", "request", req.request_number, client_ip(request), service=service.slug, files=len(added))
     db.commit()
     return RequestCreated(
