@@ -96,7 +96,7 @@ function Reports({ user }: { user: User }) {
             )}
             {rep.pending_verifications != null && (
               <div className="stat">
-                <span className="label">Enrolments to verify</span>
+                <span className="label">Lawyers to verify</span>
                 <b>{rep.pending_verifications}</b>
               </div>
             )}

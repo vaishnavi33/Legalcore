@@ -12,7 +12,6 @@ interface Advocate {
   mobile: string | null;
   email: string | null;
   roles: string[];
-  enrolment_number: string;
   state_bar_council: string;
   verification_status: "pending" | "verified" | "rejected" | "suspended";
   verified_at: string | null;
@@ -33,7 +32,6 @@ const V_LABEL: Record<Advocate["verification_status"], [string, string]> = {
 
 function Editor({ a, me, onSaved }: { a: Advocate; me: User; onSaved: (a: Advocate) => void }) {
   const [f, setF] = useState({
-    enrolment_number: a.enrolment_number,
     state_bar_council: a.state_bar_council,
     practice_location: a.practice_location,
     experience_areas: a.experience_areas,
@@ -48,7 +46,7 @@ function Editor({ a, me, onSaved }: { a: Advocate; me: User; onSaved: (a: Advoca
     setErr("");
     setMsg("");
     if (status && status !== "pending" && note.trim().length < 5) {
-      return setErr(status === "verified" ? "Record how the enrolment was checked, for example “Checked on the State Bar Council roll on 9 Nov 2026”." : "Please give a reason.");
+      return setErr(status === "verified" ? "Record how the lawyer was checked, for example “Checked on the State Bar Council roll on 9 Nov 2026”." : "Please give a reason.");
     }
     try {
       const body: Record<string, string> = { ...f };
@@ -68,10 +66,6 @@ function Editor({ a, me, onSaved }: { a: Advocate; me: User; onSaved: (a: Advoca
   return (
     <div className="subform">
       <div className="row">
-        <div className="field">
-          <label htmlFor={id("en")}>Bar Council enrolment number</label>
-          <input id={id("en")} maxLength={40} value={f.enrolment_number} onChange={set("enrolment_number")} />
-        </div>
         <div className="field">
           <label htmlFor={id("sb")}>State Bar Council</label>
           <input id={id("sb")} maxLength={80} placeholder="e.g. Bar Council of Andhra Pradesh" value={f.state_bar_council} onChange={set("state_bar_council")} />
@@ -100,8 +94,8 @@ function Editor({ a, me, onSaved }: { a: Advocate; me: User; onSaved: (a: Advoca
       </button>
       <div className="field">
         <label htmlFor={id("nt")}>Verification note or reason</label>
-        <textarea id={id("nt")} style={{ minHeight: 60 }} maxLength={2000} placeholder="How was the enrolment checked? Or why is it rejected or suspended?" value={note} onChange={(e) => setNote(e.target.value)} />
-        <small className="note">A submitted number is never proof by itself. Check it against the State Bar Council roll before verifying.</small>
+        <textarea id={id("nt")} style={{ minHeight: 60 }} maxLength={2000} placeholder="How was the lawyer checked? Or why is it rejected or suspended?" value={note} onChange={(e) => setNote(e.target.value)} />
+        <small className="note">Check the lawyer against the State Bar Council roll before verifying.</small>
       </div>
       {self ? (
         <p className="note">You cannot change your own verification status.</p>
@@ -167,7 +161,7 @@ function Advocates({ user }: { user: User }) {
       <AdminNav user={user} />
       <div className="filters">
         <select aria-label="Who" value={kind} onChange={(e) => setKind(e.target.value)}>
-          <option value="">Everyone with an enrolment record</option>
+          <option value="">Everyone with a lawyer record</option>
           <option value="network">Advocate network (reviewers)</option>
           <option value="lawyers">Lawyers using Legal Core Solutions</option>
         </select>
@@ -191,7 +185,7 @@ function Advocates({ user }: { user: User }) {
             <thead>
               <tr>
                 <th scope="col">Name</th>
-                <th scope="col">Enrolment</th>
+                <th scope="col">State Bar Council</th>
                 <th scope="col">Status</th>
                 <th scope="col">Open matters</th>
                 <th scope="col">
@@ -208,15 +202,7 @@ function Advocates({ user }: { user: User }) {
                       <br />
                       <small className="muted">{a.roles.map((r) => ROLE_LABELS[r] || r).join(", ")}</small>
                     </td>
-                    <td className="mono">
-                      {a.enrolment_number || "—"}
-                      {a.state_bar_council && (
-                        <>
-                          <br />
-                          <small>{a.state_bar_council}</small>
-                        </>
-                      )}
-                    </td>
+                    <td>{a.state_bar_council || "—"}</td>
                     <td>
                       <span className={`pill ${V_LABEL[a.verification_status][1]}`}>{V_LABEL[a.verification_status][0]}</span>
                     </td>
