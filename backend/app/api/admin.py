@@ -260,8 +260,6 @@ def update_advocate(user_id: uuid.UUID, body: AdvocateUpdate, actor: AdminUser, 
             setattr(lp, k, changes[k].strip() if isinstance(changes[k], str) else changes[k])
     if body.verification_status is not None and body.verification_status.value != lp.verification_status:
         if body.verification_status == VerificationStatus.VERIFIED:
-            if not lp.state_bar_council:
-                raise HTTPException(422, "Add the State Bar Council before verifying.")
             if len((body.verification_note or lp.verification_note or "").strip()) < 5:
                 raise HTTPException(422, "Record how the lawyer was checked (for example, State Bar Council roll checked on a date).")
         if body.verification_status in (VerificationStatus.REJECTED, VerificationStatus.SUSPENDED) and len((body.verification_note or "").strip()) < 5:

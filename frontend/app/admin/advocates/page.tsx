@@ -67,7 +67,7 @@ function Editor({ a, me, onSaved }: { a: Advocate; me: User; onSaved: (a: Advoca
     <div className="subform">
       <div className="row">
         <div className="field">
-          <label htmlFor={id("sb")}>State Bar Council</label>
+          <label htmlFor={id("sb")}>State Bar Council (optional)</label>
           <input id={id("sb")} maxLength={80} placeholder="e.g. Bar Council of Andhra Pradesh" value={f.state_bar_council} onChange={set("state_bar_council")} />
         </div>
       </div>
@@ -95,7 +95,7 @@ function Editor({ a, me, onSaved }: { a: Advocate; me: User; onSaved: (a: Advoca
       <div className="field">
         <label htmlFor={id("nt")}>Verification note or reason</label>
         <textarea id={id("nt")} style={{ minHeight: 60 }} maxLength={2000} placeholder="How was the lawyer checked? Or why is it rejected or suspended?" value={note} onChange={(e) => setNote(e.target.value)} />
-        <small className="note">Check the lawyer against the State Bar Council roll before verifying.</small>
+        <small className="note">Record how you checked the lawyer before verifying.</small>
       </div>
       {self ? (
         <p className="note">You cannot change your own verification status.</p>
@@ -185,7 +185,6 @@ function Advocates({ user }: { user: User }) {
             <thead>
               <tr>
                 <th scope="col">Name</th>
-                <th scope="col">State Bar Council</th>
                 <th scope="col">Status</th>
                 <th scope="col">Open matters</th>
                 <th scope="col">
@@ -202,7 +201,6 @@ function Advocates({ user }: { user: User }) {
                       <br />
                       <small className="muted">{a.roles.map((r) => ROLE_LABELS[r] || r).join(", ")}</small>
                     </td>
-                    <td>{a.state_bar_council || "—"}</td>
                     <td>
                       <span className={`pill ${V_LABEL[a.verification_status][1]}`}>{V_LABEL[a.verification_status][0]}</span>
                     </td>
@@ -215,7 +213,7 @@ function Advocates({ user }: { user: User }) {
                   </tr>
                   {open === a.user_id && (
                     <tr>
-                      <td colSpan={5}>
+                      <td colSpan={4}>
                         <Editor a={a} me={user} onSaved={(n) => setList((l) => l!.map((x) => (x.user_id === n.user_id ? n : x)))} />
                       </td>
                     </tr>
