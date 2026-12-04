@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArticleCards, Band, BranchTiles, Fork, Steps } from "@/components/Blocks";
-import Builder from "@/components/Builder";
 import { ClockIcon, FileIcon, ShieldIcon } from "@/components/Icons";
 import SiteSearch from "@/components/SiteSearch";
 import { ARTICLES } from "@/lib/articles";
@@ -29,9 +28,8 @@ export default function Home() {
             <p className="note">No account needed. Track your request with your reference number and a one-time code.</p>
           </div>
           <div className="mh-side">
-            <Builder />
             <div style={{ display: "grid", gap: 8 }}>
-              <span className="flabel">Or search</span>
+              <span className="flabel">What do you need help with?</span>
               <SiteSearch big placeholder="Try: legal opinion, rent agreement, cheque bounce" />
             </div>
           </div>
