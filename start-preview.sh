@@ -16,7 +16,12 @@ APP_DIR="${APP_DIR:-/app}"
 
 cd "$APP_DIR/backend"
 alembic upgrade head
-python -m app.seed --demo
+# Fictional demo users and dummy requests are added unless SEED_DEMO_DATA=false (set that once real requests are kept).
+if [ "${SEED_DEMO_DATA:-true}" = "false" ]; then
+  python -m app.seed
+else
+  python -m app.seed --demo
+fi
 uvicorn app.main:app --host 127.0.0.1 --port 8000 &
 API_PID=$!
 
