@@ -166,14 +166,6 @@ details p { margin-top: 8px; color: var(--muted); }
 .path .go { font-weight: 700; color: var(--court); }
 .path.client .go, .path.biz .go { color: var(--seal); }
 
-/* sentence builder: "I am a ___ and I need ___ in ___" */
-.builder { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: var(--radius); padding: clamp(20px, 3.5vw, 32px); display: grid; gap: 18px; }
-.builder .sentence { font-family: var(--display); color: var(--court); font-size: clamp(1.3rem, 2.8vw, 1.85rem); line-height: 1.7; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
-.builder select { field-sizing: content; font-family: var(--display); font-size: inherit; color: var(--seal); background: transparent; border: none; border-bottom: 2px dashed var(--seal); border-radius: 0; padding: 0 28px 2px 2px; width: auto; max-width: 100%; appearance: none; -webkit-appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--seal) 50%), linear-gradient(135deg, var(--seal) 50%, transparent 50%); background-position: calc(100% - 14px) 55%, calc(100% - 8px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
-.builder select:focus { box-shadow: none; border-color: var(--court); outline: none; }
-.builder select:focus-visible { outline: 3px solid var(--seal); outline-offset: 4px; }
-.builder option { font-family: var(--body); font-size: 1rem; color: var(--ink); background: var(--card); }
-
 /* steps */
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; counter-reset: s; list-style: none; padding: 0; }
 .steps li { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--gold); align-content: start; }
@@ -227,6 +219,8 @@ textarea { min-height: 120px; resize: vertical; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .done:not(.pill) { border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; background: var(--paper); }
+.follow-up { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 8px; background: var(--paper); }
+.follow-up p { margin: 0; }
 .ref { font-family: var(--mono); font-size: 1.35rem; color: var(--court); word-break: break-all; letter-spacing: 0.04em; }
 .files { list-style: none; padding: 0; display: grid; gap: 6px; }
 .files li { display: flex; justify-content: space-between; gap: 10px; font-size: 0.92rem; }

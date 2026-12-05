@@ -1,4 +1,5 @@
 import { ARTICLES } from "./articles";
+import { ACCOUNTS_ENABLED } from "./site";
 
 // Website text that does not change often. Branch addresses and phone numbers come from the API, so administrators
 // can update them without a code change. Nothing here promises timelines or outcomes: those are confirmed after screening.
@@ -288,7 +289,9 @@ export interface SearchEntry {
   keywords: string[];
 }
 
-export const QUICK_LINKS: SearchEntry[] = [
+const ACCOUNT_LINKS = ["/track-request", "/login"];
+
+export const QUICK_LINKS: SearchEntry[] = ([
   { title: "Submit a legal request", href: "/request", hint: "No account needed", keywords: ["submit", "request", "help", "start", "new", "form"] },
   { title: "Submit a drafting request", href: "/lawyers/drafting", hint: "For lawyers", keywords: ["submit draft", "drafting request", "lawyer", "advocate", "counsel"] },
   { title: "Request legal research", href: "/lawyers/research", hint: "For lawyers", keywords: ["research request"] },
@@ -300,7 +303,7 @@ export const QUICK_LINKS: SearchEntry[] = [
   { title: "Sign in or create account", href: "/login", hint: "Optional. One account for everyone", keywords: ["login", "log in", "sign in", "account", "register", "sign up", "password"] },
   { title: "Contact us", href: "/contact", hint: "Get in touch", keywords: ["contact", "phone", "call", "email", "whatsapp", "number"] },
   { title: "Privacy notice", href: "/privacy", hint: "How we handle your data", keywords: ["privacy", "data", "dpdp", "delete", "consent", "grievance"] },
-];
+] as SearchEntry[]).filter((q) => ACCOUNTS_ENABLED || !ACCOUNT_LINKS.includes(q.href));
 
 export function searchIndex(): SearchEntry[] {
   return [

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ACCOUNTS_ENABLED } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { type Aud, servicesFor } from "@/lib/content";
 import { AUD_BASE, FORM_PAGES } from "@/lib/forms";
@@ -48,9 +49,11 @@ export function AudienceLanding({ aud }: { aud: Aud }) {
           <Link className="btn" href={`${base}/${pages[0].slug}`}>
             {pages[0].title}
           </Link>
-          <Link className="btn ghost" href="/track-request">
-            Track a request
-          </Link>
+          {ACCOUNTS_ENABLED && (
+            <Link className="btn ghost" href="/track-request">
+              Track a request
+            </Link>
+          )}
         </div>
       </div>
       <section className="blk" style={{ paddingTop: 0 }}>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ApiError, earliestNeededBy, fmtDay, isLawyer, upload } from "@/lib/api";
 import { AUDIENCES, type Aud, servicesFor, TOPICS } from "@/lib/content";
+import { ACCOUNTS_ENABLED, SITE, telHref, waHref } from "@/lib/site";
 import FileUploader from "./FileUploader";
 import KeepReady from "./KeepReady";
 import { useUser } from "./UserProvider";
@@ -161,8 +162,35 @@ export default function RequestForm({
           <p>
             We have saved your request for {done.service}
             {done.files_received > 0 ? ` with ${done.files_received} document${done.files_received > 1 ? "s" : ""}` : ""}. Our team will review it and
-            contact you. Please note the reference number; you will need it to track your request.
+            contact you.{" "}
+            {ACCOUNTS_ENABLED
+              ? "Please note the reference number; you will need it to track your request."
+              : "Please note the reference number and quote it when you call or message us."}
           </p>
+          {!ACCOUNTS_ENABLED && (SITE.phone || SITE.whatsapp) && (
+            <div className="follow-up">
+              <p>
+                <b>For updates on your request, call or WhatsApp us:</b>
+              </p>
+              <div className="btns">
+                {SITE.phone && (
+                  <a className="btn" href={telHref(SITE.phone)}>
+                    Call {SITE.phone}
+                  </a>
+                )}
+                {SITE.whatsapp && (
+                  <a
+                    className="btn ghost"
+                    href={`${waHref(SITE.whatsapp)}?text=${encodeURIComponent(`Hello, my request reference number is ${done.request_number}.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp {SITE.whatsapp}
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
           <p className="note">
             {sent.includes("email") || sent.includes("sms")
               ? `An acknowledgement has been sent by ${sent.filter((c) => c !== "in_app").join(" and ")}.`
@@ -170,7 +198,7 @@ export default function RequestForm({
             The date you asked for is noted, but it is not a promise of completion; our team will confirm timelines after screening.
           </p>
           <div className="btns">
-            {done.linked_to_account ? (
+            {!ACCOUNTS_ENABLED ? null : done.linked_to_account ? (
               <Link className="btn" href={`/dashboard/requests/${done.request_number}`}>
                 Open this request
               </Link>
@@ -183,7 +211,7 @@ export default function RequestForm({
               Submit another request
             </button>
           </div>
-          {!done.linked_to_account && (
+          {ACCOUNTS_ENABLED && !done.linked_to_account && (
             <p className="note">
               Optional: <Link href="/register">create an account</Link> to see future requests, messages and documents in one place.
             </p>
@@ -370,7 +398,7 @@ export default function RequestForm({
           <button className="btn" type="submit" disabled={progress != null}>
             {progress != null ? "Submitting…" : "Submit request"}
           </button>
-          {!user && (
+          {ACCOUNTS_ENABLED && !user && (
             <span className="note">
               Have an account? <Link href="/login">Sign in</Link> to keep your requests together. It is optional.
             </span>

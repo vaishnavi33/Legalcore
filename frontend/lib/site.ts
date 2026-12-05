@@ -9,6 +9,12 @@ export const SITE = {
   grievanceEmail: process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL || "legalcoresolutions8@gmail.com",
 };
 
+// Customer accounts and request tracking (Sign In, Register, Track Request, the "Open/Track this request" links).
+// Off while the site runs without a lasting database: accounts and request statuses would vanish on every restart.
+// To turn them back on, set NEXT_PUBLIC_ENABLE_ACCOUNTS=true where the site is built (for example in Render's
+// environment settings) and redeploy, or change the fallback below to true. No code was removed.
+export const ACCOUNTS_ENABLED = process.env.NEXT_PUBLIC_ENABLE_ACCOUNTS === "true";
+
 // Digits only, for tel: links.
 export const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
 // wa.me link for a WhatsApp chat (digits only, with country code).

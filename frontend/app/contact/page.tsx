@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BranchTiles, Crumbs } from "@/components/Blocks";
-import { SITE, telHref, waHref } from "@/lib/site";
+import { ACCOUNTS_ENABLED, SITE, telHref, waHref } from "@/lib/site";
 
 export const metadata = { title: "Contact Us" };
 
@@ -27,9 +27,11 @@ export default function Contact() {
           <Link className="btn" href="/request">
             Submit a request
           </Link>
-          <Link className="btn ghost" href="/track-request">
-            Track a request
-          </Link>
+          {ACCOUNTS_ENABLED && (
+            <Link className="btn ghost" href="/track-request">
+              Track a request
+            </Link>
+          )}
         </div>
       </div>
       <section className="blk" style={{ paddingTop: 0 }}>

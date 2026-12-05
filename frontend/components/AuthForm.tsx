@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api, ApiError, type User } from "@/lib/api";
+import { ACCOUNTS_ENABLED } from "@/lib/site";
 import { useUser } from "./UserProvider";
 
 function safeNext(): string {
@@ -56,10 +57,12 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
       <div className="wrap" style={{ maxWidth: 540 }}>
         <div className="desk">
           <div className="sec-head" style={{ margin: 0 }}>
-            <span className="label">One account for everyone</span>
+            <span className="label">{ACCOUNTS_ENABLED ? "One account for everyone" : "Staff sign in"}</span>
             <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.4rem)" }}>{reg ? "Create your account" : "Sign in to Legal Core Solutions"}</h1>
             <p className="muted">
-              Lawyers, clients and our staff all use the same sign in. After you sign in, you see the pages and requests that belong to you.
+              {ACCOUNTS_ENABLED
+                ? "Lawyers, clients and our staff all use the same sign in. After you sign in, you see the pages and requests that belong to you."
+                : "This page is for Legal Core Solutions staff. To ask for help, submit a request or call us."}
             </p>
           </div>
           <form onSubmit={submit} noValidate>
@@ -109,6 +112,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
               {busy ? "Please wait…" : reg ? "Create account" : "Sign in"}
             </button>
           </form>
+          {ACCOUNTS_ENABLED && (
           <p className="muted">
             {reg ? (
               <>
@@ -120,6 +124,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
               </>
             )}
           </p>
+          )}
           {!reg && <p className="note">Forgot your password? Call your nearest branch and we will reset it after checking who you are.</p>}
         </div>
       </div>

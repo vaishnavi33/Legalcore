@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { isAdmin, isManager, isStaff } from "@/lib/api";
 import { ROLE_LABELS } from "@/lib/content";
 import { NAV, UTILITY } from "@/lib/nav";
+import { ACCOUNTS_ENABLED } from "@/lib/site";
 import { Chevron, Logo, SearchIcon } from "./Icons";
 import SiteSearch from "./SiteSearch";
 import { useUser } from "./UserProvider";
@@ -88,9 +89,11 @@ export default function Header() {
                 {t}
               </Link>
             ))}
-            <Link href="/track-request" aria-current={here("/track-request") ? "page" : undefined}>
-              Track Request
-            </Link>
+            {ACCOUNTS_ENABLED && (
+              <Link href="/track-request" aria-current={here("/track-request") ? "page" : undefined}>
+                Track Request
+              </Link>
+            )}
           </nav>
         </div>
       </div>
@@ -193,11 +196,11 @@ export default function Header() {
                 Sign out
               </button>
             </Dropdown>
-          ) : (
+          ) : ACCOUNTS_ENABLED ? (
             <Link className="signin" href={`/login${pathname && pathname !== "/" && pathname !== "/login" ? `?next=${encodeURIComponent(pathname)}` : ""}`}>
               Sign In
             </Link>
-          )}
+          ) : null}
         </nav>
       </div>
     </header>

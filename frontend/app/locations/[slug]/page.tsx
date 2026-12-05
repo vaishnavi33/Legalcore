@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ACCOUNTS_ENABLED } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/Blocks";
 import { BranchContact } from "@/components/Live";
@@ -30,7 +31,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
           {b.te}
         </p>
         <p className="lead">
-          All Legal Core Solutions locations use the same central platform and one common sign-in. You do not need to choose a branch: send your request online and our
+          All Legal Core Solutions locations use the same central platform{ACCOUNTS_ENABLED ? " and one common sign-in" : ""}. You do not need to choose a branch: send your request online and our
           team allocates it internally.
         </p>
       </div>
