@@ -128,7 +128,7 @@ function EditUser({ u, me, onSaved }: { u: User; me: User; onSaved: () => void }
         </button>
         {u.lawyer_status && (
           <a className="btn ghost small" href="/admin/advocates">
-            Enrolment check
+            Lawyer verification
           </a>
         )}
         {u.id !== me.id && (
@@ -206,7 +206,7 @@ function Users({ user }: { user: User }) {
                       {u.lawyer_status === "pending" && (
                         <>
                           {" "}
-                          <span className="pill wait">Enrolment to verify</span>
+                          <span className="pill wait">Lawyer to verify</span>
                         </>
                       )}
                     </td>

@@ -29,7 +29,6 @@ export default function Privacy() {
             <li>Contact details: name, mobile number, email address and, for businesses, the organisation name.</li>
             <li>Details of your requirement: the service, description, case details, the other party&apos;s name, and the date you need the work by.</li>
             <li>Documents you upload, which may include sensitive information about you and others.</li>
-            <li>For lawyers: your Bar Council enrolment number, if you choose to give it.</li>
             <li>Account and security records: sign-in times, request activity and audit logs.</li>
           </ul>
 

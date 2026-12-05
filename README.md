@@ -83,7 +83,7 @@ GitHub Actions runs the backend tests against PostgreSQL and type-checks and bui
 
 - **Branch address, phone, hours and status.** Admins and branch managers change these in Admin, Branches. Empty fields show "Not yet published" on the website. Only publish real, confirmed details.
 - **Services.** Admins rename, switch off or add an internal fee note in Admin, Services. Fees are never shown publicly.
-- **Advocate verification.** Admins check enrolment numbers against the State Bar Council roll in Admin, Advocate verification. A submitted number is never treated as proof.
+- **Advocate verification.** Admins check lawyers against the State Bar Council roll in Admin, Advocate verification.
 - **Head office contact and grievance officer.** Set `NEXT_PUBLIC_CONTACT_*` and `NEXT_PUBLIC_GRIEVANCE_*` (see `.env.example`).
 - **New-request emails to the owner.** Easiest: deploy `documentation/google-apps-script.js` as a Google Apps Script web app and set `OWNER_ALERT_WEBHOOK` to its `/exec` URL. Every form becomes a row in your Google Sheet (tabs Requests, Registrations, Follow-ups), files go to Google Drive, and email is optional (no SMTP needed). Or set `SMTP_*` and `OWNER_ALERT_EMAILS`. Every form a customer fills in is emailed with all its details: new requests from every lawyer, individual and business page, new account registrations, and messages or files a customer adds to a request later. Files are attached (up to `OWNER_ALERT_ATTACH_MB`) and Reply-To is the customer.
 - **Email, virus scanning.** Set `SMTP_*` and `CLAMD_HOST`. Admin, System shows what is set up and logs every notification attempt with its real result.
