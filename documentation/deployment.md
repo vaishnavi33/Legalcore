@@ -41,6 +41,24 @@ legalcore.in, www.legalcore.in {
 }
 ```
 
+## Using your own domain from GoDaddy (Render)
+
+If the site runs on Render, you keep it there and point your GoDaddy domain at it. Add the domain to the **website** service (the one that opens the site), not the API.
+
+1. In Render, open the website service, then **Settings, Custom Domains, Add Custom Domain**. Enter `www.yourdomain.in`. Render adds `yourdomain.in` too and redirects it to `www`.
+2. In GoDaddy, open **My Products, your domain, DNS** (Manage DNS) and set:
+
+   | Type  | Name  | Value                                   |
+   |-------|-------|-----------------------------------------|
+   | A     | `@`   | `216.24.57.1`                           |
+   | CNAME | `www` | your website service's `.onrender.com` address, e.g. `legalcore-web-vaishnavi33.onrender.com` |
+
+   Edit GoDaddy's existing `@` A record (often labelled *Parked*) and `www` CNAME instead of adding second copies. Delete any `AAAA` records. Turn off **Forwarding** for the domain if it is on.
+3. Back in Render, click **Verify** next to each domain. DNS changes usually show within an hour, sometimes up to a day. Render then issues a free HTTPS certificate on its own and sends all `http://` visits to `https://`.
+4. In Render's **Environment** settings, set `PUBLIC_SITE_URL` on the API and `NEXT_PUBLIC_SITE_URL` on the website to `https://www.yourdomain.in`, then redeploy the website. Nothing else changes: the browser only talks to the website, which forwards API calls itself, so no CORS change is needed.
+
+Free Render services sleep after 15 minutes without visitors, and the free database expires after 30 days. Before real clients use the site, move the services and database to paid plans and stop loading demo data (`DEMO_MODE=false`, and remove `--demo` from the API start command).
+
 ## 4. After the first sign-in
 
 1. Sign in with `ADMIN_EMAIL`.
