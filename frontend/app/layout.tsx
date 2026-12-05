@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { DemoBanner } from "@/components/Live";
 import { UserProvider } from "@/components/UserProvider";
 import "./globals.css";
 
@@ -30,7 +29,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <UserProvider>
-          <DemoBanner />
           <Header />
           <main id="main">{children}</main>
           <Footer />
