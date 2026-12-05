@@ -136,7 +136,7 @@ function Detail({ user, number }: { user: User; number: string }) {
               <Fact k="Topic" v={r.topic} />
               <Fact
                 k="Bar Council enrolment number"
-                v={r.audience === "lawyer" && (r.enrolment_number ? `${r.enrolment_number} · ${r.enrolment_verified ? "verified" : "not verified"}` : "Not provided")}
+                v={r.audience === "lawyer" && (r.enrolment_number ? `${r.enrolment_number} · ${r.enrolment_verified ? "verified" : "not verified"}` : "")}
               />
               <Fact k="Court or authority" v={r.court} />
               <Fact k="Case number" v={r.case_number} />

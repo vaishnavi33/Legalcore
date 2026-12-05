@@ -13,7 +13,7 @@ The browser only ever talks to the website's address. A Next.js route (`frontend
 
 - People register with name, mobile number, optional email and password. Nobody chooses "lawyer" or "client" at sign-up.
 - Every new account is a **client**.
-- When a signed-in person sends a lawyer request with a Bar Council enrolment number, the account also becomes a **lawyer** (verification status `pending`). Lawyer options then appear in their dashboard, and an admin can mark the enrolment as verified.
+- When a signed-in person sends a lawyer request, the account also becomes a **lawyer** (verification status `pending`). Lawyer options then appear in their dashboard. The public request form no longer asks for a Bar Council enrolment number; an admin records it and verifies the lawyer in Admin, Advocate verification.
 - Staff accounts (drafting staff, advocate reviewer, branch manager, admin) are created by an admin.
 - One person can hold several roles. For example, an advocate can also send requests as a client.
 

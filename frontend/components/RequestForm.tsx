@@ -23,7 +23,7 @@ export const NEEDED_BY_HELP =
 
 type Errors = Partial<Record<string, string>>;
 
-const EMPTY = { name: "", phone: "", email: "", organisation: "", enrolment: "", court: "", caseNo: "", opposite: "", due: "", mode: "Phone call", topic: "", message: "", other: "" };
+const EMPTY = { name: "", phone: "", email: "", organisation: "", court: "", caseNo: "", opposite: "", due: "", mode: "Phone call", topic: "", message: "", other: "" };
 
 /** One request form for lawyers, individuals and businesses. No account and no branch choice needed. */
 export default function RequestForm({
@@ -61,7 +61,6 @@ export default function RequestForm({
       name: cur.name || user.name,
       phone: cur.phone || user.mobile || "",
       email: cur.email || user.email || "",
-      enrolment: cur.enrolment || user.enrolment_number || "",
     }));
   }, [user]);
 
@@ -82,7 +81,6 @@ export default function RequestForm({
     if (aud === "business" && f.organisation.trim().length < 2) e.organisation = "Please enter the business or organisation name.";
     if (!svc) e.svc = "Please choose a service.";
     if (svc === "other" && f.other.trim().length < 3) e.other = "Please specify the legal service you require.";
-    if (aud === "lawyer" && f.enrolment && !/^[A-Za-z0-9/().\- ]{3,40}$/.test(f.enrolment.trim())) e.enrolment = "Use letters, numbers and / - . only.";
     if (!f.due) e.due = "Please choose the date you need this by.";
     else if (minDate && f.due < minDate) e.due = NEEDED_BY_HELP;
     if (f.message.trim().length < 10) e.message = "Please describe your requirement in a few sentences.";
@@ -112,7 +110,6 @@ export default function RequestForm({
       message: f.message,
       preferred_contact: f.mode,
       topic: aud === "individual" ? f.topic : "",
-      enrolment_number: aud === "lawyer" ? f.enrolment : "",
       court: f.court,
       case_number: f.caseNo,
       opposite_party: f.opposite,
@@ -139,7 +136,7 @@ export default function RequestForm({
   function reset() {
     setDone(null);
     setConsent(false);
-    setF((cur) => ({ ...EMPTY, name: cur.name, phone: cur.phone, email: cur.email, organisation: cur.organisation, enrolment: cur.enrolment }));
+    setF((cur) => ({ ...EMPTY, name: cur.name, phone: cur.phone, email: cur.email, organisation: cur.organisation }));
   }
 
   const err = (k: string) =>
@@ -272,18 +269,6 @@ export default function RequestForm({
                 <label htmlFor="f-org">Business or organisation name *</label>
                 <input id="f-org" data-f="organisation" autoComplete="organization" value={f.organisation} onChange={set("organisation")} {...inv("organisation")} />
                 {err("organisation")}
-              </div>
-            </div>
-          )}
-          {aud === "lawyer" && (
-            <div className="row">
-              <div className="field">
-                <label htmlFor="f-bar">Bar Council Enrolment Number (Optional)</label>
-                <input id="f-bar" data-f="enrolment" placeholder="e.g. AP/1234/2015" value={f.enrolment} onChange={set("enrolment")} {...inv("enrolment")} aria-describedby="h-bar" />
-                <span className="note" id="h-bar">
-                  You can leave this blank. A number entered here is not treated as verification; our team verifies professional status separately.
-                </span>
-                {err("enrolment")}
               </div>
             </div>
           )}
