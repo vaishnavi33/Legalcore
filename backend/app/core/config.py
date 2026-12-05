@@ -41,7 +41,8 @@ class Settings(BaseSettings):
     owner_alert_attach_mb: int = 15
     # Alternative to SMTP: a Google Apps Script web app URL (ends in /exec) that emails the owner from their own Gmail
     # and logs each form in a Google Sheet. When set, owner alerts go there and OWNER_ALERT_EMAILS/SMTP are not needed.
-    owner_alert_webhook: str = ""
+    # Defaults to the Legal Core Solutions script (legalcoresolutions8@gmail.com). Set OWNER_ALERT_WEBHOOK to override, or "" to turn off.
+    owner_alert_webhook: str = "https://script.google.com/macros/s/AKfycbwUOcVtMbGW5Ooh6gF5Km6UIIflIChdnMnE7mBv3udXCopXDukdRCC3zJ3JPsqXpyqI/exec"
     # Public address of the website, used for the "open in admin" link in owner alerts, e.g. https://legalcore.in
     public_site_url: str = ""
     sms_provider: str = ""  # not yet integrated; reserved for an Indian SMS gateway (DLT-registered templates)
