@@ -6,6 +6,27 @@ export const dynamic = "force-dynamic";
 
 const HOP_BY_HOP = ["connection", "keep-alive", "transfer-encoding", "upgrade", "host", "content-length", "accept-encoding"];
 
+// True once the API has answered. Reset when a call cannot reach it (for example after the API restarts).
+let apiUp = false;
+
+/** Waits up to `ms` for the API's health check to answer, so a request sent while it is still starting is not lost. */
+async function waitForApi(api: string, ms: number) {
+  const until = Date.now() + ms;
+  while (Date.now() < until) {
+    try {
+      const r = await fetch(`${api}/api/health`, { cache: "no-store", signal: AbortSignal.timeout(3000) });
+      if (r.ok) {
+        apiUp = true;
+        return true;
+      }
+    } catch {
+      // not listening yet
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  return false;
+}
+
 async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const api = (process.env.API_URL || "http://localhost:8000").replace(/\/$/, "");
   const { path } = await ctx.params;
@@ -20,11 +41,23 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
     init.duplex = "half";
   }
 
+  const starting = () => Response.json({ detail: "Legal Core Solutions is starting up. Please try again in a few seconds." }, { status: 503 });
+  // A form sent while the API is still starting (or restarting) would be lost, so hold it until the API answers.
+  // The check is a quick local call; forms cannot be resent automatically once their body has been read.
+  if ((init.body || !apiUp) && !(await waitForApi(api, 45_000))) return starting();
+
   let res: Response;
   try {
     res = await fetch(target, init);
   } catch {
-    return Response.json({ detail: "Legal Core Solutions is starting up. Please try again in a few seconds." }, { status: 503 });
+    apiUp = false;
+    // A request without a body can safely be sent again once the API is back.
+    if (init.body || !(await waitForApi(api, 20_000))) return starting();
+    try {
+      res = await fetch(target, init);
+    } catch {
+      return starting();
+    }
   }
   const out = new Headers();
   res.headers.forEach((v, k) => {

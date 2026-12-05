@@ -25,6 +25,24 @@ fi
 uvicorn app.main:app --host 127.0.0.1 --port 8000 &
 API_PID=$!
 
+# Open the public port only once the API answers. Until then the host keeps visitors waiting on its own
+# "starting" screen, instead of showing the website with forms that fail with "starting up".
+python - "$API_PID" <<'PY'
+import os, sys, time, urllib.request
+pid = int(sys.argv[1])
+for _ in range(240):  # up to about 2 minutes on a slow free instance
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        sys.exit("The API stopped while starting. See the messages above.")
+    try:
+        urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=2)
+        sys.exit(0)
+    except Exception:
+        time.sleep(0.5)
+print("The API is slow to start; starting the website anyway.")
+PY
+
 cd "$APP_DIR/web"
 API_URL=http://127.0.0.1:8000 HOSTNAME=0.0.0.0 PORT="$PORT" node server.js &
 WEB_PID=$!
