@@ -8,6 +8,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
+# Customer sign-in, registration and request tracking stay hidden unless this is "true" (see frontend/lib/site.ts).
+ARG NEXT_PUBLIC_ENABLE_ACCOUNTS=""
+ENV NEXT_PUBLIC_ENABLE_ACCOUNTS=$NEXT_PUBLIC_ENABLE_ACCOUNTS
 RUN npm run build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/
 
 FROM python:3.12-slim

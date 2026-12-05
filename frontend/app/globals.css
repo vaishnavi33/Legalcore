@@ -219,6 +219,8 @@ textarea { min-height: 120px; resize: vertical; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .done:not(.pill) { border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; background: var(--paper); }
+.follow-up { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 8px; background: var(--paper); }
+.follow-up p { margin: 0; }
 .ref { font-family: var(--mono); font-size: 1.35rem; color: var(--court); word-break: break-all; letter-spacing: 0.04em; }
 .files { list-style: none; padding: 0; display: grid; gap: 6px; }
 .files li { display: flex; justify-content: space-between; gap: 10px; font-size: 0.92rem; }

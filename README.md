@@ -89,6 +89,7 @@ GitHub Actions runs the backend tests against PostgreSQL and type-checks and bui
 - **Email, virus scanning.** Set `SMTP_*` and `CLAMD_HOST`. Admin, System shows what is set up and logs every notification attempt with its real result.
 - **Knowledge Centre articles.** Edit `frontend/lib/articles.ts`. Articles show "Awaiting review by a qualified advocate" until `reviewedBy` is filled in.
 - **Staff accounts and roles.** Admin, People and roles.
+- **Customer sign-in and request tracking (off by default).** While the site runs without a lasting database, Sign In, Register and Track Request are hidden: `/register` and `/track-request` show "page not found", and after a request is sent the customer sees the head office phone and WhatsApp instead of a tracking link. Staff still sign in at `/login` (not linked anywhere, hidden from search engines). To turn everything back on, set `NEXT_PUBLIC_ENABLE_ACCOUNTS=true` where the website is built (for example in Render's environment settings) and redeploy.
 
 ## Not built yet
 

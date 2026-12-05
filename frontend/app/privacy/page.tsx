@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Crumbs } from "@/components/Blocks";
-import { SITE } from "@/lib/site";
+import { ACCOUNTS_ENABLED, SITE } from "@/lib/site";
 
 export const metadata = { title: "Privacy Notice" };
 
@@ -61,7 +61,7 @@ export default function Privacy() {
             <li>Documents are stored privately, never in public folders, and are opened only through short-lived links after a permission check.</li>
             <li>Connections to the website use encryption in transit.</li>
             <li>We do not store your documents or personal details in your browser&apos;s local storage.</li>
-            <li>Guest tracking requires a one-time code, so a reference number alone does not reveal your request.</li>
+            {ACCOUNTS_ENABLED && <li>Guest tracking requires a one-time code, so a reference number alone does not reveal your request.</li>}
           </ul>
 
           <h2>How long we keep it</h2>

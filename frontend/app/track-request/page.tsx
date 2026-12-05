@@ -1,9 +1,12 @@
+import { notFound } from "next/navigation";
+import { ACCOUNTS_ENABLED } from "@/lib/site";
 import { Crumbs } from "@/components/Blocks";
 import TrackForm from "@/components/TrackForm";
 
 export const metadata = { title: "Track Request" };
 
 export default function Track() {
+  if (!ACCOUNTS_ENABLED) notFound();
   return (
     <>
       <Crumbs items={[["Track Request"]]} />

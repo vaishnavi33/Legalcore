@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ACCOUNTS_ENABLED } from "@/lib/site";
 import { ArticleCards, Band, BranchTiles, Fork, Steps } from "@/components/Blocks";
 import { ClockIcon, FileIcon, ShieldIcon } from "@/components/Icons";
 import SiteSearch from "@/components/SiteSearch";
@@ -25,7 +26,11 @@ export default function Home() {
                 How it works
               </Link>
             </div>
-            <p className="note">No account needed. Track your request with your reference number and a one-time code.</p>
+            <p className="note">
+              {ACCOUNTS_ENABLED
+                ? "No account needed. Track your request with your reference number and a one-time code."
+                : "No account needed. Our team contacts you by phone or WhatsApp after you submit."}
+            </p>
           </div>
           <div className="mh-side">
             <div style={{ display: "grid", gap: 8 }}>

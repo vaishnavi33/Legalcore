@@ -1,5 +1,6 @@
 import { BRANCHES } from "./content";
 import { AUD_BASE, FORM_PAGES } from "./forms";
+import { ACCOUNTS_ENABLED } from "./site";
 
 type Item = [string, string];
 export interface NavGroup {
@@ -13,6 +14,8 @@ const pick = (aud: "lawyer" | "individual" | "business", slugs: string[]): Item[
     const p = FORM_PAGES[aud].find((x) => x.slug === s)!;
     return [p.title, `${AUD_BASE[aud]}/${p.slug}`];
   });
+
+const TRACK: Item[] = ACCOUNTS_ENABLED ? [["Track Request", "/track-request"]] : [];
 
 // Purpose-based menus, in the order the business asked for.
 export const NAV: NavGroup[] = [
@@ -32,12 +35,12 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "For Lawyers",
-    items: [...pick("lawyer", ["drafting", "research", "documents", "case-preparation", "document-review"]), ["Track Request", "/track-request"]],
+    items: [...pick("lawyer", ["drafting", "research", "documents", "case-preparation", "document-review"]), ...TRACK],
     all: ["Lawyer services", "/lawyers"],
   },
   {
     title: "For Individuals",
-    items: [...pick("individual", ["request", "legal-opinion", "legal-notice", "agreement", "property", "document-review", "consultation"]), ["Track Request", "/track-request"]],
+    items: [...pick("individual", ["request", "legal-opinion", "legal-notice", "agreement", "property", "document-review", "consultation"]), ...TRACK],
     all: ["Help for individuals", "/individuals"],
   },
   {
