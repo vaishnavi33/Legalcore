@@ -80,18 +80,3 @@ export function BranchContact({ slug, name, state }: { slug: string; name: strin
     </div>
   );
 }
-
-export function DemoBanner() {
-  const [demo, setDemo] = useState(false);
-  useEffect(() => {
-    loadConfig().then((c) => setDemo(!!c?.demo_mode));
-  }, []);
-  if (!demo) return null;
-  return (
-    <div className="demo-banner" role="note">
-      <div className="wrap">
-        <b>Demonstration site.</b> All people and cases shown are fictional. Please do not upload real documents or personal information.
-      </div>
-    </div>
-  );
-}
