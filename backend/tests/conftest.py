@@ -12,6 +12,7 @@ os.environ["RATE_LIMIT_OTP_PER_HOUR"] = "1000"
 os.environ["DEMO_PASSWORD"] = "Demo@12345"
 os.environ["DEMO_ADMIN_ENABLED"] = "true"
 os.environ["DEMO_MODE"] = "true"
+os.environ["OWNER_ALERT_WEBHOOK"] = ""  # never send test forms to the real Google Sheet
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
