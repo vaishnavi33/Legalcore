@@ -53,6 +53,9 @@ services:
         sync: false
       - key: OWNER_ALERT_EMAILS
         sync: false
+      # Your own domain once it is connected (see documentation/deployment.md), e.g. https://www.legalcore.in
+      - key: PUBLIC_SITE_URL
+        sync: false
 
   - type: web
     name: legalcore-web-vaishnavi33
@@ -67,3 +70,6 @@ services:
       # If Render gives the API a different address, change this value. No rebuild is needed.
       - key: API_URL
         value: https://legalcore-api-vaishnavi33.onrender.com
+      # Your own domain once it is connected, e.g. https://www.legalcore.in. Changing it needs a redeploy.
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
