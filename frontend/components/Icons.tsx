@@ -78,3 +78,76 @@ export const SearchIcon = () => (
     <path d="M20 20l-3.5-3.5" />
   </svg>
 );
+
+export const GlobeIcon = ({ size = 18 }: { size?: number }) => (
+  <I size={size}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+  </I>
+);
+
+export const PhoneIcon = ({ size = 20 }: { size?: number }) => (
+  <I size={size}>
+    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+  </I>
+);
+
+export const WhatsAppIcon = ({ size = 20 }: { size?: number }) => (
+  <I size={size}>
+    <path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z" />
+    <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1a4.5 4.5 0 0 1-2.5-2.5l1-1-1-2z" />
+  </I>
+);
+
+export const HelpIcon = ({ size = 22 }: { size?: number }) => (
+  <I size={size}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.1" />
+  </I>
+);
+
+export const InfoIcon = ({ size = 20 }: { size?: number }) => (
+  <I size={size}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5M12 7.8v.1" />
+  </I>
+);
+
+export const StarIcon = ({ size = 26, filled = false }: { size?: number; filled?: boolean }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />
+  </svg>
+);
+
+export const MailIcon = ({ size = 20 }: { size?: number }) => (
+  <I size={size}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3 7l9 6 9-6" />
+  </I>
+);
+
+export const UserIcon = ({ size = 20 }: { size?: number }) => (
+  <I size={size}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </I>
+);
+
+export const ArrowUpIcon = ({ size = 20 }: { size?: number }) => (
+  <I size={size}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </I>
+);
+
+export const CloseIcon = ({ size = 18 }: { size?: number }) => (
+  <I size={size}>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </I>
+);
+
+export const CheckCircleIcon = ({ size = 26 }: { size?: number }) => (
+  <I size={size}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M8 12.5l2.7 2.7L16 10" />
+  </I>
+);

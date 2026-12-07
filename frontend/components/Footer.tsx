@@ -37,14 +37,25 @@ export default function Footer() {
             <Link href="/locations">Our Locations</Link>
             <Link href="/knowledge">Knowledge Centre</Link>
             {ACCOUNTS_ENABLED && <Link href="/track-request">Track Request</Link>}
+            {ACCOUNTS_ENABLED && <Link href="/login">Sign In</Link>}
+            {ACCOUNTS_ENABLED && <Link href="/register">Create account</Link>}
+            <Link href="/feedback">Send feedback</Link>
             <Link href="/contact">Contact Us</Link>
-            {SITE.phone && <a href={telHref(SITE.phone)}>Call {SITE.phone}</a>}
+            {SITE.phone && (
+              <a href={telHref(SITE.phone)}>
+                Call <span translate="no">{SITE.phone}</span>
+              </a>
+            )}
             {SITE.whatsapp && (
               <a href={waHref(SITE.whatsapp)} target="_blank" rel="noopener noreferrer">
                 WhatsApp us
               </a>
             )}
-            {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+            {SITE.email && (
+              <a href={`mailto:${SITE.email}`} translate="no">
+                {SITE.email}
+              </a>
+            )}
           </div>
           <div>
             <h4>Your data</h4>

@@ -1,3 +1,4 @@
+import EnglishOnlyNote from "@/components/EnglishOnlyNote";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArticleCards, Crumbs } from "@/components/Blocks";
@@ -25,6 +26,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <Crumbs items={[["Knowledge Centre", "/knowledge"], [a.category]]} />
+      <EnglishOnlyNote />
       <article className="wrap article">
         <header className="page-head">
           <span className="label">{a.category}</span>

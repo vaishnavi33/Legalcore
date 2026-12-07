@@ -1,3 +1,4 @@
+import EnglishOnlyNote from "@/components/EnglishOnlyNote";
 import Link from "next/link";
 import { Crumbs } from "@/components/Blocks";
 
@@ -7,6 +8,7 @@ export default function Terms() {
   return (
     <>
       <Crumbs items={[["Terms of Service"]]} />
+      <EnglishOnlyNote />
       <article className="wrap article">
         <header className="page-head">
           <span className="label">Terms</span>

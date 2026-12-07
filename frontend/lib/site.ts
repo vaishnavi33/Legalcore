@@ -9,11 +9,10 @@ export const SITE = {
   grievanceEmail: process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL || "legalcoresolutions8@gmail.com",
 };
 
-// Customer accounts and request tracking (Sign In, Register, Track Request, the "Open/Track this request" links).
-// Off while the site runs without a lasting database: accounts and request statuses would vanish on every restart.
-// To turn them back on, set NEXT_PUBLIC_ENABLE_ACCOUNTS=true where the site is built (for example in Render's
-// environment settings) and redeploy, or change the fallback below to true. No code was removed.
-export const ACCOUNTS_ENABLED = process.env.NEXT_PUBLIC_ENABLE_ACCOUNTS === "true";
+// Customer accounts and request tracking (Sign In, Register, Track Request, My account, request history).
+// On by default. Accounts and history are kept for good only when the site has a lasting database (DATABASE_URL);
+// to hide them again, set NEXT_PUBLIC_ENABLE_ACCOUNTS=false where the site is built and redeploy.
+export const ACCOUNTS_ENABLED = process.env.NEXT_PUBLIC_ENABLE_ACCOUNTS !== "false";
 
 // Digits only, for tel: links.
 export const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { ACCOUNTS_ENABLED } from "@/lib/site";
 import AuthForm from "@/components/AuthForm";
+import { ACCOUNTS_ENABLED } from "@/lib/site";
 
 export const metadata = { title: "Create Account" };
 

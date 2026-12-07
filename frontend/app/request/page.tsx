@@ -1,4 +1,5 @@
 import { Crumbs } from "@/components/Blocks";
+import InfoBanner from "@/components/InfoBanner";
 import RequestForm from "@/components/RequestForm";
 
 export const metadata = { title: "Submit a Legal Request", description: "Send a request to Legal Core Solutions without creating an account." };
@@ -14,6 +15,9 @@ export default function Page() {
       </div>
       <section className="blk" style={{ paddingTop: 0 }}>
         <div className="wrap">
+          <InfoBanner id="form-tips" tone="help" title="Tips for a quick response">
+            Write in your own words, in any language you are comfortable with. Mention any court date or deadline. Attach photos or PDFs of your papers if you have them. You can send more documents later.
+          </InfoBanner>
           <RequestForm title="Your request" />
         </div>
       </section>

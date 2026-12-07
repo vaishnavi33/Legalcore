@@ -59,6 +59,7 @@ export interface User {
   lawyer_status: string | null;
   enrolment_number: string | null;
   is_active: boolean;
+  created_at?: string | null;
 }
 
 export type Audience = "lawyer" | "individual" | "business";
@@ -160,6 +161,7 @@ export interface PublicConfig {
   earliest_needed_by: string;
   max_upload_mb: number;
   max_files_per_request: number;
+  email_codes?: boolean;
 }
 
 export const STAFF_ROLES = ["drafting_staff", "support_staff", "advocate_reviewer", "branch_manager", "admin", "super_admin"];

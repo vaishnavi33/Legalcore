@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { isAdmin, isManager, isStaff } from "@/lib/api";
 import { ROLE_LABELS } from "@/lib/content";
 import { NAV, UTILITY } from "@/lib/nav";
 import { ACCOUNTS_ENABLED } from "@/lib/site";
 import { Chevron, Logo, SearchIcon } from "./Icons";
+import LanguageSwitcher from "./LanguageSwitcher";
 import SiteSearch from "./SiteSearch";
 import { useUser } from "./UserProvider";
 
@@ -45,7 +46,6 @@ export default function Header() {
   const [openDd, setOpenDd] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
   const nav = useRef<HTMLElement>(null);
   const { user, logout } = useUser();
 
@@ -94,7 +94,11 @@ export default function Header() {
                 Track Request
               </Link>
             )}
+            <Link href="/feedback" aria-current={here("/feedback") ? "page" : undefined}>
+              Feedback
+            </Link>
           </nav>
+          <LanguageSwitcher />
         </div>
       </div>
       <div className="wrap bar">
@@ -105,6 +109,9 @@ export default function Header() {
             <small>Legal support &amp; coordination</small>
           </span>
         </Link>
+        <div className="bar-tools mobile-bar">
+          <LanguageSwitcher compact />
+        </div>
         <button className="burger" aria-expanded={menuOpen} aria-controls="menu" onClick={() => setMenuOpen((m) => !m)}>
           {menuOpen ? "Close" : "Menu"}
         </button>
@@ -163,6 +170,9 @@ export default function Header() {
               <Link href="/dashboard" onClick={close}>
                 My dashboard
               </Link>
+              <Link href="/account" onClick={close}>
+                My account
+              </Link>
               <Link href="/dashboard?tab=mine" onClick={close}>
                 My requests
               </Link>
@@ -189,17 +199,21 @@ export default function Header() {
                 className="all"
                 onClick={async () => {
                   close();
-                  await logout();
-                  router.push("/");
+                  await logout("/");
                 }}
               >
                 Sign out
               </button>
             </Dropdown>
           ) : ACCOUNTS_ENABLED ? (
-            <Link className="signin" href={`/login${pathname && pathname !== "/" && pathname !== "/login" ? `?next=${encodeURIComponent(pathname)}` : ""}`}>
-              Sign In
-            </Link>
+            <span className="auth-btns">
+              <Link className="signin" href={`/login${pathname && !["/", "/login", "/register", "/forgot-password"].includes(pathname) ? `?next=${encodeURIComponent(pathname)}` : ""}`}>
+                Sign In
+              </Link>
+              <Link className="register" href="/register">
+                Register
+              </Link>
+            </span>
           ) : null}
         </nav>
       </div>

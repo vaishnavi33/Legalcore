@@ -1,3 +1,4 @@
+import EnglishOnlyNote from "@/components/EnglishOnlyNote";
 import Link from "next/link";
 import { Crumbs } from "@/components/Blocks";
 import { ACCOUNTS_ENABLED, SITE } from "@/lib/site";
@@ -8,6 +9,7 @@ export default function Privacy() {
   return (
     <>
       <Crumbs items={[["Privacy Notice"]]} />
+      <EnglishOnlyNote />
       <article className="wrap article">
         <header className="page-head">
           <span className="label">Your data</span>

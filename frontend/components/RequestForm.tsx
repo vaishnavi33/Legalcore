@@ -228,7 +228,7 @@ export default function RequestForm({
         <h2>{title}</h2>
         <p className="muted">
           No account needed. Fields marked <span aria-hidden="true">*</span>
-          <span className="sr-only">with an asterisk</span> are required. You may write in English or Telugu.
+          <span className="sr-only">with an asterisk</span> are required. You may write in any language you are comfortable with.
         </p>
       </div>
       <form onSubmit={submit} noValidate>

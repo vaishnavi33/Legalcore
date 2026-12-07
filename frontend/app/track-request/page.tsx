@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ACCOUNTS_ENABLED } from "@/lib/site";
 import { Crumbs } from "@/components/Blocks";
+import InfoBanner from "@/components/InfoBanner";
 import TrackForm from "@/components/TrackForm";
 
 export const metadata = { title: "Track Request" };
@@ -17,6 +18,9 @@ export default function Track() {
       </div>
       <section className="blk" style={{ paddingTop: 0 }}>
         <div className="wrap">
+          <InfoBanner id="track-tip" tone="help" title="Have an account?">
+            Sign in to see all your requests in one place, with their full history, without entering a code each time. Requests you sent as a guest are added to your account when you sign in with a one-time code sent to the same email.
+          </InfoBanner>
           <TrackForm />
         </div>
       </section>

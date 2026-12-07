@@ -19,7 +19,7 @@ const COPY: Record<Aud, { label: string; h1: string; lead: string; points: strin
     label: "For individuals and families",
     h1: "Clear help with a legal matter.",
     lead: "Tell us what is happening. We work out what you need and coordinate the right professional. Legal opinions and advice are given only by qualified advocates.",
-    points: ["No account needed to start", "Write in English or Telugu", "Opinions only from qualified advocates", "Track your request securely"],
+    points: ["No account needed to start", "Write in your own language", "Opinions only from qualified advocates", "Track your request securely"],
   },
   business: {
     label: "For businesses and organisations",
