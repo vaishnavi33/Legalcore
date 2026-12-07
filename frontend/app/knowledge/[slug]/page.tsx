@@ -97,14 +97,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <p className="note">Statutes are available on India Code, the official repository of central legislation. State laws and rules may also apply.</p>
             </section>
             <div className="callout">
-              <b>This is general information, not legal advice.</b> The law may have changed, and every situation is different. For advice on your matter, speak to a
-              qualified advocate.
+              <b>This is general information, not legal advice.</b> The law may have changed, and every situation is different. For advice on your matter, speak to an
+              advocate of your choice.
               <div className="btns" style={{ marginTop: 12 }}>
-                <Link className="btn" href="/individuals/legal-opinion">
-                  Ask for a legal opinion
-                </Link>
-                <Link className="btn ghost" href="/request">
-                  Submit a request
+                <Link className="btn ghost" href="/knowledge">
+                  More articles
                 </Link>
               </div>
             </div>

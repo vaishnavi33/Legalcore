@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import DisclaimerGate from "@/components/DisclaimerGate";
 import HelpWidget from "@/components/HelpWidget";
 import { I18nProvider } from "@/components/I18nProvider";
 import Motion from "@/components/Motion";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
             <HelpWidget />
             <Motion />
+            <DisclaimerGate />
           </UserProvider>
         </I18nProvider>
       </body>

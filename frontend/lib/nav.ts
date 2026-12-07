@@ -70,7 +70,7 @@ export interface MegaGroup {
 }
 export const MEGA: MegaGroup[] = [
   { title: "For Lawyers", hint: "Drafting and research support", href: "/lawyers", icon: "lawyer", items: pick("lawyer", ["drafting", "research", "documents", "case-preparation"]) },
-  { title: "For Individuals", hint: "Advice from qualified advocates", href: "/individuals", icon: "individual", items: pick("individual", ["legal-opinion", "legal-notice", "agreement", "property"]) },
+  { title: "For Individuals", hint: "Notices, agreements and papers", href: "/individuals", icon: "individual", items: pick("individual", ["legal-opinion", "legal-notice", "agreement", "property"]) },
   { title: "For Businesses", hint: "Contracts and documentation", href: "/businesses", icon: "business", items: pick("business", ["agreements", "contracts", "employment", "support"]) },
 ];
 export const MAIN_LINKS: Item[] = [

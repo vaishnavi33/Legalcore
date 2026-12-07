@@ -29,7 +29,7 @@ export default function Home() {
             </div>
             <ul className="mh-points">
               <li>No account needed</li>
-              <li>Qualified advocates for advice</li>
+              <li>Help in your language</li>
               <li>7 languages</li>
             </ul>
           </div>
@@ -98,7 +98,7 @@ export default function Home() {
                 <PersonIcon />
               </span>
               <h3>I need legal help</h3>
-              <p>Clear answers from qualified advocates.</p>
+              <p>Notices, agreements and property papers.</p>
               <span className="door-peek" aria-hidden="true">
                 <span>Legal opinion</span>
                 <span>Legal notice</span>

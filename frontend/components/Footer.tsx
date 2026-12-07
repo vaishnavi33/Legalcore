@@ -68,9 +68,9 @@ export default function Footer() {
         <div className="disclaimer">
           <span>© {new Date().getFullYear()} Legal Core Solutions. Serving Anantapur, Puttaparthi, Vijayawada, Visakhapatnam, Kurnool and Hyderabad.</span>
           <span>
-            Legal Core Solutions is a legal support and coordination agency. It is not a law firm and does not advertise or solicit work for advocates. Legal
-            opinions, legal advice and representation are provided only by appropriately qualified advocates, subject to applicable Indian law and
-            professional rules. Information on this website is general and is not legal advice. No outcome is guaranteed.
+            Legal Core Solutions is a legal support and documentation agency. It is not a law firm and does not practise law. In line with the Bar Council
+            of India Rules, it does not advertise or solicit work for any advocate and does not publish advocates&apos; names, ratings or reviews. Legal advice and representation are given only by advocates, under their own professional rules. Information on
+            this website is general and is not legal advice. No outcome is guaranteed.
           </span>
         </div>
       </div>

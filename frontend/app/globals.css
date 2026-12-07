@@ -897,3 +897,15 @@ header.site .logo, footer.site .logo { background: none; padding: 0; border-radi
 footer.site .logo { width: 40px; height: 40px; box-shadow: 0 0 0 1px rgb(226 194 122 / 0.35); }
 @media (prefers-color-scheme: dark) { header.site .logo { background: none; padding: 0; box-shadow: 0 0 0 1px rgb(226 194 122 / 0.35); } }
 @media (max-width: 480px) { header.site .logo { width: 40px; height: 40px; } }
+
+/* Bar Council of India disclaimer shown before entering the site */
+html.gated body { overflow: hidden; }
+.gate { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgb(6 15 30 / 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: rise 0.25s var(--ease); }
+.gate-card { width: min(640px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--card); color: var(--ink); border-radius: 20px; border-top: 4px solid var(--gold); padding: clamp(20px, 4vw, 32px); box-shadow: var(--shadow-lg); display: grid; gap: 12px; }
+.gate-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.gate-card h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); }
+.gate-card p { margin: 0; }
+.gate-list { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; color: var(--ink); }
+.gate-list li::marker { color: var(--gold); }
+.gate .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.gate .lang-btn span, .gate .lang-btn .chev { display: inline; }
