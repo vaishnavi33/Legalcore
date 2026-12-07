@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from app.api import admin, auth, catalog, notifications, requests, track
+from app.api import admin, auth, catalog, feedback, notifications, requests, track
 from app.core.config import get_settings
 from app.core.db import engine
 
@@ -53,6 +53,7 @@ v1.include_router(requests.files_router)
 v1.include_router(notifications.router)
 v1.include_router(track.router)
 v1.include_router(admin.router)
+v1.include_router(feedback.router)
 app.include_router(v1)
 
 

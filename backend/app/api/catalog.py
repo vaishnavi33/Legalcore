@@ -4,6 +4,7 @@ from sqlalchemy import select
 from app.api.deps import DB, AdminUser, ManagerUser
 from app.models import Branch, Service
 from app.schemas import BranchOut, BranchUpdate, ServiceAdminOut, ServiceOut, ServiceUpdate
+from app.services import notify
 from app.services.audit import audit
 from app.services.permissions import can_manage_branch
 
@@ -23,6 +24,8 @@ def public_config() -> dict:
         "earliest_needed_by": earliest_needed_by().isoformat(),
         "max_upload_mb": s.max_upload_mb,
         "max_files_per_request": s.max_files_per_request,
+        # Whether one-time codes can be emailed (sign in with a code, forgotten password).
+        "email_codes": notify.email_available(),
     }
 
 

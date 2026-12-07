@@ -17,9 +17,54 @@ IST = timezone(timedelta(hours=5, minutes=30))
 AUDIENCE_LABELS = {"lawyer": "Lawyer", "individual": "Individual", "business": "Business"}
 
 
+_mail_probe: dict = {"url": "", "ok": False, "at": 0.0}
+
+
+def webhook_can_mail() -> bool:
+    """True when the Google Apps Script at OWNER_ALERT_WEBHOOK is version 2 or later, which can email any address
+    (sign-in codes, request updates, feedback). An older script would save such a message as a form row instead,
+    so we ask the script first (its doGet names its version) and remember the answer for a while."""
+    import time
+
+    url = get_settings().owner_alert_webhook
+    if not url:
+        return False
+    now = time.time()
+    if _mail_probe["url"] == url and now - _mail_probe["at"] < (3600 if _mail_probe["ok"] else 300):
+        return _mail_probe["ok"]
+    ok = False
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="GET"), timeout=10) as r:
+            ok = "legalcore-forms v2" in r.read(2000).decode(errors="replace")
+    except OSError:
+        ok = False
+    _mail_probe.update(url=url, ok=ok, at=now)
+    return ok
+
+
+def email_available() -> bool:
+    return get_settings().email_configured or webhook_can_mail()
+
+
+def _send_email_webhook(to: str, subject: str, body: str, reply_to: str) -> tuple[str, str]:
+    payload = {"action": "mail", "to": to, "subject": subject, "body": body, "replyTo": reply_to}
+    req = urllib.request.Request(
+        get_settings().owner_alert_webhook, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST"
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            text = r.read(500).decode(errors="replace").strip()
+        return ("sent", "") if text.startswith("ok") else ("failed", text[:300] or "No reply from the script")
+    except OSError as e:
+        return "failed", str(e)[:300]
+
+
 def _send_email(to: str, subject: str, body: str, *, reply_to: str = "", attachments: list[tuple[str, str, bytes]] | None = None) -> tuple[str, str]:
     s = get_settings()
     if not s.email_configured:
+        # No SMTP (Render's free plan blocks it): send from the owner's Gmail through the Google Apps Script when it can.
+        if webhook_can_mail():
+            return _send_email_webhook(to, subject, body, reply_to)
         return "not_configured", "Email is not set up"
     msg = EmailMessage()
     msg["From"], msg["To"], msg["Subject"] = s.smtp_from, to, subject
@@ -279,6 +324,25 @@ def notify_owner_registration(db: Session, name: str, mobile: str, email: str | 
     body += _line("Registered", _now_ist()) + _line("Name", name) + _line("Mobile", mobile) + _line("Email", email or "")
     fields = {"Registered": _now_ist(), "Name": name, "Mobile": mobile, "Email": email or ""}
     return owner_email(db, f"New account: {name}", body, reply_to=email or "", sheet="Registrations", fields=fields)
+
+
+def notify_feedback(db: Session, fb) -> list[Notification]:
+    """Website feedback: a row in the Feedback tab of the owner's Google Sheet (emailed to the owner by the script),
+    plus an email to FEEDBACK_EMAIL when that is a different address and email can be sent."""
+    s = get_settings()
+    stars = f"{fb.rating} of 5" if fb.rating else ""
+    subject = f"Website feedback: {fb.category or 'General'}{f' ({stars})' if stars else ''}"
+    body = "Someone sent feedback from the website.\n\n"
+    body += _line("Received", _now_ist()) + _line("Type", fb.category) + _line("Rating", stars) + _line("Name", fb.name)
+    body += _line("Email", fb.email) + _line("Phone", fb.phone) + _line("Page", fb.page) + _line("Language", fb.language)
+    body += _line("Signed in", "yes" if fb.user_id else "no") + f"\nMessage\n{fb.message}\n"
+    fields = {"Received": _now_ist(), "Type": fb.category, "Rating": stars, "Name": fb.name, "Email": fb.email, "Phone": fb.phone,
+              "Page": fb.page, "Language": fb.language, "Message": fb.message}
+    out = owner_email(db, subject, body, reply_to=fb.email, sheet="Feedback", fields=fields) if _owner_alerts_on() else []
+    owner_set = {e.lower() for e in s.owner_alert_list} | ({s.webhook_notify_email.lower()} if s.owner_alert_webhook else set())
+    if s.feedback_email and s.feedback_email.lower() not in owner_set:
+        out.append(send(db, "email", s.feedback_email, subject, body, reply_to=fb.email))
+    return out
 
 
 def delivered(ns: list[Notification]) -> list[str]:

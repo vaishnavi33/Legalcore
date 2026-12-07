@@ -1,4 +1,4 @@
-// Legal Core Solutions: save every website form in this Google Sheet.
+// Legal Core Solutions: save every website form in this Google Sheet. Version 2.
 // Each kind of form gets its own tab (Requests, Registrations, Follow-ups), one row per form, one column per field.
 // Uploaded files are saved in a Google Drive folder and linked from the row. Email is optional and off by default.
 // Works for both the full platform and the one-file website. No server settings, no passwords.
@@ -8,16 +8,34 @@
 // 2. Extensions -> Apps Script. Delete what is there and paste this whole file. Save.
 // 3. Deploy -> New deployment -> type "Web app". Execute as: Me. Who has access: Anyone. Deploy, then allow access.
 // 4. Copy the Web app URL (it ends in /exec) and send it to Claude.
+//
+// Updating from version 1: paste this file over the old one, Save, then Deploy -> Manage deployments -> pencil icon ->
+// Version: "New version" -> Deploy. The /exec URL stays the same. Version 2 adds website feedback (Feedback tab) and lets
+// the website email customers directly (sign-in codes, password resets, request updates) from this Gmail account.
 
 const SEND_EMAIL = false;                              // change to true to also get an email for each form
 const NOTIFY_EMAIL = "legalcoresolutions8@gmail.com";  // used only when SEND_EMAIL is true
 const FILES_FOLDER = "Legal Core Solutions uploads";   // Google Drive folder for uploaded files
 
+// The website asks for this to learn whether the script can send emails to customers. Keep the text unchanged.
+function doGet() {
+  return ContentService.createTextOutput("legalcore-forms v2 mail");
+}
+
 function doPost(e) {
+  const d0 = JSON.parse(e.postData.contents);
+  if (d0.action === "mail") {
+    // A message for one person: sign-in code, password reset, request update or feedback copy. Not saved in the Sheet.
+    if (!d0.to || !d0.subject) return ContentService.createTextOutput("missing to/subject");
+    const opts = { name: "Legal Core Solutions" };
+    if (d0.replyTo) opts.replyTo = d0.replyTo;
+    MailApp.sendEmail(d0.to, d0.subject, d0.body || "", opts);
+    return ContentService.createTextOutput("ok");
+  }
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const d = JSON.parse(e.postData.contents);
+    const d = d0;
     let tab, fields, subject, body, replyTo, files = [];
     if (d.fields) {
       // From the full platform.
