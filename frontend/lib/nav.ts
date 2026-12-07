@@ -59,3 +59,23 @@ export const UTILITY: Item[] = [
   ["Knowledge Centre", "/knowledge"],
   ["Contact Us", "/contact"],
 ];
+
+// The simpler header (hanish_UI): one "Services" menu grouped by who it is for, then a few plain links.
+export interface MegaGroup {
+  title: string;
+  hint: string;
+  href: string;
+  icon: "lawyer" | "individual" | "business";
+  items: Item[];
+}
+export const MEGA: MegaGroup[] = [
+  { title: "For Lawyers", hint: "Drafting and research support", href: "/lawyers", icon: "lawyer", items: pick("lawyer", ["drafting", "research", "documents", "case-preparation"]) },
+  { title: "For Individuals", hint: "Advice from qualified advocates", href: "/individuals", icon: "individual", items: pick("individual", ["legal-opinion", "legal-notice", "agreement", "property"]) },
+  { title: "For Businesses", hint: "Contracts and documentation", href: "/businesses", icon: "business", items: pick("business", ["agreements", "contracts", "employment", "support"]) },
+];
+export const MAIN_LINKS: Item[] = [
+  ["How It Works", "/how-it-works"],
+  ["Knowledge Centre", "/knowledge"],
+  ["About Us", "/about"],
+  ["Contact Us", "/contact"],
+];

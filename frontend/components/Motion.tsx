@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 // Gentle entrance animations: sections, cards and steps fade up as they scroll into view.
 // Nothing is hidden unless this script runs (the "motion" class), and people who ask for reduced motion see no animation.
-const TARGETS = "main section .sec-head, main .card, main .path, main .br, main .steps li, main .pillars > div, main .stat, main .desk, main .process li, main .band, main .callout";
+const TARGETS = "main section .sec-head, main .card, main .path, main .br, main .steps li, main .pillars > div, main .stat, main .desk, main .process li, main .band, main .callout, main .door, main .trio li, main .flip, main .cities, main .finale";
 
 export default function Motion() {
   const pathname = usePathname();

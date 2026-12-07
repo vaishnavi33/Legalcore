@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { ArticleCards, Band, BranchTiles, Fork, Steps } from "@/components/Blocks";
-import { ClockIcon, FileIcon, GlobeIcon, ShieldIcon } from "@/components/Icons";
-import InfoBanner from "@/components/InfoBanner";
+import FactCards from "@/components/FactCards";
+import { BuildingIcon, PersonIcon, ScaleIcon } from "@/components/Icons";
 import SiteSearch from "@/components/SiteSearch";
-import { ARTICLES } from "@/lib/articles";
-import { ACCOUNTS_ENABLED } from "@/lib/site";
+import { BRANCHES } from "@/lib/content";
+import { ACCOUNTS_ENABLED, SITE, waHref } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -64,8 +63,8 @@ export default function Home() {
             <span>Legal services</span>
           </div>
           <div>
-            <b>9</b>
-            <span>Clear steps, start to finish</span>
+            <b>3</b>
+            <span>Simple steps</span>
           </div>
           <div>
             <b>7</b>
@@ -74,101 +73,140 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="blk slim">
+      <section className="blk home-doors">
         <div className="wrap">
-          <InfoBanner id="home-welcome" tone="help" title="New here?">
-            Pick your language with the globe button at the top. Then search for what you need, or press Submit a request and describe your situation in your own words. Our team will guide you from there.
-          </InfoBanner>
+          <div className="sec-head center">
+            <span className="label">Start here</span>
+            <h2>Who are you?</h2>
+          </div>
+          <div className="doors">
+            <Link className="door" href="/lawyers">
+              <span className="door-ico">
+                <ScaleIcon />
+              </span>
+              <h3>I&apos;m a lawyer</h3>
+              <p>Drafts and research, ready for you to file.</p>
+              <span className="door-peek" aria-hidden="true">
+                <span>Case drafting</span>
+                <span>Legal research</span>
+                <span>Case preparation</span>
+              </span>
+              <span className="door-go">Explore →</span>
+            </Link>
+            <Link className="door alt" href="/individuals">
+              <span className="door-ico">
+                <PersonIcon />
+              </span>
+              <h3>I need legal help</h3>
+              <p>Clear answers from qualified advocates.</p>
+              <span className="door-peek" aria-hidden="true">
+                <span>Legal opinion</span>
+                <span>Legal notice</span>
+                <span>Property papers</span>
+              </span>
+              <span className="door-go">Explore →</span>
+            </Link>
+            <Link className="door biz" href="/businesses">
+              <span className="door-ico">
+                <BuildingIcon />
+              </span>
+              <h3>I run a business</h3>
+              <p>Contracts and paperwork, handled.</p>
+              <span className="door-peek" aria-hidden="true">
+                <span>Contracts</span>
+                <span>Employment papers</span>
+                <span>Recovery notices</span>
+              </span>
+              <span className="door-go">Explore →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="blk tint">
+        <div className="wrap">
+          <div className="sec-head center">
+            <span className="label">How it works</span>
+            <h2>Three steps. That&apos;s it.</h2>
+          </div>
+          <ol className="trio">
+            <li>
+              <span className="trio-n">1</span>
+              <h3>Tell us</h3>
+              <p>Describe it in your own words and language.</p>
+            </li>
+            <li>
+              <span className="trio-n">2</span>
+              <h3>We coordinate</h3>
+              <p>We bring in the right professional.</p>
+            </li>
+            <li>
+              <span className="trio-n">3</span>
+              <h3>It&apos;s done</h3>
+              <p>Follow the progress and receive your work.</p>
+            </li>
+          </ol>
+          <p className="center-link">
+            <Link className="more" href="/how-it-works">
+              See the full journey →
+            </Link>
+          </p>
         </div>
       </section>
 
       <section className="blk">
         <div className="wrap">
           <div className="sec-head center">
-            <span className="label">Who we serve</span>
-            <h2>One platform for three kinds of legal work</h2>
+            <span className="label">Did you know?</span>
+            <h2>Quick legal facts</h2>
+            <p className="muted">Tap a card to reveal the answer.</p>
           </div>
-          <Fork />
-        </div>
-      </section>
-
-      <section className="blk tint">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="label">How Legal Core Solutions works</span>
-            <h2>A managed service, not a marketplace</h2>
-            <p className="muted">
-              You do not browse or hire lawyers here. You tell us what you need; we understand the requirement, coordinate the right drafting professional or qualified
-              advocate, manage the documents, and keep you informed until the work is complete.
-            </p>
-          </div>
-          <div className="pillars">
-            <div>
-              <span className="p-ico">
-                <FileIcon />
-              </span>
-              <h3>One request, one record</h3>
-              <p>Every message, document and status change is kept against your request reference.</p>
-            </div>
-            <div>
-              <span className="p-ico">
-                <ShieldIcon />
-              </span>
-              <h3>Qualified advocates for advice</h3>
-              <p>Legal opinions, advice and representation are provided only by appropriately qualified advocates.</p>
-            </div>
-            <div>
-              <span className="p-ico">
-                <ClockIcon />
-              </span>
-              <h3>Clear progress</h3>
-              <p>See where your request stands at each step, from screening to delivery.</p>
-            </div>
-            <div>
-              <span className="p-ico">
-                <GlobeIcon size={26} />
-              </span>
-              <h3>In your language</h3>
-              <p>Read the website in English, Telugu, Hindi, Urdu, Kannada, Tamil or Malayalam.</p>
-            </div>
-          </div>
-          <div style={{ marginTop: 40 }}>
-            <Steps short />
-          </div>
-          <p style={{ marginTop: 24 }}>
-            <Link className="more" href="/how-it-works">
-              See all nine steps →
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      <section className="blk">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="label">Knowledge Centre</span>
-            <h2>Understand the basics</h2>
-          </div>
-          <ArticleCards list={ARTICLES.slice(0, 3)} />
-          <p style={{ marginTop: 22 }}>
+          <FactCards />
+          <p className="center-link">
             <Link className="more" href="/knowledge">
-              All articles →
+              Explore the Knowledge Centre →
             </Link>
           </p>
         </div>
       </section>
 
-      <section className="blk">
+      <section className="blk slim-b">
         <div className="wrap">
-          <div className="sec-head">
-            <span className="label">Our locations</span>
-            <h2>Serving six cities from one platform</h2>
-            <p className="muted">You never need to choose a branch. Our team allocates each request internally.</p>
+          <div className="cities">
+            <div>
+              <h2>Six cities. One team.</h2>
+              <p>You never need to choose a branch. We route your request for you.</p>
+            </div>
+            <div className="city-pills">
+              {BRANCHES.map((b) => (
+                <Link key={b.slug} href={`/locations/${b.slug}`}>
+                  {b.name}
+                </Link>
+              ))}
+            </div>
           </div>
-          <BranchTiles />
         </div>
       </section>
-      <Band />
+
+      <section className="blk">
+        <div className="wrap">
+          <div className="finale">
+            <div className="mh-glow" aria-hidden="true" />
+            <h2>Something legal on your mind?</h2>
+            <p>Tell us in your own words. We&apos;ll take it from there.</p>
+            <div className="btns">
+              <Link className="btn gold big" href="/request">
+                Submit a request
+              </Link>
+              {SITE.whatsapp && (
+                <a className="btn light big" href={waHref(SITE.whatsapp)} target="_blank" rel="noopener noreferrer">
+                  WhatsApp us
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { isAdmin, isManager, isStaff } from "@/lib/api";
 import { ROLE_LABELS } from "@/lib/content";
-import { NAV, UTILITY } from "@/lib/nav";
+import { MAIN_LINKS, MEGA } from "@/lib/nav";
 import { ACCOUNTS_ENABLED } from "@/lib/site";
-import { Chevron, Logo, SearchIcon } from "./Icons";
+import { BuildingIcon, Chevron, Logo, PersonIcon, ScaleIcon, SearchIcon } from "./Icons";
 import LanguageSwitcher from "./LanguageSwitcher";
 import SiteSearch from "./SiteSearch";
 import { useUser } from "./UserProvider";
@@ -20,6 +20,7 @@ function Dropdown({
   children,
   right,
   current,
+  mega,
 }: {
   id: string;
   title: React.ReactNode;
@@ -28,6 +29,7 @@ function Dropdown({
   children: React.ReactNode;
   right?: boolean;
   current?: boolean;
+  mega?: boolean;
 }) {
   return (
     <div className={`dd${open ? " open" : ""}${right ? " right" : ""}${current ? " cur" : ""}`}>
@@ -35,12 +37,14 @@ function Dropdown({
         {title}
         <Chevron />
       </button>
-      <div className="panel" id={id} hidden={!open}>
+      <div className={`panel${mega ? " mega" : ""}`} id={id} hidden={!open}>
         {children}
       </div>
     </div>
   );
 }
+
+const ICONS = { lawyer: <ScaleIcon />, individual: <PersonIcon />, business: <BuildingIcon /> };
 
 export default function Header() {
   const [openDd, setOpenDd] = useState<string | null>(null);
@@ -80,27 +84,6 @@ export default function Header() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <div className="topbar">
-        <div className="wrap topbar-in">
-          <span className="tagline">Your legal work. Simplified.</span>
-          <nav aria-label="Site">
-            {UTILITY.map(([t, h]) => (
-              <Link key={h} href={h} aria-current={here(h) ? "page" : undefined}>
-                {t}
-              </Link>
-            ))}
-            {ACCOUNTS_ENABLED && (
-              <Link href="/track-request" aria-current={here("/track-request") ? "page" : undefined}>
-                Track Request
-              </Link>
-            )}
-            <Link href="/feedback" aria-current={here("/feedback") ? "page" : undefined}>
-              Feedback
-            </Link>
-          </nav>
-          <LanguageSwitcher />
-        </div>
-      </div>
       <div className="wrap bar">
         <Link className="brand" href="/" aria-label="Legal Core Solutions home">
           <Logo />
@@ -119,35 +102,53 @@ export default function Header() {
           <div className="mobile-only" style={{ paddingBlock: 6 }} hidden={!menuOpen}>
             <SiteSearch onGo={close} />
           </div>
-          <div className="mobile-only util" hidden={!menuOpen}>
-            {UTILITY.map(([t, h]) => (
-              <Link key={h} href={h} onClick={close}>
-                {t}
-              </Link>
-            ))}
-          </div>
-          {NAV.map((g, i) => (
-            <Dropdown
-              key={g.title}
-              id={`dd${i}`}
-              title={g.title}
-              open={openDd === g.title}
-              onToggle={() => toggle(g.title)}
-              current={here(g.all[1])}
-            >
-              {g.items.map(([t, h]) => (
-                <Link key={t} href={h} onClick={close}>
-                  {t}
-                </Link>
+          <Dropdown id="dd-services" title="Services" mega open={openDd === "services"} onToggle={() => toggle("services")} current={["/services", "/lawyers", "/individuals", "/businesses", "/locations"].some(here)}>
+            <div className="mega-cols">
+              {MEGA.map((g) => (
+                <div className="mega-col" key={g.href}>
+                  <Link className="mega-head" href={g.href} onClick={close}>
+                    <span className="mega-ico">{ICONS[g.icon]}</span>
+                    <span>
+                      <b>{g.title}</b>
+                      <small>{g.hint}</small>
+                    </span>
+                  </Link>
+                  {g.items.map(([t, h]) => (
+                    <Link key={h} href={h} onClick={close}>
+                      {t}
+                    </Link>
+                  ))}
+                </div>
               ))}
-              <Link className="all" href={g.all[1]} onClick={close}>
-                {g.all[0]} →
+            </div>
+            <div className="mega-foot">
+              <Link href="/services" onClick={close}>
+                All services →
               </Link>
-            </Dropdown>
+              <Link href="/locations" onClick={close}>
+                Our Locations →
+              </Link>
+              {ACCOUNTS_ENABLED && (
+                <Link href="/track-request" onClick={close}>
+                  Track Request →
+                </Link>
+              )}
+            </div>
+          </Dropdown>
+          {MAIN_LINKS.map(([t, h]) => (
+            <Link key={h} href={h} onClick={close} aria-current={here(h) ? "page" : undefined}>
+              {t}
+            </Link>
           ))}
+          <Link className="mobile-only-link" href="/feedback" onClick={close}>
+            Feedback
+          </Link>
           <Link className="search-link" href="/search" aria-label="Search">
             <SearchIcon />
           </Link>
+          <span className="lang-desk">
+            <LanguageSwitcher compact />
+          </span>
           {user ? (
             <Dropdown
               id="dd-user"
@@ -210,11 +211,14 @@ export default function Header() {
               <Link className="signin" href={`/login${pathname && !["/", "/login", "/register", "/forgot-password"].includes(pathname) ? `?next=${encodeURIComponent(pathname)}` : ""}`}>
                 Sign In
               </Link>
-              <Link className="register" href="/register">
+              <Link className="register mobile-only-link" href="/register">
                 Register
               </Link>
             </span>
           ) : null}
+          <Link className="btn gold nav-cta" href="/request" onClick={close}>
+            Get help
+          </Link>
         </nav>
       </div>
     </header>
