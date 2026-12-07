@@ -29,7 +29,40 @@ Alternatively, create one Render **Web Service** from this repository with the *
 
  It loads fictional demo users and shows a demo banner, so use it for trying things out only. Set `DEMO_PASSWORD` in the Render dashboard (never in the repository). Free services sleep when nobody visits, and the first page after a while takes about a minute to load.
 
-## Run it on your computer
+## Run it with Docker on your computer
+
+Easiest: one container with everything inside (data is lost when it stops, like the free preview).
+
+```bash
+docker build -t legalcore .
+docker run --rm -p 10000:10000 -e COOKIE_SECURE=false legalcore
+# open http://localhost:10000
+```
+
+Or the full setup with its own database (`docker-compose.yml`):
+
+```bash
+cp .env.example .env
+# In .env, for your own computer: ENVIRONMENT=development, COOKIE_SECURE=false, CORS_ORIGINS=["http://localhost:3000"],
+# and set SECRET_KEY (python3 -c "import secrets; print(secrets.token_urlsafe(48))") and POSTGRES_PASSWORD.
+# The password in DATABASE_URL must match POSTGRES_PASSWORD.
+docker compose up -d --build
+docker compose ps            # api should say "healthy"
+# open http://localhost:3000
+```
+
+If a form says "Legal Core Solutions is starting up" for more than a minute, the website cannot reach the API:
+
+```bash
+docker compose ps                 # is "api" running and healthy, or restarting?
+docker compose logs --tail=50 api # the reason, for example "SECRET_KEY must be set" or a database password error
+docker compose up -d --build      # start again after fixing .env
+```
+
+With ENVIRONMENT=production the API refuses to start without a long SECRET_KEY, on purpose.
+COOKIE_SECURE=true (the default) needs https, so on plain http://localhost sign-in only stays if it is false.
+
+## Run it on your computer (without Docker)
 
 You need Python 3.12+, Node 22+ and PostgreSQL 16.
 

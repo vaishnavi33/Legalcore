@@ -41,7 +41,11 @@ async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }
     init.duplex = "half";
   }
 
-  const starting = () => Response.json({ detail: "Legal Core Solutions is starting up. Please try again in a few seconds." }, { status: 503 });
+  const starting = () => {
+    // Shows in "docker compose logs web" (or the host's log), so a stopped or misconfigured API is easy to spot.
+    console.error(`API not reachable at ${api}. Check that the API is running and that API_URL is correct.`);
+    return Response.json({ detail: "Legal Core Solutions is starting up. Please try again in a few seconds." }, { status: 503 });
+  };
   // A form sent while the API is still starting (or restarting) would be lost, so hold it until the API answers.
   // The check is a quick local call; forms cannot be resent automatically once their body has been read.
   if ((init.body || !apiUp) && !(await waitForApi(api, 45_000))) return starting();
