@@ -892,3 +892,8 @@ section.blk.slim-b { padding-block: 0; }
   .menu .nav-cta { padding-inline: 14px; margin-inline-start: 4px; }
   .brand small { display: none; }
 }
+/* LC emblem on a navy tile (new logo, 2026-12-08) */
+header.site .logo, footer.site .logo { background: none; padding: 0; border-radius: 12px; width: 46px; height: 46px; box-shadow: 0 4px 14px -6px rgb(11 31 58 / 0.6); }
+footer.site .logo { width: 40px; height: 40px; box-shadow: 0 0 0 1px rgb(226 194 122 / 0.35); }
+@media (prefers-color-scheme: dark) { header.site .logo { background: none; padding: 0; box-shadow: 0 0 0 1px rgb(226 194 122 / 0.35); } }
+@media (max-width: 480px) { header.site .logo { width: 40px; height: 40px; } }

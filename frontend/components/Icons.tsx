@@ -6,11 +6,11 @@ export const Chevron = () => (
   </svg>
 );
 
-/** The Legal Core Solutions mark (LC monogram with gold scales), cropped from the full logo in public/brand/logo-full.jpg.
+/** The Legal Core Solutions mark (LC monogram with gold scales), cropped from the full logo in public/brand/logo-full.jpg and set on a navy tile.
     It sits on an ivory tile wherever the background is dark, so the navy letters stay visible. */
 export const Logo = ({ size = 40 }: { size?: number }) => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src="/brand/logo-mark.png" alt="" aria-hidden="true" width={Math.round((size * 346) / 144)} height={size} className="logo" />
+  <img src="/brand/logo-mark.png" alt="" aria-hidden="true" width={size} height={size} className="logo" />
 );
 
 const I = ({ children, size = 26 }: { children: React.ReactNode; size?: number }) => (

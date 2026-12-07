@@ -44,7 +44,7 @@ export default function About() {
               src="/brand/logo-full.jpg"
               width={1536}
               height={1024}
-              alt="Legal Core Solutions logo: Advocate Service to the Public. Expert legal support, professional guidance, effective representation, timely service, reliable and transparent. Trust, integrity, justice."
+              alt="Legal Core logo: the letters L and C formed by a pillar and an arc, around the scales of justice."
             />
             <div className="card">
               <span className="label">Start here</span>
