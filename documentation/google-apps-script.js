@@ -9,7 +9,7 @@
 // 3. Deploy -> New deployment -> type "Web app". Execute as: Me. Who has access: Anyone. Deploy, then allow access.
 // 4. Copy the Web app URL (it ends in /exec) and send it to Claude.
 
-const SEND_EMAIL = false;                              // change to true to also get an email for each form
+const SEND_EMAIL = true;                               // an email for every form; set false to only save in the Sheet
 const NOTIFY_EMAIL = "legalcoresolutions8@gmail.com";  // used only when SEND_EMAIL is true
 const FILES_FOLDER = "Legal Core Solutions uploads";   // Google Drive folder for uploaded files
 

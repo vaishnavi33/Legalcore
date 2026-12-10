@@ -5,6 +5,11 @@ from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+OWNER_ALERT_WEBHOOK_DEFAULT = (
+    "https://script.google.com/macros/s/AKfycbwUOcVtMbGW5Ooh6gF5Km6UIIflIChdnMnE7mBv3udXCopXDukdRCC3zJ3JPsqXpyqI/exec"
+)
+
+
 class Settings(BaseSettings):
     """All settings come from environment variables (or a .env file)."""
 
@@ -41,8 +46,9 @@ class Settings(BaseSettings):
     owner_alert_attach_mb: int = 15
     # Alternative to SMTP: a Google Apps Script web app URL (ends in /exec) that emails the owner from their own Gmail
     # and logs each form in a Google Sheet. When set, owner alerts go there and OWNER_ALERT_EMAILS/SMTP are not needed.
-    # Defaults to the Legal Core Solutions script (legalcoresolutions8@gmail.com). Set OWNER_ALERT_WEBHOOK to override, or "" to turn off.
-    owner_alert_webhook: str = "https://script.google.com/macros/s/AKfycbwUOcVtMbGW5Ooh6gF5Km6UIIflIChdnMnE7mBv3udXCopXDukdRCC3zJ3JPsqXpyqI/exec"
+    # Defaults to the Legal Core Solutions script (legalcoresolutions8@gmail.com). Set OWNER_ALERT_WEBHOOK to another URL to
+    # override, or to "off" to turn it off. Left blank (as in a .env copied from .env.example), the default is used.
+    owner_alert_webhook: str = OWNER_ALERT_WEBHOOK_DEFAULT
     # Public address of the website, used for the "open in admin" link in owner alerts, e.g. https://legalcore.in
     public_site_url: str = ""
     sms_provider: str = ""  # not yet integrated; reserved for an Indian SMS gateway (DLT-registered templates)
@@ -61,6 +67,15 @@ class Settings(BaseSettings):
     rate_limit_track_per_min: int = 20
     rate_limit_create_per_min: int = 10
     rate_limit_otp_per_hour: int = 6
+
+    @field_validator("owner_alert_webhook", mode="before")
+    @classmethod
+    def _webhook(cls, v):
+        # A blank OWNER_ALERT_WEBHOOK used to switch alerts off without anyone noticing. Blank now means the default.
+        v = (v or "").strip()
+        if not v:
+            return OWNER_ALERT_WEBHOOK_DEFAULT
+        return "" if v.lower() in ("off", "none", "false", "0") else v
 
     @field_validator("database_url")
     @classmethod

@@ -150,3 +150,13 @@ def test_owner_alert_through_google_apps_script(api, monkeypatch):
         assert "secret123" not in json.dumps(got[0])
     finally:
         srv.shutdown()
+
+
+def test_blank_webhook_setting_uses_the_default_script():
+    """A .env copied from .env.example has OWNER_ALERT_WEBHOOK= (blank). That must not switch the alerts off."""
+    from app.core.config import OWNER_ALERT_WEBHOOK_DEFAULT, Settings
+
+    assert Settings(owner_alert_webhook="").owner_alert_webhook == OWNER_ALERT_WEBHOOK_DEFAULT
+    assert Settings(owner_alert_webhook="  ").owner_alert_webhook == OWNER_ALERT_WEBHOOK_DEFAULT
+    assert Settings(owner_alert_webhook="off").owner_alert_webhook == ""
+    assert Settings(owner_alert_webhook="https://example.org/exec").owner_alert_webhook == "https://example.org/exec"
