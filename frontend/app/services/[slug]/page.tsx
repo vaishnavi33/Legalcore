@@ -83,7 +83,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
       <section className="blk">
         <div className="wrap">
-          <RequestForm audience={audience} service={s.slug} title={s.slug === "other" ? "Tell us what you need" : `Request ${s.name}`} lockAudience={s.who.length === 1} />
+          <RequestForm audience={audience} service={s.slug} title={s.slug === "other" ? "Tell us what you need" : s.slug === "legal-query" ? "Describe your situation" : `Request ${s.name}`} lockAudience={s.who.length === 1} />
         </div>
       </section>
     </>

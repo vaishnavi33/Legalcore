@@ -993,3 +993,11 @@ header.site .logo, footer.site .logo { box-shadow: 0 6px 16px -8px rgb(10 31 24 
 .pill.new { background: var(--seal-soft); color: var(--seal); }
 .masthead h1 { font-size: clamp(2.7rem, 6.2vw, 4.9rem); font-weight: 750; letter-spacing: -0.04em; }
 .masthead h1 em { font-size: 1.08em; }
+
+/* Indic and Urdu scripts: letter-spacing splits joined letters, and the display fonts have no italics for them. */
+html[data-lang]:not([data-lang="en"]) *,
+html[data-lang]:not([data-lang="en"]) *::before,
+html[data-lang]:not([data-lang="en"]) *::after { letter-spacing: 0 !important; }
+html[data-lang]:not([data-lang="en"]) em,
+html[data-lang]:not([data-lang="en"]) i { font-style: normal; font-family: inherit; }
+html[data-lang]:not([data-lang="en"]) { --display: "Bricolage Grotesque", var(--body); --serif: "Instrument Serif", var(--body); }

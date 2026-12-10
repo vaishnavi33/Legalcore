@@ -179,9 +179,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head center">
             <span className="label">Free tools</span>
-            <h2>
-              Get ready <em>before</em> you start
-            </h2>
+            <h2>Get ready before you start</h2>
             <p className="muted">Simple tools and plain-language guides. No sign-in needed.</p>
           </div>
           <div className="bento">
