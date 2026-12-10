@@ -302,6 +302,9 @@ export const QUICK_LINKS: SearchEntry[] = ([
   { title: "How it works", href: "/how-it-works", hint: "Our process", keywords: ["how", "process", "steps", "works"] },
   { title: "Sign in or create account", href: "/login", hint: "Optional. One account for everyone", keywords: ["login", "log in", "sign in", "account", "register", "sign up", "password"] },
   { title: "Contact us", href: "/contact", hint: "Get in touch", keywords: ["contact", "phone", "call", "email", "whatsapp", "number"] },
+  { title: "Document checklists", href: "/checklists", hint: "What papers to gather", keywords: ["checklist", "documents needed", "papers", "what to bring", "prepare", "list"] },
+  { title: "Questions and answers", href: "/faq", hint: "Help and FAQ", keywords: ["faq", "question", "help", "answer", "how do i"] },
+  { title: "Legal disclaimer", href: "/disclaimer", hint: "What we are and are not", keywords: ["disclaimer", "bar council", "law firm", "advice"] },
   { title: "Privacy notice", href: "/privacy", hint: "How we handle your data", keywords: ["privacy", "data", "dpdp", "delete", "consent", "grievance"] },
 ] as SearchEntry[]).filter((q) => ACCOUNTS_ENABLED || !ACCOUNT_LINKS.includes(q.href));
 

@@ -7,6 +7,23 @@ export default function Footer() {
   return (
     <footer className="site">
       <div className="wrap">
+        <div className="foot-top">
+          <p className="foot-big">
+            Your legal work.
+            <br />
+            <em>Simplified.</em>
+          </p>
+          <div className="btns">
+            <Link className="btn gold" href="/request">
+              Submit a request
+            </Link>
+            {ACCOUNTS_ENABLED && (
+              <Link className="btn light" href="/track-request">
+                Track Request
+              </Link>
+            )}
+          </div>
+        </div>
         <div className="foot-brand">
           <Link className="brand" href="/" aria-label="Legal Core Solutions home">
             <Logo size={36} />
@@ -58,6 +75,13 @@ export default function Footer() {
             )}
           </div>
           <div>
+            <h4>Resources</h4>
+            <Link href="/knowledge">Knowledge Centre</Link>
+            <Link href="/checklists">Document checklists</Link>
+            <Link href="/faq">Questions and answers</Link>
+            <Link href="/disclaimer">Legal disclaimer</Link>
+          </div>
+          <div>
             <h4>Your data</h4>
             <Link href="/privacy">Privacy Notice</Link>
             <Link href="/terms">Terms of Service</Link>
@@ -68,11 +92,14 @@ export default function Footer() {
         <div className="disclaimer">
           <span>© {new Date().getFullYear()} Legal Core Solutions. Serving Anantapur, Puttaparthi, Vijayawada, Visakhapatnam, Kurnool and Hyderabad.</span>
           <span>
-            Legal Core Solutions is a legal support and documentation agency. It is not a law firm and does not practise law. In line with the Bar Council
+            <Link href="/disclaimer">Legal disclaimer</Link>. Legal Core Solutions is a legal support and documentation agency. It is not a law firm and does not practise law. In line with the Bar Council
             of India Rules, it does not advertise or solicit work for any advocate and does not publish advocates&apos; names, ratings or reviews. Legal advice and representation are given only by advocates, under their own professional rules. Information on
             this website is general and is not legal advice. No outcome is guaranteed.
           </span>
         </div>
+        <p className="foot-word" aria-hidden="true" translate="no">
+          Legal Core
+        </p>
       </div>
     </footer>
   );

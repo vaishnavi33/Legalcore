@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { isAdmin, isManager, isStaff } from "@/lib/api";
 import { ROLE_LABELS } from "@/lib/content";
-import { MAIN_LINKS, MEGA } from "@/lib/nav";
+import { MAIN_LINKS, MEGA, RESOURCES } from "@/lib/nav";
 import { ACCOUNTS_ENABLED } from "@/lib/site";
-import { BuildingIcon, Chevron, Logo, PersonIcon, ScaleIcon, SearchIcon } from "./Icons";
+import DisplayPrefs from "./DisplayPrefs";
+import { BookIcon, BuildingIcon, ChecklistIcon, Chevron, Logo, PersonIcon, QuestionIcon, ScaleIcon, SearchIcon, ShieldIcon } from "./Icons";
 import LanguageSwitcher from "./LanguageSwitcher";
 import SiteSearch from "./SiteSearch";
 import { useUser } from "./UserProvider";
@@ -21,6 +22,7 @@ function Dropdown({
   right,
   current,
   mega,
+  res,
 }: {
   id: string;
   title: React.ReactNode;
@@ -30,6 +32,7 @@ function Dropdown({
   right?: boolean;
   current?: boolean;
   mega?: boolean;
+  res?: boolean;
 }) {
   return (
     <div className={`dd${open ? " open" : ""}${right ? " right" : ""}${current ? " cur" : ""}`}>
@@ -37,7 +40,7 @@ function Dropdown({
         {title}
         <Chevron />
       </button>
-      <div className={`panel${mega ? " mega" : ""}`} id={id} hidden={!open}>
+      <div className={`panel${mega ? " mega" : ""}${res ? " res" : ""}`} id={id} hidden={!open}>
         {children}
       </div>
     </div>
@@ -45,6 +48,7 @@ function Dropdown({
 }
 
 const ICONS = { lawyer: <ScaleIcon />, individual: <PersonIcon />, business: <BuildingIcon /> };
+const RES_ICONS = { book: <BookIcon size={22} />, list: <ChecklistIcon size={22} />, faq: <QuestionIcon size={22} />, shield: <ShieldIcon /> };
 
 export default function Header() {
   const [openDd, setOpenDd] = useState<string | null>(null);
@@ -93,10 +97,12 @@ export default function Header() {
           </span>
         </Link>
         <div className="bar-tools mobile-bar">
+          <DisplayPrefs />
           <LanguageSwitcher compact />
         </div>
         <button className="burger" aria-expanded={menuOpen} aria-controls="menu" onClick={() => setMenuOpen((m) => !m)}>
-          {menuOpen ? "Close" : "Menu"}
+          <span className="burger-lines" aria-hidden="true" />
+          <span className="burger-label">{menuOpen ? "Close" : "Menu"}</span>
         </button>
         <nav className={`menu${menuOpen ? " show" : ""}`} id="menu" aria-label="Main" ref={nav}>
           <div className="mobile-only" style={{ paddingBlock: 6 }} hidden={!menuOpen}>
@@ -135,6 +141,17 @@ export default function Header() {
               )}
             </div>
           </Dropdown>
+          <Dropdown id="dd-res" title="Resources" res open={openDd === "res"} onToggle={() => toggle("res")} current={["/knowledge", "/faq", "/checklists", "/disclaimer"].some(here)}>
+            {RESOURCES.map((r) => (
+              <Link key={r.href} className="res-item" href={r.href} onClick={close}>
+                {RES_ICONS[r.icon]}
+                <span>
+                  <b>{r.title}</b>
+                  <small>{r.hint}</small>
+                </span>
+              </Link>
+            ))}
+          </Dropdown>
           {MAIN_LINKS.map(([t, h]) => (
             <Link key={h} href={h} onClick={close} aria-current={here(h) ? "page" : undefined}>
               {t}
@@ -146,6 +163,9 @@ export default function Header() {
           <Link className="search-link" href="/search" aria-label="Search">
             <SearchIcon />
           </Link>
+          <span className="prefs-desk">
+            <DisplayPrefs />
+          </span>
           <span className="lang-desk">
             <LanguageSwitcher compact />
           </span>
@@ -217,7 +237,7 @@ export default function Header() {
             </span>
           ) : null}
           <Link className="btn gold nav-cta" href="/request" onClick={close}>
-            Get help
+            Submit a request
           </Link>
         </nav>
       </div>

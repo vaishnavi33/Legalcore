@@ -9,7 +9,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 // services be used by a lay agency to practise law. Like Indian law-firm websites, visitors confirm this notice before entering.
 // The answer is kept in this browser only. The Privacy Notice and Terms stay readable without agreeing.
 const KEY = "lc_bci_ok_v1";
-const OPEN_PAGES = ["/privacy", "/terms"];
+const OPEN_PAGES = ["/privacy", "/terms", "/disclaimer"];
 
 export default function DisclaimerGate() {
   const pathname = usePathname();
@@ -73,7 +73,7 @@ export default function DisclaimerGate() {
               <li>Any information you use from this website is used at your own risk.</li>
             </ul>
             <p className="note">
-              <Link href="/terms">Terms of Service</Link> · <Link href="/privacy">Privacy Notice</Link>
+              <Link href="/disclaimer">Legal disclaimer</Link> · <Link href="/terms">Terms of Service</Link> · <Link href="/privacy">Privacy Notice</Link>
             </p>
             <div className="btns">
               <button type="button" className="btn gold" ref={agreeBtn} onClick={agree}>

@@ -75,7 +75,14 @@ export const MEGA: MegaGroup[] = [
 ];
 export const MAIN_LINKS: Item[] = [
   ["How It Works", "/how-it-works"],
-  ["Knowledge Centre", "/knowledge"],
   ["About Us", "/about"],
   ["Contact Us", "/contact"],
+];
+
+// Free, general information (no advertising): the Resources menu.
+export const RESOURCES: { title: string; hint: string; href: string; icon: "book" | "list" | "faq" | "shield" }[] = [
+  { title: "Knowledge Centre", hint: "Plain-language guides to common legal topics", href: "/knowledge", icon: "book" },
+  { title: "Document checklists", hint: "What papers to gather before you start", href: "/checklists", icon: "list" },
+  { title: "Questions and answers", hint: "How requests, tracking and privacy work", href: "/faq", icon: "faq" },
+  { title: "Legal disclaimer", hint: "What we are, and what we are not", href: "/disclaimer", icon: "shield" },
 ];

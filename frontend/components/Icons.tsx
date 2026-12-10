@@ -151,3 +151,66 @@ export const CheckCircleIcon = ({ size = 26 }: { size?: number }) => (
     <path d="M8 12.5l2.7 2.7L16 10" />
   </I>
 );
+
+export const SunIcon = ({ size = 18 }: { size?: number }) => (
+  <I size={size}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </I>
+);
+
+export const MoonIcon = ({ size = 18 }: { size?: number }) => (
+  <I size={size}>
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+  </I>
+);
+
+export const AutoIcon = ({ size = 18 }: { size?: number }) => (
+  <I size={size}>
+    <rect x="3" y="4" width="18" height="12" rx="2" />
+    <path d="M8 20h8M12 16v4" />
+  </I>
+);
+
+export const SlidersIcon = ({ size = 18 }: { size?: number }) => (
+  <I size={size}>
+    <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+    <circle cx="16" cy="7" r="2" />
+    <circle cx="10" cy="17" r="2" />
+  </I>
+);
+
+export const ChecklistIcon = ({ size = 26 }: { size?: number }) => (
+  <I size={size}>
+    <path d="M9 6h11M9 12h11M9 18h11" />
+    <path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17" />
+  </I>
+);
+
+export const BookIcon = ({ size = 26 }: { size?: number }) => (
+  <I size={size}>
+    <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
+    <path d="M4 19a2 2 0 0 1 2-2h13M8 7h7M8 11h5" />
+  </I>
+);
+
+export const QuestionIcon = ({ size = 26 }: { size?: number }) => (
+  <I size={size}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" />
+  </I>
+);
+
+export const RouteIcon = ({ size = 26 }: { size?: number }) => (
+  <I size={size}>
+    <circle cx="6" cy="19" r="2" />
+    <circle cx="18" cy="5" r="2" />
+    <path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8" />
+  </I>
+);
+
+export const ArrowRightIcon = ({ size = 18 }: { size?: number }) => (
+  <I size={size}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </I>
+);

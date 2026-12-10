@@ -1,27 +1,49 @@
 import Link from "next/link";
 import FactCards from "@/components/FactCards";
-import { BuildingIcon, PersonIcon, ScaleIcon } from "@/components/Icons";
+import { BookIcon, BuildingIcon, ChecklistIcon, PersonIcon, QuestionIcon, RouteIcon, ScaleIcon } from "@/components/Icons";
 import SiteSearch from "@/components/SiteSearch";
 import { BRANCHES } from "@/lib/content";
 import { ACCOUNTS_ENABLED, SITE, waHref } from "@/lib/site";
+
+// Service names only, as a moving ribbon under the banner. Plain information: no claims, numbers or names of people.
+const RIBBON = [
+  "Case Drafting",
+  "Legal Research",
+  "Legal Documentation",
+  "Agreement Drafting",
+  "Legal Notice Assistance",
+  "Document Review",
+  "Property Documentation Assistance",
+  "Contract Drafting Assistance",
+  "Employment Documentation",
+  "Case Preparation Assistance",
+];
 
 export default function Home() {
   return (
     <>
       <section className="masthead">
-        <div className="mh-glow" aria-hidden="true" />
+        <div className="aurora" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
         <div className="wrap masthead-in">
           <div className="mh-copy">
             <span className="eyebrow">Legal support &amp; coordination · Andhra Pradesh and Telangana</span>
             <h1>
-              Your legal work.
+              <span className="w" style={{ "--i": 0 } as React.CSSProperties}>
+                Your legal work.
+              </span>
               <br />
-              <em>Simplified.</em>
+              <em className="w" style={{ "--i": 2 } as React.CSSProperties}>
+                Simplified.
+              </em>
             </h1>
             <p className="lead">Professional legal support, documentation and coordination for lawyers, individuals and businesses.</p>
             <div className="btns">
               <Link className="btn gold big" href="/request">
-                Submit a request
+                Submit a request <span className="arr">→</span>
               </Link>
               <Link className="btn light big" href="/how-it-works">
                 How it works
@@ -30,54 +52,53 @@ export default function Home() {
             <ul className="mh-points">
               <li>No account needed</li>
               <li>Help in your language</li>
-              <li>7 languages</li>
+              {ACCOUNTS_ENABLED && <li>Track every step</li>}
             </ul>
           </div>
           <div className="mh-side">
-            <div className="search-card">
+            <div className="glass search-card">
               <span className="flabel">What do you need help with?</span>
               <SiteSearch big placeholder="Try: legal opinion, rent agreement, cheque bounce" />
               <div className="quick-chips">
-                <Link href="/individuals/legal-opinion">Legal opinion</Link>
                 <Link href="/individuals/agreement">Agreement drafting</Link>
                 <Link href="/individuals/legal-notice">Legal notice</Link>
+                <Link href="/individuals/property">Property papers</Link>
                 <Link href="/lawyers/drafting">Case drafting</Link>
               </div>
-              {ACCOUNTS_ENABLED && (
-                <p className="note mh-links">
+              {ACCOUNTS_ENABLED ? (
+                <div className="mh-track">
                   <span>Already sent a request?</span>
-                  <Link href="/track-request">Track Request</Link>
-                  <Link href="/login">Sign in to see your history</Link>
-                </p>
+                  <Link href="/track-request">Track Request →</Link>
+                </div>
+              ) : (
+                <div className="mh-track">
+                  <span>Not sure what to gather?</span>
+                  <Link href="/checklists">Document checklists →</Link>
+                </div>
               )}
             </div>
           </div>
         </div>
-        <div className="wrap stat-strip">
-          <div>
-            <b>6</b>
-            <span>Cities served</span>
-          </div>
-          <div>
-            <b>15+</b>
-            <span>Legal services</span>
-          </div>
-          <div>
-            <b>3</b>
-            <span>Simple steps</span>
-          </div>
-          <div>
-            <b>7</b>
-            <span>Languages</span>
+        <div className="ribbon" aria-label="Services">
+          <div className="ribbon-track">
+            {RIBBON.map((s) => (
+              <span key={s}>{s}</span>
+            ))}
+            {RIBBON.map((s) => (
+              <span key={`${s}-2`} aria-hidden="true">
+                {s}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="blk home-doors">
+      <section className="blk">
         <div className="wrap">
           <div className="sec-head center">
             <span className="label">Start here</span>
             <h2>Who are you?</h2>
+            <p className="muted">Pick the door that fits. Each one shows the forms and services made for you.</p>
           </div>
           <div className="doors">
             <Link className="door" href="/lawyers">
@@ -100,8 +121,8 @@ export default function Home() {
               <h3>I need legal help</h3>
               <p>Notices, agreements and property papers.</p>
               <span className="door-peek" aria-hidden="true">
-                <span>Legal opinion</span>
                 <span>Legal notice</span>
+                <span>Agreements</span>
                 <span>Property papers</span>
               </span>
               <span className="door-go">Explore →</span>
@@ -157,22 +178,86 @@ export default function Home() {
       <section className="blk">
         <div className="wrap">
           <div className="sec-head center">
+            <span className="label">Free tools</span>
+            <h2>
+              Get ready <em>before</em> you start
+            </h2>
+            <p className="muted">Simple tools and plain-language guides. No sign-in needed.</p>
+          </div>
+          <div className="bento">
+            {ACCOUNTS_ENABLED ? (
+              <Link className="tool dark b-wide" href="/track-request">
+                <span className="tool-ico">
+                  <RouteIcon />
+                </span>
+                <h3>Track your request</h3>
+                <p>Enter your reference number and see exactly where your work is, step by step.</p>
+                <ul className="mini-track" aria-hidden="true">
+                  <li className="ok">Request received</li>
+                  <li className="ok">Information and document review</li>
+                  <li className="now">Work in progress</li>
+                  <li>Completion and delivery</li>
+                </ul>
+                <span className="more">Track Request →</span>
+              </Link>
+            ) : (
+              <Link className="tool dark b-wide" href="/how-it-works">
+                <span className="tool-ico">
+                  <RouteIcon />
+                </span>
+                <h3>See every step</h3>
+                <p>From your request to completed work, here is what happens and when.</p>
+                <span className="more">See the full journey →</span>
+              </Link>
+            )}
+            <Link className="tool b-tall" href="/checklists">
+              <span className="tool-ico">
+                <ChecklistIcon />
+              </span>
+              <h3>Document checklists</h3>
+              <p>Tick off the papers you need for common matters. Your ticks stay on this device, and you can print the list.</p>
+              <ul className="mini-check" aria-hidden="true">
+                <li className="ok">Identity proof of both parties</li>
+                <li className="ok">Property address and details</li>
+                <li>Agreed rent and deposit</li>
+                <li>Start date and duration</li>
+              </ul>
+              <span className="more">Open checklists →</span>
+            </Link>
+            <Link className="tool" href="/knowledge">
+              <span className="tool-ico">
+                <BookIcon />
+              </span>
+              <h3>Knowledge Centre</h3>
+              <p>Plain-language guides to common legal topics.</p>
+              <span className="more">Read guides →</span>
+            </Link>
+            <Link className="tool" href="/faq">
+              <span className="tool-ico">
+                <QuestionIcon />
+              </span>
+              <h3>Questions and answers</h3>
+              <p>Accounts, tracking, privacy and what we do.</p>
+              <span className="more">Read answers →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="blk tint">
+        <div className="wrap">
+          <div className="sec-head center">
             <span className="label">Did you know?</span>
             <h2>Quick legal facts</h2>
             <p className="muted">Tap a card to reveal the answer.</p>
           </div>
           <FactCards />
-          <p className="center-link">
-            <Link className="more" href="/knowledge">
-              Explore the Knowledge Centre →
-            </Link>
-          </p>
         </div>
       </section>
 
-      <section className="blk slim-b">
+      <section className="blk">
         <div className="wrap">
-          <div className="cities">
+          <div className="cities spot">
             <div>
               <h2>Six cities. One team.</h2>
               <p>You never need to choose a branch. We route your request for you.</p>
@@ -188,7 +273,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="blk">
+      <section className="blk" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="finale">
             <div className="mh-glow" aria-hidden="true" />
@@ -196,7 +281,7 @@ export default function Home() {
             <p>Tell us in your own words. We&apos;ll take it from there.</p>
             <div className="btns">
               <Link className="btn gold big" href="/request">
-                Submit a request
+                Submit a request <span className="arr">→</span>
               </Link>
               {SITE.whatsapp && (
                 <a className="btn light big" href={waHref(SITE.whatsapp)} target="_blank" rel="noopener noreferrer">

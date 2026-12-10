@@ -31,7 +31,7 @@ const FACTS: { q: string; a: string; href: string }[] = [
 export default function FactCards() {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <div className="facts">
+    <div className="facts flips">
       {FACTS.map((f, i) => {
         const on = open === i;
         return (
