@@ -262,7 +262,8 @@ header.site .logo, footer.site .logo { width: 44px; height: 44px; border-radius:
 
 /* ---------- search ---------- */
 .search { position: relative; }
-.search input { padding-inline-start: 44px; }
+.search input { padding-inline-start: 46px; }
+.search .icon svg { width: 18px; height: 18px; display: block; }
 .search .icon { position: absolute; inset-inline-start: 15px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 .search .results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px; box-shadow: var(--shadow-lg); z-index: 45; list-style: none; margin: 0; display: grid; animation: pop 0.2s var(--ease); }
 .search .results li a { display: grid; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--ink); }
