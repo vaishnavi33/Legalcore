@@ -1,21 +1,21 @@
-// Legal Core Solutions: save every website form in this Google Sheet. Version 2.
-// Each kind of form gets its own tab (Requests, Registrations, Follow-ups), one row per form, one column per field.
-// Uploaded files are saved in a Google Drive folder and linked from the row. Email is optional and off by default.
-// Works for both the full platform and the one-file website. No server settings, no passwords.
+// Legal Core Solutions: email + Google Sheet for every website form. Version 3.
+// For every form the website sends, this script:
+//   1. emails NOTIFY_EMAIL straight away (always, every form; files attached when they fit),
+//   2. saves the files in the Google Drive folder FILES_FOLDER,
+//   3. adds a row to the Google Sheet (tabs Requests, Registrations, Follow-ups, Feedback).
+// The email goes out first, so a problem with the Sheet or Drive never stops it.
+// It also sends one-off emails the website asks for (sign-in codes, password resets, request updates).
 //
-// Setup (about 5 minutes, signed in as legalcoresolutions8@gmail.com):
-// 1. Create a Google Sheet named "Legal Core Solutions Forms".
-// 2. Extensions -> Apps Script. Delete what is there and paste this whole file. Save.
-// 3. Deploy -> New deployment -> type "Web app". Execute as: Me. Who has access: Anyone. Deploy, then allow access.
-// 4. Copy the Web app URL (it ends in /exec) and send it to Claude.
-//
-// Updating from version 1: paste this file over the old one, Save, then Deploy -> Manage deployments -> pencil icon ->
-// Version: "New version" -> Deploy. The /exec URL stays the same. Version 2 adds website feedback (Feedback tab) and lets
-// the website email customers directly (sign-in codes, password resets, request updates) from this Gmail account.
+// Update the live script (signed in as legalcoresolutions8@gmail.com only, e.g. in an Incognito window):
+// 1. Open script.google.com -> "Legal Core Solutions Forms".
+// 2. Select all the code, delete it, paste this whole file. Save (Ctrl+S / Cmd+S).
+// 3. Deploy -> Manage deployments -> pencil icon -> Version: "New version" -> Deploy. The /exec link stays the same.
+// 4. If Google asks, click Authorize access -> Advanced -> Go to Legal Core Solutions Forms -> Allow.
 
-const SEND_EMAIL = true;                               // an email for every form; set false to only save in the Sheet
-const NOTIFY_EMAIL = "legalcoresolutions8@gmail.com";  // used only when SEND_EMAIL is true
-const FILES_FOLDER = "Legal Core Solutions uploads";   // Google Drive folder for uploaded files
+const NOTIFY_EMAIL = "legalcoresolutions8@gmail.com";           // who gets an email for every form
+const SHEET_ID = "1m6JCNu8pw1UToxvKu6BRNMOcfzmqUtkgQ3vjp0if6hk"; // the "Legal Core Solutions Forms" sheet
+const FILES_FOLDER = "Legal Core Solutions uploads";            // Google Drive folder for uploaded files
+const MAX_ATTACH_BYTES = 20 * 1024 * 1024;                      // Gmail's limit is 25 MB; bigger files are linked instead
 
 // The website asks for this to learn whether the script can send emails to customers. Keep the text unchanged.
 function doGet() {
@@ -23,58 +23,87 @@ function doGet() {
 }
 
 function doPost(e) {
-  const d0 = JSON.parse(e.postData.contents);
-  if (d0.action === "mail") {
+  const d = JSON.parse(e.postData.contents);
+
+  if (d.action === "mail") {
     // A message for one person: sign-in code, password reset, request update or feedback copy. Not saved in the Sheet.
-    if (!d0.to || !d0.subject) return ContentService.createTextOutput("missing to/subject");
+    if (!d.to || !d.subject) return ContentService.createTextOutput("missing to/subject");
     const opts = { name: "Legal Core Solutions" };
-    if (d0.replyTo) opts.replyTo = d0.replyTo;
-    MailApp.sendEmail(d0.to, d0.subject, d0.body || "", opts);
+    if (d.replyTo) opts.replyTo = d.replyTo;
+    MailApp.sendEmail(d.to, d.subject, d.body || "", opts);
     return ContentService.createTextOutput("ok");
   }
+
+  let tab, fields, subject, body, replyTo, files = [];
+  if (d.fields) {
+    // From the full platform.
+    tab = d.sheet || "Forms";
+    fields = d.fields;
+    subject = d.subject || "New form";
+    body = d.body || "";
+    replyTo = d.replyTo || "";
+    files = (d.attachments || []).map(a => Utilities.newBlob(Utilities.base64Decode(a.data), a.type, a.name));
+  } else {
+    // From the one-file website.
+    tab = "Requests";
+    fields = Object.assign({ Received: new Date() }, d);
+    subject = "New request " + (d.ref || "") + ": " + (d.service || "") + " from " + (d.name || "");
+    body = Object.keys(d).filter(k => d[k] !== "" && d[k] != null).map(k => k + ": " + d[k]).join("\n");
+    replyTo = d.email || "";
+  }
+
+  // 1. Email first, every time.
+  const emailError = sendOwnerEmail_(subject, body, replyTo, files);
+
+  // 2 and 3. Files to Drive and a row in the Sheet. A failure here is noted but does not undo the email.
   const lock = LockService.getScriptLock();
-  lock.waitLock(20000);
   try {
-    const d = d0;
-    let tab, fields, subject, body, replyTo, files = [];
-    if (d.fields) {
-      // From the full platform.
-      tab = d.sheet || "Forms";
-      fields = d.fields;
-      subject = d.subject || "New form";
-      body = d.body || "";
-      replyTo = d.replyTo || "";
-      files = (d.attachments || []).map(a => Utilities.newBlob(Utilities.base64Decode(a.data), a.type, a.name));
-    } else {
-      // From the one-file website.
-      tab = "Requests";
-      fields = Object.assign({ Received: new Date() }, d);
-      subject = "New request " + (d.ref || "") + ": " + (d.service || "") + " from " + (d.name || "");
-      body = Object.keys(d).filter(k => d[k] !== "" && d[k] != null).map(k => k + ": " + d[k]).join("\n");
-      replyTo = d.email || "";
-    }
-
+    lock.waitLock(20000);
     if (files.length) {
-      const folder = getFolder_(fields.Reference || "Other");
-      fields["Files in Drive"] = files.map(f => folder.createFile(f).getUrl()).join("\n");
+      try {
+        const folder = getFolder_(fields.Reference || "Other");
+        fields["Files in Drive"] = files.map(f => folder.createFile(f).getUrl()).join("\n");
+      } catch (err) {
+        fields["Files in Drive"] = "Could not save: " + err;
+      }
     }
+    if (emailError) fields["Email problem"] = emailError;
     appendRow_(tab, fields);
-
-    if (SEND_EMAIL) {
-      const opts = { name: "Legal Core Solutions website" };
-      if (replyTo) opts.replyTo = replyTo;
-      if (files.length) opts.attachments = files;
-      MailApp.sendEmail(NOTIFY_EMAIL, subject, body, opts);
-    }
-    return ContentService.createTextOutput("ok");
+  } catch (err) {
+    console.error("Sheet row failed: " + err);
   } finally {
     lock.releaseLock();
+  }
+
+  return ContentService.createTextOutput(emailError ? "email failed: " + emailError : "ok");
+}
+
+// Emails the owner. Tries with the files attached, then without them if they are too big or Gmail refuses.
+function sendOwnerEmail_(subject, body, replyTo, files) {
+  const opts = { name: "Legal Core Solutions website" };
+  if (replyTo) opts.replyTo = replyTo;
+  const size = files.reduce((n, f) => n + f.getBytes().length, 0);
+  if (files.length && size <= MAX_ATTACH_BYTES) {
+    try {
+      MailApp.sendEmail(NOTIFY_EMAIL, subject, body, Object.assign({ attachments: files }, opts));
+      return "";
+    } catch (err) {
+      console.error("Email with files failed, sending without: " + err);
+    }
+  }
+  const note = files.length ? "\n\nFiles: " + files.map(f => f.getName()).join(", ") + " (saved in Google Drive, folder \"" + FILES_FOLDER + "\")" : "";
+  try {
+    MailApp.sendEmail(NOTIFY_EMAIL, subject, body + note, opts);
+    return "";
+  } catch (err) {
+    console.error("Email failed: " + err);
+    return String(err).slice(0, 200);
   }
 }
 
 // Adds a row, creating the tab and any new column headers as needed.
 function appendRow_(tabName, fields) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   const sh = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
   let headers = sh.getLastRow() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];
   const missing = Object.keys(fields).filter(k => headers.indexOf(k) < 0);
