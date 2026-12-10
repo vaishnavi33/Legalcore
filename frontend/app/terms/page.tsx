@@ -33,8 +33,8 @@ export default function Terms() {
           <p>Legal Core Solutions does not guarantee the outcome of any matter, case or negotiation.</p>
           <h2>Lawyer users</h2>
           <p>
-            When Legal Core Solutions supports a lawyer, the lawyer remains responsible for the matter, for reviewing all work and for anything filed or sent. A Bar Council
-            enrolment number given in a request is not treated as verified until Legal Core Solutions completes a separate verification.
+            When Legal Core Solutions supports a lawyer, the lawyer remains responsible for the matter, for reviewing all work and for anything filed or sent. A lawyer&apos;s
+            professional status is verified separately by Legal Core Solutions.
           </p>
           <h2>Accounts and security</h2>
           <p>Keep your password private. Tell us immediately if you think someone else has used your account.</p>

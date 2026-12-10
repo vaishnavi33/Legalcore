@@ -174,7 +174,7 @@ function ClientOverview({ user }: { user: User }) {
           <span className="label">Professional verification</span>
           <p>
             Status: <b>{user.lawyer_status === "verified" ? "Verified" : user.lawyer_status === "rejected" ? "Not verified" : user.lawyer_status === "suspended" ? "Suspended" : "Pending"}</b>
-            {user.enrolment_number ? ` · Enrolment number ${user.enrolment_number}` : " · No enrolment number on file"}
+            {user.enrolment_number ? ` · Enrolment number ${user.enrolment_number}` : ""}
           </p>
           <p className="note">Verification is a separate check by our team. You can submit requests while it is pending.</p>
         </div>
