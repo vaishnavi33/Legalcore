@@ -12,7 +12,7 @@ const ITEMS: QA[] = [
     cat: "About us",
     q: "What does Legal Core Solutions do?",
     text: t("legal support documentation coordination agency drafting research notices agreements"),
-    a: <p>We are a legal support and coordination agency. We help with drafting, research, documentation and paperwork, and we coordinate the work with suitable professionals.</p>,
+    a: <p>We are a legal support and coordination agency. We help with drafting, research, documentation and paperwork, and keep you updated until the work is done.</p>,
   },
   {
     cat: "About us",
@@ -27,9 +27,26 @@ const ITEMS: QA[] = [
   },
   {
     cat: "About us",
-    q: "Can I choose a particular advocate or office?",
+    q: "Can I choose a particular office?",
     text: t("choose advocate branch office allocate"),
-    a: <p>No. Our team allocates each request internally based on workload, location, the service needed and professional availability. We do not publish or recommend individual advocates.</p>,
+    a: <p>Our team allocates each request internally, so you do not need to choose an office. We do not publish, recommend or refer anyone to individual advocates.</p>,
+  },
+  {
+    cat: "About us",
+    q: "I already have an advocate for my case. Can you still help?",
+    text: t("already have advocate on record case vakalat change advocate"),
+    a: <p>Yes, with paperwork your advocate needs. If an advocate already represents you in a case, our work supports that advocate. We never arrange for another advocate to take over or appear in that case without your advocate&apos;s consent (Rule 39 of the Bar Council of India Rules).</p>,
+  },
+  {
+    cat: "About us",
+    q: "Can you arrange a consultation or a legal opinion?",
+    text: t("consultation opinion advice book appointment"),
+    a: (
+      <p>
+        No. Legal Core Solutions does not give legal advice and does not arrange consultations or opinions. For advice, please speak to an advocate of your own choice. Read our{" "}
+        <Link href="/disclaimer">legal disclaimer</Link>.
+      </p>
+    ),
   },
   {
     cat: "Requests",

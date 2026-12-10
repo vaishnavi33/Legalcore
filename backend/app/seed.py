@@ -52,7 +52,7 @@ SERVICES = [
     ("legal-notices", "Legal Notice Assistance", "drafting", [L, I, B]),
     ("document-assistance", "Document Assistance", "documentation", [I]),
     ("advocate-consultation", "Advocate Consultation", "advice", [I, B]),
-    ("legal-query", "Legal Consultation Coordination", "advice", [I, B]),
+    ("legal-query", "General Legal Request", "advice", [I, B]),
     ("legal-opinion", "Legal Opinion", "advice", [I, B]),
     ("case-preparation", "Case Preparation Assistance", "research", [L]),
     ("document-review", "Document Review", "documentation", [L, I, B]),

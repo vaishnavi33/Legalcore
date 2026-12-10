@@ -22,7 +22,8 @@ export interface ServiceInfo {
   keepReady: string[];
   faq: [string, string][];
   keywords: string[];
-  advocate?: boolean; // handled by a qualified advocate
+  advocate?: boolean; // part of the work may need an advocate
+  hidden?: boolean; // not offered on the public website (Bar Council of India Rules 36 and 37); kept so staff can see old requests
 }
 
 const L: Aud = "lawyer";
@@ -104,7 +105,7 @@ export const SERVICES: ServiceInfo[] = [
     who: [L, I, B],
     short: "Legal notices and replies for money recovery, cheque dishonour, property, tenancy and other disputes.",
     includes: ["Cheque dishonour notices", "Money recovery notices", "Property and tenancy notices", "Consumer notices", "Replies to notices you have received"],
-    eligibility: "Anyone. Notices for individuals and businesses are issued through a qualified advocate.",
+    eligibility: "Anyone. We help prepare the notice and its papers. A notice sent in an advocate's name is that advocate's own work and responsibility.",
     keepReady: ["Copy of the cheque, bill or agreement", "Dates of key events", "Full address of the other party", "Any notice you received, with the envelope"],
     advocate: true,
     faq: [
@@ -126,6 +127,7 @@ export const SERVICES: ServiceInfo[] = [
   },
   {
     slug: "legal-opinion",
+    hidden: true,
     name: "Legal Opinion",
     who: [I, B],
     short: "A written professional opinion from a qualified advocate, after the advocate has reviewed your facts and documents.",
@@ -142,6 +144,7 @@ export const SERVICES: ServiceInfo[] = [
   },
   {
     slug: "advocate-consultation",
+    hidden: true,
     name: "Advocate Consultation",
     who: [I, B],
     short: "We arrange a consultation with a qualified advocate suited to your matter, in person or by phone.",
@@ -157,14 +160,14 @@ export const SERVICES: ServiceInfo[] = [
   },
   {
     slug: "legal-query",
-    name: "Legal Consultation Coordination",
+    name: "General Legal Request",
     who: [I, B],
-    short: "Not sure what you need? Describe your situation and we will work out the right service and professional.",
-    includes: ["Understanding your requirement", "Identifying the documents needed", "Arranging the right professional or advocate"],
+    short: "Not sure what you need? Describe your situation and we will work out which service fits.",
+    includes: ["Understanding your requirement", "Identifying the documents needed", "Telling you which of our services fits, or if none does"],
     eligibility: "Anyone.",
     keepReady: ["A short description of your situation", "Any papers you have"],
     advocate: true,
-    faq: [["Will you give me legal advice?", "Legal advice is given only by qualified advocates. Our team helps route your matter to the right person."]],
+    faq: [["Will you give me legal advice?", "No. Legal Core Solutions does not give legal advice. Legal advice is given only by an advocate, and you are free to choose your own."]],
     keywords: ["question", "query", "ask", "help", "problem", "doubt", "not sure", "సహాయం", "సలహా"],
   },
   {
@@ -172,10 +175,10 @@ export const SERVICES: ServiceInfo[] = [
     name: "Property Documentation Assistance",
     who: [I],
     short: "Help gathering and organising land and property papers, and preparing property-related documents.",
-    includes: ["Collecting and organising title papers", "Preparing applications for records", "Drafting property-related documents", "Arranging title verification by an advocate"],
+    includes: ["Collecting and organising title papers", "Preparing applications for records", "Drafting property-related documents", "Organising papers for your advocate's title check"],
     eligibility: "Individuals and families.",
     keepReady: ["Sale deeds and earlier title documents", "Encumbrance certificate, if available", "Revenue records and tax receipts", "Survey and boundary details"],
-    faq: [["Is this a title investigation?", "No. A title investigation and opinion must be done by a qualified advocate. Choose Legal Opinion if you need one."]],
+    faq: [["Is this a title investigation?", "No. A title investigation and opinion must be done by an advocate. We can organise the papers so your advocate has what they need."]],
     keywords: ["land", "plot", "property", "encumbrance", "ec", "survey", "title", "patta", "passbook", "mutation", "registration"],
   },
   {
@@ -186,7 +189,7 @@ export const SERVICES: ServiceInfo[] = [
     includes: ["Collecting and indexing case papers", "Preparing a list of dates", "Copies and translations of documents"],
     eligibility: "Individuals who are part of a court case or proceeding.",
     keepReady: ["Court papers you have", "Name of your advocate, if any", "Next hearing date, if any"],
-    faq: [["Will Legal Core Solutions represent me?", "No. Representation in court is by an advocate. Legal Core Solutions can help coordinate."]],
+    faq: [["Will Legal Core Solutions represent me?", "No. Representation in court is only by an advocate. If an advocate already represents you, our work supports that advocate, and we never arrange for another advocate to take over or appear in your case without your advocate's consent."]],
     keywords: ["case papers", "court case", "hearing", "summons", "court documents"],
   },
   {
@@ -197,7 +200,7 @@ export const SERVICES: ServiceInfo[] = [
     includes: ["Agreements and contracts", "Notices received", "Draft deeds", "Policies and terms"],
     eligibility: "Lawyers, individuals and businesses.",
     keepReady: ["The document to be reviewed", "What you plan to do with it", "Any concerns you already have"],
-    faq: [["Is a review the same as a legal opinion?", "No. For a professional legal opinion, choose Legal Opinion, which is given by a qualified advocate."]],
+    faq: [["Is a review the same as a legal opinion?", "No. A review points out things to consider. A legal opinion can be given only by an advocate."]],
     keywords: ["review", "check", "vet", "verify", "read", "before signing"],
   },
   {
@@ -230,7 +233,7 @@ export const SERVICES: ServiceInfo[] = [
     includes: ["Appointment letters and employment agreements", "Confidentiality and non-solicitation terms", "HR policies", "Relieving and experience letters"],
     eligibility: "Employers of any size.",
     keepReady: ["Company details", "Roles and terms of employment", "Existing letters or policies"],
-    faq: [["Will the documents cover labour law compliance?", "Tell us your state and industry. Compliance questions are referred to a qualified advocate."]],
+    faq: [["Will the documents cover labour law compliance?", "Tell us your state and industry. Compliance questions need advice from an advocate."]],
     keywords: ["employment", "appointment letter", "offer letter", "hr", "policy", "employee", "staff"],
   },
   {
@@ -257,10 +260,13 @@ export const SERVICES: ServiceInfo[] = [
   },
 ];
 
-export const LEGAL_QUERY = { slug: "legal-query", name: "Legal Consultation Coordination" };
+export const LEGAL_QUERY = { slug: "legal-query", name: "General Legal Request" };
+
+/** Services offered on the public website. */
+export const PUBLIC_SERVICES = SERVICES.filter((s) => !s.hidden);
 
 export function servicesFor(aud: Aud): ServiceInfo[] {
-  return SERVICES.filter((s) => s.who.includes(aud));
+  return PUBLIC_SERVICES.filter((s) => s.who.includes(aud));
 }
 
 export interface BranchInfo {
@@ -295,9 +301,8 @@ export const QUICK_LINKS: SearchEntry[] = ([
   { title: "Submit a legal request", href: "/request", hint: "No account needed", keywords: ["submit", "request", "help", "start", "new", "form"] },
   { title: "Submit a drafting request", href: "/lawyers/drafting", hint: "For lawyers", keywords: ["submit draft", "drafting request", "lawyer", "advocate", "counsel"] },
   { title: "Request legal research", href: "/lawyers/research", hint: "For lawyers", keywords: ["research request"] },
-  { title: "Ask for a legal opinion", href: "/individuals/legal-opinion", hint: "From a qualified advocate", keywords: ["opinion", "advice"] },
   { title: "Business legal request", href: "/businesses", hint: "For businesses", keywords: ["business", "company", "firm", "employer", "msme", "startup"] },
-  { title: "Book an advocate consultation", href: "/individuals/consultation", hint: "For individuals", keywords: ["book", "appointment", "meet", "talk", "consult"] },
+  { title: "Not sure? Describe your situation", href: "/individuals/legal-query", hint: "General legal request", keywords: ["not sure", "advice", "opinion", "consult", "talk", "help me"] },
   { title: "Track my request", href: "/track-request", hint: "Reference number and one-time code", keywords: ["track", "status", "where", "request number", "reference", "progress", "otp"] },
   { title: "How it works", href: "/how-it-works", hint: "Our process", keywords: ["how", "process", "steps", "works"] },
   { title: "Sign in or create account", href: "/login", hint: "Optional. One account for everyone", keywords: ["login", "log in", "sign in", "account", "register", "sign up", "password"] },
@@ -311,7 +316,7 @@ export const QUICK_LINKS: SearchEntry[] = ([
 export function searchIndex(): SearchEntry[] {
   return [
     ...QUICK_LINKS,
-    ...SERVICES.map((s) => ({
+    ...PUBLIC_SERVICES.map((s) => ({
       title: s.name,
       href: `/services/${s.slug}`,
       hint: s.who.length === 1 ? `Service for ${s.who[0] === "lawyer" ? "lawyers" : s.who[0] === "individual" ? "individuals" : "businesses"}` : "Service",

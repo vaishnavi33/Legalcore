@@ -28,7 +28,6 @@ export const NAV: NavGroup[] = [
       ["Agreement Drafting", "/services/agreement-drafting"],
       ["Legal Notices", "/services/legal-notices"],
       ["Document Assistance", "/services/document-assistance"],
-      ["Advocate Consultation", "/services/advocate-consultation"],
       ["Other Services", "/services/other"],
     ],
     all: ["All services", "/services"],
@@ -40,7 +39,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "For Individuals",
-    items: [...pick("individual", ["request", "legal-opinion", "legal-notice", "agreement", "property", "document-review", "consultation"]), ...TRACK],
+    items: [...pick("individual", ["request", "legal-notice", "agreement", "property", "document-review", "legal-query"]), ...TRACK],
     all: ["Help for individuals", "/individuals"],
   },
   {
@@ -70,7 +69,7 @@ export interface MegaGroup {
 }
 export const MEGA: MegaGroup[] = [
   { title: "For Lawyers", hint: "Drafting and research support", href: "/lawyers", icon: "lawyer", items: pick("lawyer", ["drafting", "research", "documents", "case-preparation"]) },
-  { title: "For Individuals", hint: "Notices, agreements and papers", href: "/individuals", icon: "individual", items: pick("individual", ["legal-opinion", "legal-notice", "agreement", "property"]) },
+  { title: "For Individuals", hint: "Notices, agreements and papers", href: "/individuals", icon: "individual", items: pick("individual", ["legal-notice", "agreement", "property", "document-review"]) },
   { title: "For Businesses", hint: "Contracts and documentation", href: "/businesses", icon: "business", items: pick("business", ["agreements", "contracts", "employment", "support"]) },
 ];
 export const MAIN_LINKS: Item[] = [

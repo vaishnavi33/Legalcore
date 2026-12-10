@@ -12,8 +12,8 @@ export default function HowItWorks() {
         <span className="label">How it works</span>
         <h1>From your request to completed work</h1>
         <p className="lead">
-          Legal Core Solutions coordinates the service from start to finish. Professional legal advice and representation are provided by qualified advocates where
-          applicable.
+          Legal Core Solutions organises the work from start to finish and keeps you informed. We do not give legal advice: advice and representation come only
+          from an advocate of your choice.
         </p>
       </div>
       <section className="blk" style={{ paddingTop: 0 }}>

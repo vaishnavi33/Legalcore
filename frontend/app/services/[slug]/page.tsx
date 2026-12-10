@@ -2,12 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Crumbs, Steps } from "@/components/Blocks";
 import RequestForm from "@/components/RequestForm";
-import { SERVICES, serviceBySlug } from "@/lib/content";
+import { PUBLIC_SERVICES, serviceBySlug } from "@/lib/content";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
+  return PUBLIC_SERVICES.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -29,7 +29,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <p className="lead">{s.short}</p>
         {s.advocate && (
           <p className="callout">
-            This service is handled by an appropriately qualified advocate. Legal Core Solutions coordinates the request and does not itself give legal advice.
+            Legal Core Solutions does not give legal advice. Where this work needs legal advice or is sent in an advocate's name, that part is the advocate's own work and responsibility, and you are free to choose your own advocate.
           </p>
         )}
       </div>

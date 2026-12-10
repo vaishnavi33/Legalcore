@@ -18,14 +18,12 @@ export const FORM_PAGES: Record<Aud, FormPageInfo[]> = {
     { slug: "document-review", title: "Document Review", lead: "Send a document for review and tell us what you need checked.", service: "document-review" },
   ],
   individual: [
-    { slug: "request", title: "Submit Legal Request", lead: "Tell us what you need. If you are not sure which service fits, choose Legal Consultation Coordination.", service: "" },
-    { slug: "legal-opinion", title: "Legal Opinion", lead: "A written professional opinion from a qualified advocate after reviewing your facts and documents.", service: "legal-opinion" },
+    { slug: "request", title: "Submit Legal Request", lead: "Tell us what you need. If you are not sure which service fits, choose General Legal Request.", service: "" },
     { slug: "legal-notice", title: "Legal Notice Assistance", lead: "Send a legal notice, or get help replying to one you received.", service: "legal-notices" },
     { slug: "agreement", title: "Agreement Drafting", lead: "Rental, loan, partnership and other agreements in clear terms.", service: "agreement-drafting" },
     { slug: "property", title: "Property Documentation", lead: "Help gathering and organising land and property papers.", service: "property-documentation" },
     { slug: "document-review", title: "Document Review", lead: "Have a document reviewed before you sign or respond.", service: "document-review" },
-    { slug: "consultation", title: "Advocate Consultation", lead: "We arrange a consultation with a qualified advocate suited to your matter.", service: "advocate-consultation" },
-    { slug: "legal-query", title: "Legal Consultation Coordination", lead: "Describe your situation and we will route it to the right service and professional.", service: "legal-query" },
+    { slug: "legal-query", title: "General Legal Request", lead: "Not sure which service fits? Describe your situation and we will tell you.", service: "legal-query" },
     { slug: "documents", title: "Legal Documentation", lead: "Affidavits, deeds, wills and other legal documents.", service: "legal-documentation" },
   ],
   business: [

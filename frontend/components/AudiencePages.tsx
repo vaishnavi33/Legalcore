@@ -13,12 +13,12 @@ const COPY: Record<Aud, { label: string; h1: string; lead: string; points: strin
     label: "For lawyers and advocates",
     h1: "Dependable support for your practice.",
     lead: "Send your instructions and papers. Legal Core Solutions coordinates drafting, research and preparation, and returns the work for you to review, settle and file. You remain counsel on record.",
-    points: ["Your instructions drive the work", "Papers seen only by the assigned team", "Draft versions and comments in one place", "Track every request and deadline"],
+    points: ["Your instructions drive the work", "You remain counsel on record", "Papers seen only by the assigned team", "Track every request and deadline"],
   },
   individual: {
     label: "For individuals and families",
     h1: "Clear help with a legal matter.",
-    lead: "Tell us what is happening. We work out what you need and coordinate the right professional. Legal opinions and advice are given only by qualified advocates.",
+    lead: "Tell us what is happening. We work out which of our services fits and help with the paperwork. We do not give legal advice: that comes only from an advocate, and you are free to choose your own.",
     points: ["No account needed to start", "Write in your own language", "No outcome promised", "Track your request securely"],
   },
   business: {

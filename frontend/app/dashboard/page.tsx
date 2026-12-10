@@ -46,7 +46,7 @@ function actionsFor(user: User): [string, string][] {
     out.push(["Submit drafting request", "/lawyers/drafting"], ["Submit research request", "/lawyers/research"], ["Submit document preparation request", "/lawyers/documents"]);
   if (isBusiness(user))
     out.push(["Submit business legal request", "/businesses/support"], ["Business agreements", "/businesses/agreements"], ["Employment documentation", "/businesses/employment"]);
-  out.push(["Submit a legal request", "/individuals/request"], ["Ask for a legal opinion", "/individuals/legal-opinion"]);
+  out.push(["Submit a legal request", "/individuals/request"], ["Not sure? Describe your situation", "/individuals/legal-query"]);
   return out;
 }
 

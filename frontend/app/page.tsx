@@ -58,7 +58,7 @@ export default function Home() {
           <div className="mh-side">
             <div className="glass search-card">
               <span className="flabel">What do you need help with?</span>
-              <SiteSearch big placeholder="Try: legal opinion, rent agreement, cheque bounce" />
+              <SiteSearch big placeholder="Try: rent agreement, legal notice, cheque bounce" />
               <div className="quick-chips">
                 <Link href="/individuals/agreement">Agreement drafting</Link>
                 <Link href="/individuals/legal-notice">Legal notice</Link>
@@ -159,7 +159,7 @@ export default function Home() {
             <li>
               <span className="trio-n">2</span>
               <h3>We coordinate</h3>
-              <p>We bring in the right professional.</p>
+              <p>Our team reviews it and organises the work.</p>
             </li>
             <li>
               <span className="trio-n">3</span>
@@ -259,8 +259,8 @@ export default function Home() {
         <div className="wrap">
           <div className="cities spot">
             <div>
-              <h2>Six cities. One team.</h2>
-              <p>You never need to choose a branch. We route your request for you.</p>
+              <h2>Our offices</h2>
+              <p>You never need to choose an office. Requests are allocated internally.</p>
             </div>
             <div className="city-pills">
               {BRANCHES.map((b) => (

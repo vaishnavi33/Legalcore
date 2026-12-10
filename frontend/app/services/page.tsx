@@ -1,5 +1,5 @@
 import { Band, Crumbs, ServiceCards } from "@/components/Blocks";
-import { SERVICES } from "@/lib/content";
+import { PUBLIC_SERVICES } from "@/lib/content";
 
 export const metadata = { title: "Legal Services" };
 
@@ -14,7 +14,7 @@ export default function Services() {
       </div>
       <section className="blk" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <ServiceCards list={SERVICES} />
+          <ServiceCards list={PUBLIC_SERVICES} />
         </div>
       </section>
       <Band />
