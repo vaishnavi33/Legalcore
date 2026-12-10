@@ -215,13 +215,19 @@ def _post_webhook(
         "replyTo": reply_to,
         "attachments": [{"name": n, "type": t or "application/octet-stream", "data": base64.b64encode(d).decode()} for n, t, d in attachments],
     }
-    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            text = r.read(500).decode(errors="replace").strip()
-        return ("sent", "") if text.startswith("ok") else ("failed", text[:300] or "No reply from the script")
-    except OSError as e:
-        return "failed", str(e)[:300]
+    data = json.dumps(payload).encode()
+    result = ("failed", "")
+    for _ in range(2):  # one retry, so a brief Google hiccup doesn't lose the owner's email
+        req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                text = r.read(500).decode(errors="replace").strip()
+            result = ("sent", "") if text.startswith("ok") else ("failed", text[:300] or "No reply from the script")
+        except OSError as e:
+            result = ("failed", str(e)[:300])
+        if result[0] == "sent":
+            break
+    return result
 
 
 def _owner_alerts_on() -> bool:

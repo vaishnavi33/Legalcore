@@ -13,7 +13,7 @@
 // Version: "New version" -> Deploy. The /exec URL stays the same. Version 2 adds website feedback (Feedback tab) and lets
 // the website email customers directly (sign-in codes, password resets, request updates) from this Gmail account.
 
-const SEND_EMAIL = false;                              // change to true to also get an email for each form
+const SEND_EMAIL = true;                               // an email for every form; set false to only save in the Sheet
 const NOTIFY_EMAIL = "legalcoresolutions8@gmail.com";  // used only when SEND_EMAIL is true
 const FILES_FOLDER = "Legal Core Solutions uploads";   // Google Drive folder for uploaded files
 
