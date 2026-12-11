@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ACCOUNTS_ENABLED } from "@/lib/site";
+import { ACCOUNTS_ENABLED, SIGNIN_ENABLED } from "@/lib/site";
 import { Crumbs, PROCESS } from "@/components/Blocks";
 
 export const metadata = { title: "How It Works", description: "The Legal Core Solutions process from request to delivery." };
@@ -36,8 +36,10 @@ export default function HowItWorks() {
           <div className="card">
             <h3>Do I need an account?</h3>
             <p className="muted">
-              {ACCOUNTS_ENABLED
+              {SIGNIN_ENABLED
                 ? "No. You can submit a request as a guest and track it with your reference number and a one-time code. An account is optional and keeps all your requests together."
+                : ACCOUNTS_ENABLED
+                ? "No. You can submit a request as a guest and track it with your reference number and a one-time code."
                 : "No. Submit a request as a guest. You get a reference number, and our team contacts you by phone or WhatsApp."}
             </p>
           </div>

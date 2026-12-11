@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Band, Crumbs } from "@/components/Blocks";
 import FaqList, { type QA } from "@/components/FaqList";
-import { ACCOUNTS_ENABLED, SITE } from "@/lib/site";
+import { ACCOUNTS_ENABLED, SIGNIN_ENABLED, SITE } from "@/lib/site";
 
 export const metadata = { title: "Questions and answers", description: "Plain answers about how Legal Core Solutions handles requests, tracking, documents and privacy." };
 
@@ -54,9 +54,11 @@ const ITEMS: QA[] = [
     text: t("account register sign in guest"),
     a: (
       <p>
-        {ACCOUNTS_ENABLED
+        {SIGNIN_ENABLED
           ? "No. You can send a request as a guest. An account is optional and keeps all your requests and messages in one place."
-          : "No. Send a request as a guest. You get a reference number, and our team contacts you by phone or WhatsApp."}
+          : ACCOUNTS_ENABLED
+            ? "No. Send a request as a guest. You get a reference number to track it, and our team contacts you about it."
+            : "No. Send a request as a guest. You get a reference number, and our team contacts you by phone or WhatsApp."}
       </p>
     ),
   },
@@ -97,8 +99,9 @@ const ITEMS: QA[] = [
           text: t("track status progress reference number one-time code"),
           a: (
             <p>
-              Go to <Link href="/track-request">Track Request</Link> and enter your reference number. For your safety we send a one-time code before showing the details. If you have an account, sign
-              in to see all your requests.
+              Go to <Link href="/track-request">Track Request</Link> {SIGNIN_ENABLED
+                ? "and enter your reference number. For your safety we send a one-time code before showing the details. If you have an account, sign in to see all your requests."
+                : "and enter your reference number. For your safety we send a one-time code before showing the details."}
             </p>
           ),
         },
@@ -117,7 +120,13 @@ const ITEMS: QA[] = [
           cat: "Tracking",
           q: "I lost my reference number. What now?",
           text: t("lost forgot reference number"),
-          a: <p>Contact us by phone or WhatsApp with the name and phone number you used. If you have an account, your requests are listed under My account.</p>,
+          a: (
+            <p>
+              {SIGNIN_ENABLED
+                ? "Contact us by phone or WhatsApp with the name and phone number you used. If you have an account, your requests are listed under My account."
+                : "Contact us by phone or WhatsApp with the name and phone number you used."}
+            </p>
+          ),
         },
       ]
     : []),

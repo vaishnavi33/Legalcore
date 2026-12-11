@@ -1,5 +1,5 @@
 import { ARTICLES } from "./articles";
-import { ACCOUNTS_ENABLED } from "./site";
+import { ACCOUNTS_ENABLED, SIGNIN_ENABLED } from "./site";
 
 // Website text that does not change often. Branch addresses and phone numbers come from the API, so administrators
 // can update them without a code change. Nothing here promises timelines or outcomes: those are confirmed after screening.
@@ -311,7 +311,7 @@ export const QUICK_LINKS: SearchEntry[] = ([
   { title: "Questions and answers", href: "/faq", hint: "Help and FAQ", keywords: ["faq", "question", "help", "answer", "how do i"] },
   { title: "Legal disclaimer", href: "/disclaimer", hint: "What we are and are not", keywords: ["disclaimer", "bar council", "law firm", "advice"] },
   { title: "Privacy notice", href: "/privacy", hint: "How we handle your data", keywords: ["privacy", "data", "dpdp", "delete", "consent", "grievance"] },
-] as SearchEntry[]).filter((q) => ACCOUNTS_ENABLED || !ACCOUNT_LINKS.includes(q.href));
+] as SearchEntry[]).filter((q) => (ACCOUNTS_ENABLED || !ACCOUNT_LINKS.includes(q.href)) && (SIGNIN_ENABLED || q.href !== "/login"));
 
 export function searchIndex(): SearchEntry[] {
   return [

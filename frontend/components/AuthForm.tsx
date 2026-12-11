@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api, ApiError, type User } from "@/lib/api";
-import { SITE, telHref } from "@/lib/site";
+import { SIGNIN_ENABLED, SITE, telHref } from "@/lib/site";
 import { MailIcon, PhoneIcon } from "./Icons";
 import InfoBanner from "./InfoBanner";
 import { loadConfig } from "./Live";
@@ -333,11 +333,11 @@ export default function AuthForm({ mode }: { mode: Mode }) {
               <>
                 Remembered it? <Link href="/login">Back to sign in</Link>
               </>
-            ) : (
+            ) : SIGNIN_ENABLED ? (
               <>
                 New here? <Link href="/register">Create a free account</Link>
               </>
-            )}
+            ) : null}
           </div>
         </div>
       </div>

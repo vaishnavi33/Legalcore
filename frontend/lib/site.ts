@@ -14,6 +14,10 @@ export const SITE = {
 // to hide them again, set NEXT_PUBLIC_ENABLE_ACCOUNTS=false where the site is built and redeploy.
 export const ACCOUNTS_ENABLED = process.env.NEXT_PUBLIC_ENABLE_ACCOUNTS !== "false";
 
+// Sign In and Create account buttons and links. Hidden for now (person's request, 2026-12-11); guest tracking still works,
+// and staff can still open /login directly. To show them again, set NEXT_PUBLIC_SHOW_SIGNIN=true where the site is built.
+export const SIGNIN_ENABLED = ACCOUNTS_ENABLED && process.env.NEXT_PUBLIC_SHOW_SIGNIN === "true";
+
 // Digits only, for tel: links.
 export const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
 // wa.me link for a WhatsApp chat (digits only, with country code).

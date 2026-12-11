@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { api, ApiError, type Doc, fmtDate, fmtSize, upload } from "@/lib/api";
 import { DOC_KIND_LABELS } from "@/lib/content";
+import { SIGNIN_ENABLED } from "@/lib/site";
 import FileUploader from "./FileUploader";
 import Timeline, { PREVIEW_STEPS, type Step } from "./Timeline";
 
@@ -257,7 +258,9 @@ export default function TrackForm() {
         <span className="label">What you will see</span>
         <Timeline steps={PREVIEW_STEPS} />
         <p className="note">
-          For your privacy, we show request details only after you enter a one-time code. If you have an account, sign in to see full details and documents.
+          {SIGNIN_ENABLED
+            ? "For your privacy, we show request details only after you enter a one-time code. If you have an account, sign in to see full details and documents."
+            : "For your privacy, we show request details only after you enter a one-time code."}
         </p>
       </div>
     </div>

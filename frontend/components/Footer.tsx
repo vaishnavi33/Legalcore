@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NAV } from "@/lib/nav";
-import { ACCOUNTS_ENABLED, SITE, telHref, waHref } from "@/lib/site";
+import { ACCOUNTS_ENABLED, SIGNIN_ENABLED, SITE, telHref, waHref } from "@/lib/site";
 import { Logo } from "./Icons";
 
 export default function Footer() {
@@ -54,8 +54,8 @@ export default function Footer() {
             <Link href="/locations">Our Locations</Link>
             <Link href="/knowledge">Knowledge Centre</Link>
             {ACCOUNTS_ENABLED && <Link href="/track-request">Track Request</Link>}
-            {ACCOUNTS_ENABLED && <Link href="/login">Sign In</Link>}
-            {ACCOUNTS_ENABLED && <Link href="/register">Create account</Link>}
+            {SIGNIN_ENABLED && <Link href="/login">Sign In</Link>}
+            {SIGNIN_ENABLED && <Link href="/register">Create account</Link>}
             <Link href="/feedback">Send feedback</Link>
             <Link href="/contact">Contact Us</Link>
             {SITE.phone && (

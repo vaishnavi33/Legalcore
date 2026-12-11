@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ACCOUNTS_ENABLED } from "@/lib/site";
+import { ACCOUNTS_ENABLED, SIGNIN_ENABLED } from "@/lib/site";
 import { ARTICLES, type Article } from "@/lib/articles";
 import { BRANCHES, PRIORITY_LABELS, type ServiceInfo } from "@/lib/content";
 import { BuildingIcon, PersonIcon, ScaleIcon } from "./Icons";
@@ -105,7 +105,7 @@ export function BranchTiles() {
 }
 
 export const PROCESS: [string, string][] = [
-  ["Submit your request", ACCOUNTS_ENABLED ? "Use the online form, with or without an account. Attach whatever papers you have." : "Use the online form. No account needed. Attach whatever papers you have."],
+  ["Submit your request", SIGNIN_ENABLED ? "Use the online form, with or without an account. Attach whatever papers you have." : "Use the online form. No account needed. Attach whatever papers you have."],
   ["Request received", ACCOUNTS_ENABLED ? "You get a reference number straight away. Keep it to track your request." : "You get a reference number straight away. Quote it when you call or WhatsApp us."],
   ["Initial screening", "Our team reads your request to understand what is needed."],
   ["Information and document review", "We check the documents and ask for anything missing."],

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { isAdmin, isManager, isStaff } from "@/lib/api";
 import { ROLE_LABELS } from "@/lib/content";
 import { MAIN_LINKS, MEGA, RESOURCES } from "@/lib/nav";
-import { ACCOUNTS_ENABLED } from "@/lib/site";
+import { ACCOUNTS_ENABLED, SIGNIN_ENABLED } from "@/lib/site";
 import DisplayPrefs from "./DisplayPrefs";
 import { BookIcon, BuildingIcon, ChecklistIcon, Chevron, Logo, PersonIcon, QuestionIcon, ScaleIcon, SearchIcon, ShieldIcon } from "./Icons";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -226,7 +226,7 @@ export default function Header() {
                 Sign out
               </button>
             </Dropdown>
-          ) : ACCOUNTS_ENABLED ? (
+          ) : SIGNIN_ENABLED ? (
             <span className="auth-btns">
               <Link className="signin" href={`/login${pathname && !["/", "/login", "/register", "/forgot-password"].includes(pathname) ? `?next=${encodeURIComponent(pathname)}` : ""}`}>
                 Sign In
