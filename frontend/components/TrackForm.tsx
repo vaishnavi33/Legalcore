@@ -225,12 +225,12 @@ export default function TrackForm() {
             <p>
               {ch.sent_to.length
                 ? `We have sent a 6-digit code to your ${ch.sent_to.join(" and ")}.`
-                : "Messages could not be sent from this demonstration site, so the code is shown below."}{" "}
+                : "We could not send the code by message just now, so it is shown below."}{" "}
               It expires in {Math.round(ch.expires_in / 60)} minutes.
             </p>
             {ch.demo_code && (
               <p className="banner">
-                Demo only: your code is <b className="mono">{ch.demo_code}</b>
+                Your code is <b className="mono">{ch.demo_code}</b>
               </p>
             )}
             <div className="field" style={{ maxWidth: 260 }}>

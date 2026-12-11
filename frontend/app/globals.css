@@ -215,7 +215,7 @@ header.site .logo, footer.site .logo { width: 44px; height: 44px; border-radius:
 .mobile-bar { display: none; gap: 6px; align-items: center; }
 @media (min-width: 1181px) and (max-width: 1480px) {
   .menu > a, .dd > button { padding-inline: 9px; font-size: 0.88rem; }
-  .lang-desk .lang-btn span, .lang-desk .lang-btn .chev { display: none; }
+  .lang-desk .lang-btn .chev { display: none; }
   .brand small { display: none; }
   .menu .nav-cta { padding-inline: 14px; }
 }
@@ -267,8 +267,9 @@ header.site .logo, footer.site .logo { width: 44px; height: 44px; border-radius:
 .prefs-seg button:focus-visible { outline: 3px solid var(--gold); }
 .prefs-seg .a1 { font-size: 0.85rem; } .prefs-seg .a2 { font-size: 1rem; } .prefs-seg .a3 { font-size: 1.18rem; }
 @media (max-width: 1180px) {
-  .lang.compact .lang-btn span, .lang.compact .lang-btn .chev { display: none; }
-  .lang.compact .lang-btn, .prefs .prefs-btn { padding: 8px; }
+  .lang.compact .lang-btn .chev { display: none; }
+  .lang.compact .lang-btn { padding: 7px 10px; gap: 5px; }
+  .prefs .prefs-btn { padding: 8px; }
 }
 .gate .lang-btn span, .gate .lang-btn .chev { display: inline !important; }
 
@@ -1001,3 +1002,15 @@ html[data-lang]:not([data-lang="en"]) *::after { letter-spacing: 0 !important; }
 html[data-lang]:not([data-lang="en"]) em,
 html[data-lang]:not([data-lang="en"]) i { font-style: normal; font-family: inherit; }
 html[data-lang]:not([data-lang="en"]) { --display: "Bricolage Grotesque", var(--body); --serif: "Instrument Serif", var(--body); }
+/* About: services by audience */
+.about-svc { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.about-svc h2 { font-size: 1.4rem; margin: 0 0 12px; }
+.about-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 12px; }
+.about-list li { display: grid; gap: 2px; }
+.about-list a { text-decoration: none; color: var(--court); }
+.about-list .muted { font-size: 0.92rem; line-height: 1.45; }
+/* Phones: the language button keeps its name, so the brand wraps onto two lines to leave room for the menu button. */
+@media (max-width: 480px) {
+  .brand b { white-space: normal; max-width: 6.5em; line-height: 1.08; font-size: 0.98rem; }
+  .bar-tools { gap: 4px; }
+}
