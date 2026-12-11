@@ -14,6 +14,9 @@ export const SITE = {
 // to hide them again, set NEXT_PUBLIC_ENABLE_ACCOUNTS=false where the site is built and redeploy.
 export const ACCOUNTS_ENABLED = process.env.NEXT_PUBLIC_ENABLE_ACCOUNTS !== "false";
 
+// Keep public login and registration links hidden until the client portal is ready.
+export const PUBLIC_AUTH_LINKS_ENABLED = false;
+
 // Digits only, for tel: links.
 export const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;
 // wa.me link for a WhatsApp chat (digits only, with country code).
