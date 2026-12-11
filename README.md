@@ -45,7 +45,8 @@ Or the full setup with its own database (`docker-compose.yml`):
 cp .env.example .env
 # In .env, for your own computer: ENVIRONMENT=development, COOKIE_SECURE=false, CORS_ORIGINS=["http://localhost:3000"],
 # and set SECRET_KEY (python3 -c "import secrets; print(secrets.token_urlsafe(48))") and POSTGRES_PASSWORD.
-# The password in DATABASE_URL must match POSTGRES_PASSWORD.
+# docker compose builds the API's database address from POSTGRES_PASSWORD, so DATABASE_URL in .env is not needed here.
+# Postgres keeps the password it was first created with: after changing POSTGRES_PASSWORD, run "docker compose down -v" once.
 docker compose up -d --build
 docker compose ps            # api should say "healthy"
 # open http://localhost:3000

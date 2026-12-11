@@ -21,6 +21,11 @@ services:
     build: ./backend
     restart: unless-stopped
     env_file: .env
+    environment:
+      # Always talk to the db container above with the same POSTGRES_PASSWORD it was created with. The API puts the
+      # password into this address itself (safely encoded), so DATABASE_URL in .env is not used here.
+      DATABASE_URL: postgresql+psycopg://legalcore@db:5432/legalcore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     depends_on:
       db:
         condition: service_healthy
