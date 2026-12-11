@@ -13,7 +13,7 @@ cp .env.example .env
 
 Fill in `.env`:
 
-- `POSTGRES_PASSWORD`: a long random password. Use the same value inside `DATABASE_URL`.
+- `POSTGRES_PASSWORD`: a long random password. With docker compose the API uses it automatically; `DATABASE_URL` is only for running the API without docker compose.
 - `SECRET_KEY`: generate one with `python3 -c "import secrets; print(secrets.token_urlsafe(48))"`.
 - `ADMIN_EMAIL` and `ADMIN_PASSWORD`: the first super admin.
 - `CORS_ORIGINS`: your domain, for example `["https://legalcore.in"]`.
