@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: { images: [{ url: "/brand/logo-full.jpg", width: 1536, height: 1024, alt: "Legal Core Solutions" }] },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0f5a43" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b1f3a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
