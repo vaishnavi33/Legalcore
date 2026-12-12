@@ -34,7 +34,3 @@ export default function PolicyPage({ title, lead, updated = "12 December 2026", 
   );
 }
 
-/** A fact the owner still has to fill in. Shown highlighted so it is not mistaken for a final statement. */
-export function Fill({ children }: { children: React.ReactNode }) {
-  return <span className="placeholder">[{children}]</span>;
-}
