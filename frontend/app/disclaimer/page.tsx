@@ -4,7 +4,6 @@ import { Crumbs } from "@/components/Blocks";
 export const metadata = { title: "Legal disclaimer", description: "What Legal Core Solutions is and is not, in line with the Bar Council of India Rules." };
 
 const POINTS: [string, string][] = [
-  ["No advertising or solicitation", "In line with Rules 36 and 37 of the Bar Council of India Rules, this website does not advertise or solicit work for any advocate, and does not recommend or refer anyone to a particular advocate. It does not publish advocates' names, profiles, ratings, reviews or results."],
   ["Information, not advice", "Everything on this website, including the Knowledge Centre, checklists and answers, is general information. It is not legal advice and may not fit your situation."],
   ["We respect an advocate already on record", "If an advocate already represents you in a case, our work supports that advocate. We never arrange for another advocate to take over or appear in that case without your advocate's consent (Rule 39 of the Bar Council of India Rules)."],
   ["No outcome is promised", "We do not promise or guarantee any result, timeline or outcome in any matter."],
