@@ -20,7 +20,7 @@ export default function Terms() {
         <div className="prose" style={{ maxWidth: "72ch" }}>
           <h2>Our role</h2>
           <p>
-            Legal Core Solutions is a legal support and coordination agency. It is not a law firm. It helps with drafting, research, documentation and paperwork for the work
+            Legal Core Solutions helps with drafting, research, documentation and paperwork for the work
             you request. It does not give legal advice and does not advertise, recommend or refer the public to any advocate. Professional legal opinions, legal advice and representation are provided only by appropriately qualified advocates, subject to
             applicable Indian law and the rules of the Bar Council of India and the State Bar Councils.
           </p>

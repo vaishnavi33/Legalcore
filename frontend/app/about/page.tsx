@@ -48,7 +48,7 @@ export default function About() {
         <div className="wrap prose" style={{ maxWidth: "68ch" }}>
           <h2>Good to know</h2>
           <ul>
-            <li>We are not a law firm, and we do not give legal advice. Advice and court work come only from an advocate of your choice.</li>
+            <li>We do not give legal advice. Advice and court work come only from an advocate of your choice.</li>
             <li>You can write to us in your own language, and you do not need an account to send a request.</li>
           </ul>
           <p>

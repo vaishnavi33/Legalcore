@@ -16,17 +16,6 @@ const ITEMS: QA[] = [
   },
   {
     cat: "About us",
-    q: "Is Legal Core Solutions a law firm?",
-    text: t("law firm advocate practise law advice representation"),
-    a: (
-      <p>
-        No. We are not a law firm and do not practise law. Legal advice and representation are given only by advocates, under their own professional rules. Read our{" "}
-        <Link href="/disclaimer">legal disclaimer</Link>.
-      </p>
-    ),
-  },
-  {
-    cat: "About us",
     q: "Can I choose a particular office?",
     text: t("choose advocate branch office allocate"),
     a: <p>Our team allocates each request internally, so you do not need to choose an office. We do not publish, recommend or refer anyone to individual advocates.</p>,

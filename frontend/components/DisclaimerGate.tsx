@@ -68,7 +68,6 @@ export default function DisclaimerGate() {
             <ul className="gate-list">
               <li>You are visiting this website on your own, to find information about Legal Core Solutions.</li>
               <li>No one from Legal Core Solutions, and no advocate, has advertised to you, contacted you, or invited or persuaded you to visit it.</li>
-              <li>Legal Core Solutions is a legal support and documentation agency. It is not a law firm and does not practise law.</li>
               <li>Nothing on this website is legal advice, and using it does not create an advocate and client relationship.</li>
               <li>Any information you use from this website is used at your own risk.</li>
             </ul>
