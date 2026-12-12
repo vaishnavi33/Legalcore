@@ -15,7 +15,7 @@ export default function PolicyPage({ title, lead, updated = "12 December 2026", 
           <h1>{title}</h1>
           <p className="lead">{lead}</p>
           <p className="meta">
-            Last updated {updated} · <span className="pending">Draft: to be reviewed by a qualified advocate</span>
+            Last updated {updated}
           </p>
         </header>
         <div className="prose" style={{ maxWidth: "72ch" }}>

@@ -14,7 +14,7 @@ export default function Terms() {
           <span className="label">Terms</span>
           <h1>Terms of Use</h1>
           <p className="meta">
-            Last updated 9 November 2026 · <span className="pending">Draft: to be reviewed by a qualified advocate before launch</span>
+            Last updated 9 November 2026
           </p>
         </header>
         <div className="prose" style={{ maxWidth: "72ch" }}>
