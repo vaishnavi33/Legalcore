@@ -9,7 +9,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 // services be used by a lay agency to practise law. Like Indian law-firm websites, visitors confirm this notice before entering.
 // The answer is kept in this browser only. The Privacy Policy and Terms stay readable without agreeing.
 const KEY = "lc_bci_ok_v1";
-const OPEN_PAGES = ["/privacy", "/terms", "/disclaimer"];
+const OPEN_PAGES = ["/privacy", "/terms", "/disclaimer", "/confidentiality", "/cookies", "/data-retention", "/grievance"];
 
 export default function DisclaimerGate() {
   const pathname = usePathname();
@@ -64,16 +64,24 @@ export default function DisclaimerGate() {
           </>
         ) : (
           <>
-            <p>The Bar Council of India does not permit advocates to solicit work or advertise. By choosing &quot;I agree&quot;, you confirm that:</p>
-            <ul className="gate-list">
-              <li>You are visiting this website on your own, to find information about Legal Core Solutions.</li>
-              <li>No one from Legal Core Solutions, and no advocate, has advertised to you, contacted you, or invited or persuaded you to visit it.</li>
-              <li>Nothing on this website is legal advice, and using it does not create an advocate and client relationship.</li>
-              <li>Any information you use from this website is used at your own risk.</li>
-            </ul>
+            <p className="gate-main">I agree to the Privacy Policy and Confidentiality Policy of Legal Core Solutions.</p>
             <p className="note">
-              <Link href="/disclaimer">Legal disclaimer</Link> · <Link href="/terms">Terms of Use</Link> · <Link href="/privacy">Privacy Policy</Link>
+              <Link href="/privacy">Privacy Policy</Link> · <Link href="/confidentiality">Confidentiality Policy</Link>
             </p>
+            <details className="gate-more">
+              <summary>Read more</summary>
+              <div className="gate-scroll" tabIndex={0}>
+                <p>The Bar Council of India does not permit advocates to solicit work or advertise. By choosing &quot;I agree&quot;, you also confirm that:</p>
+                <ul className="gate-list">
+                  <li>You are visiting this website on your own initiative. No one from Legal Core Solutions has advertised to you or invited you to visit it.</li>
+                  <li>Nothing on this website is legal advice, and using it does not create an advocate and client relationship.</li>
+                  <li>Legal Core Solutions is not responsible for any action you take only on the basis of information on this website.</li>
+                </ul>
+                <p className="note">
+                  <Link href="/disclaimer">Disclaimer</Link> · <Link href="/terms">Terms of Use</Link> · <Link href="/cookies">Cookie Policy</Link>
+                </p>
+              </div>
+            </details>
             <div className="btns">
               <button type="button" className="btn gold" ref={agreeBtn} onClick={agree}>
                 I agree

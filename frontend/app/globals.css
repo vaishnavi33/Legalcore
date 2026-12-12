@@ -965,3 +965,8 @@ footer.site .foot-policies a:hover { background: rgb(255 255 255 / 0.07); border
 .foot-policies b { color: #fff; font-weight: 700; font-size: 0.95rem; }
 .foot-policies .d { grid-column: 2; font-size: 0.84rem; line-height: 1.45; }
 html[data-lang]:not([data-lang="en"]) .foot-pol-kicker { text-transform: none; }
+/* Disclaimer popup: one main line, details behind Read more in a small scroll box */
+.gate-main { font-size: 1.08rem; font-weight: 600; color: var(--ink); }
+.gate-more summary { cursor: pointer; font-weight: 700; color: var(--court); width: fit-content; }
+.gate-more summary:hover { text-decoration: underline; }
+.gate-scroll { margin-top: 10px; max-height: 190px; overflow-y: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); display: grid; gap: 10px; font-size: 0.92rem; overscroll-behavior: contain; }
