@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NAV } from "@/lib/nav";
+import { POLICIES } from "@/lib/policies";
 import { ACCOUNTS_ENABLED, SIGNIN_ENABLED, SITE, telHref, waHref } from "@/lib/site";
 import { Logo } from "./Icons";
 
@@ -79,16 +80,25 @@ export default function Footer() {
             <Link href="/knowledge">Knowledge Centre</Link>
             <Link href="/checklists">Document checklists</Link>
             <Link href="/faq">Questions and answers</Link>
-            <Link href="/disclaimer">Legal disclaimer</Link>
-          </div>
-          <div>
-            <h4>Your data</h4>
-            <Link href="/privacy">Privacy Notice</Link>
-            <Link href="/terms">Terms of Service</Link>
-            <Link href="/privacy#rights">Access, correction and deletion</Link>
-            <Link href="/privacy#grievance">Grievances</Link>
           </div>
         </div>
+        <section className="foot-policies" aria-labelledby="foot-pol-h">
+          <p className="foot-pol-kicker">Legal Core Solutions</p>
+          <h4 id="foot-pol-h">Privacy &amp; Legal Information</h4>
+          <ol>
+            {POLICIES.map((p, i) => (
+              <li key={p.href}>
+                <Link href={p.href}>
+                  <span className="n" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <b>{p.title}</b>
+                  <span className="d">{p.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
         <div className="disclaimer">
           <span>© {new Date().getFullYear()} Legal Core Solutions. Serving Anantapur, Puttaparthi, Vijayawada, Visakhapatnam, Kurnool and Hyderabad.</span>
           <span>

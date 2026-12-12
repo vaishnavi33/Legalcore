@@ -269,7 +269,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
             )}
             {mode === "register" && (
               <p className="note">
-                By creating an account you agree to our <Link href="/terms">Terms of Service</Link> and <Link href="/privacy">Privacy Notice</Link>.
+                By creating an account you agree to our <Link href="/terms">Terms of Use</Link> and <Link href="/privacy">Privacy Policy</Link>.
               </p>
             )}
             {err && (

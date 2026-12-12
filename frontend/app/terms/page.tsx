@@ -2,17 +2,17 @@ import EnglishOnlyNote from "@/components/EnglishOnlyNote";
 import Link from "next/link";
 import { Crumbs } from "@/components/Blocks";
 
-export const metadata = { title: "Terms of Service" };
+export const metadata = { title: "Terms of Use" };
 
 export default function Terms() {
   return (
     <>
-      <Crumbs items={[["Terms of Service"]]} />
+      <Crumbs items={[["Terms of Use"]]} />
       <EnglishOnlyNote />
       <article className="wrap article">
         <header className="page-head">
           <span className="label">Terms</span>
-          <h1>Terms of Service</h1>
+          <h1>Terms of Use</h1>
           <p className="meta">
             Last updated 9 November 2026 · <span className="pending">Draft: to be reviewed by a qualified advocate before launch</span>
           </p>
@@ -48,7 +48,7 @@ export default function Terms() {
           <p>Keep your password private. Tell us immediately if you think someone else has used your account.</p>
           <h2>Your data</h2>
           <p>
-            Our <Link href="/privacy">Privacy Notice</Link> explains how we handle personal data.
+            Our <Link href="/privacy">Privacy Policy</Link> explains how we handle personal data.
           </p>
         </div>
       </article>

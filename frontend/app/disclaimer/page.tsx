@@ -31,7 +31,7 @@ export default function Page() {
             </div>
           ))}
           <p className="note">
-            See also the <Link href="/terms">Terms of Service</Link> and <Link href="/privacy">Privacy Notice</Link>.
+            See also the <Link href="/terms">Terms of Use</Link> and <Link href="/privacy">Privacy Policy</Link>.
           </p>
         </div>
       </section>

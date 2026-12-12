@@ -125,7 +125,7 @@ const ITEMS: QA[] = [
     text: t("privacy documents who can see confidential"),
     a: (
       <p>
-        Only the staff and professionals working on your request. We do not sell your data and do not use it for advertising. Read the <Link href="/privacy">Privacy Notice</Link>.
+        Only the staff and professionals working on your request. We do not sell your data and do not use it for advertising. Read the <Link href="/privacy">Privacy Policy</Link>.
       </p>
     ),
   },

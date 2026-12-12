@@ -953,3 +953,15 @@ html[data-lang]:not([data-lang="en"]) { --display: "Instrument Serif", var(--bod
   .brand b { white-space: normal; max-width: 6.5em; line-height: 1.08; font-size: 0.98rem; }
   .bar-tools { gap: 4px; }
 }
+/* Footer: Privacy & Legal Information, numbered */
+.table-wrap { overflow-x: auto; margin-block: 8px 4px; }
+.foot-policies { margin-top: 40px; padding-top: 32px; border-top: 1px solid rgb(255 255 255 / 0.08); }
+.foot-pol-kicker { margin: 0 0 4px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255 255 255 / 0.5); }
+.foot-policies h4 { margin: 0 0 18px; }
+.foot-policies ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+footer.site .foot-policies a { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 3px; align-content: start; padding: 14px 16px; border-radius: 14px; border: 1px solid rgb(255 255 255 / 0.08); background: rgb(255 255 255 / 0.03); height: 100%; transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease); }
+footer.site .foot-policies a:hover { background: rgb(255 255 255 / 0.07); border-color: rgb(226 194 122 / 0.4); transform: translateY(-2px); }
+.foot-policies .n { grid-row: span 2; font-family: var(--display); font-size: 1.5rem; line-height: 1; color: var(--gold-2, #e2c27a); }
+.foot-policies b { color: #fff; font-weight: 700; font-size: 0.95rem; }
+.foot-policies .d { grid-column: 2; font-size: 0.84rem; line-height: 1.45; }
+html[data-lang]:not([data-lang="en"]) .foot-pol-kicker { text-transform: none; }
