@@ -7,7 +7,7 @@
 	reverse_proxy web:3000
 }
 
-# www.legalcore.in sends visitors to legalcore.in
-www.{$DOMAIN} {
+# www.<domain> and any other domains you own (ALIAS_DOMAINS in .env, space-separated) send visitors to the main domain.
+www.{$DOMAIN} {$ALIAS_DOMAINS} {
 	redir https://{$DOMAIN}{uri} permanent
 }
