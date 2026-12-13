@@ -17,7 +17,7 @@ Everyone uses one sign-in. Staff see their branch's work queue and admins see ev
 | Database | PostgreSQL 16 | Docker volume `pgdata` |
 | Documents | Private disk storage behind an authorised download endpoint (switch to S3 later) | Docker volume `uploads` |
 
-The design and the reasons behind it are in [documentation/architecture.md](documentation/architecture.md). The steps to put the platform online are in [documentation/deployment.md](documentation/deployment.md).
+The design and the reasons behind it are in [documentation/architecture.md](documentation/architecture.md). The steps to put the platform online are in [documentation/deployment.md](documentation/deployment.md); for AWS Lightsail (Mumbai) with automatic HTTPS, follow [documentation/deploy-lightsail.md](documentation/deploy-lightsail.md).
 
 ## Free online preview
 
