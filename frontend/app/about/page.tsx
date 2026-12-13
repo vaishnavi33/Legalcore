@@ -1,7 +1,14 @@
 import Link from "next/link";
-import { BranchTiles, Crumbs } from "@/components/Blocks";
+import { Crumbs } from "@/components/Blocks";
+import { servicesFor } from "@/lib/content";
 
 export const metadata = { title: "About Us" };
+
+const GROUPS = [
+  { aud: "individual" as const, title: "For individuals and families", path: "/individuals" },
+  { aud: "business" as const, title: "For businesses", path: "/businesses" },
+  { aud: "lawyer" as const, title: "For lawyers and advocates", path: "/lawyers" },
+];
 
 export default function About() {
   return (
@@ -9,62 +16,49 @@ export default function About() {
       <Crumbs items={[["About Us"]]} />
       <div className="wrap hero page-head">
         <span className="label">About Legal Core Solutions</span>
-        <h1>A legal support and coordination agency.</h1>
+        <h1>We help with the paperwork of legal work.</h1>
         <p className="lead">
-          Legal Core Solutions is a legal support and coordination agency operating in India. We serve lawyers and advocates, individuals and members of the public,
-          and businesses and organisations.
+          Legal Core Solutions prepares legal documents, drafts and notices, organises papers and keeps you updated until the work is done. Here is exactly what we
+          do.
         </p>
       </div>
       <section className="blk" style={{ paddingTop: 0 }}>
-        <div className="wrap split">
-          <div className="prose" style={{ maxWidth: "68ch" }}>
-            <h2>What we do</h2>
-            <p>
-              Legal Core Solutions receives requests for legal assistance, understands the requirement, coordinates the appropriate drafting professionals or qualified
-              advocates, manages the documents, monitors progress and communicates with the customer until the requested work is completed.
-            </p>
-            <h2>What we are not</h2>
-            <p>
-              Legal Core Solutions is not a law firm, and it is not a marketplace where customers browse and hire lawyers. Not everyone who works at Legal Core Solutions is an advocate.
-              Professional legal opinions, legal advice and representation are provided only by appropriately qualified advocates, subject to applicable Indian law
-              and professional rules. We do not promise or guarantee outcomes.
-            </p>
-            <h2>How we protect your matter</h2>
-            <ul>
-              <li>Only staff assigned to your request can see its papers. Access to another branch&apos;s matters must be authorised and is recorded.</li>
-              <li>Before a matter is assigned, staff carry out a conflict-of-interest check.</li>
-              <li>Documents are stored privately and opened only through short-lived, permission-checked links.</li>
-              <li>Internal notes are never shown to customers.</li>
-            </ul>
-          </div>
-          <div style={{ display: "grid", gap: 20, alignContent: "start" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="about-badge"
-              src="/brand/logo-full.jpg"
-              width={1536}
-              height={1024}
-              alt="Legal Core Solutions logo: Advocate Service to the Public. Expert legal support, professional guidance, effective representation, timely service, reliable and transparent. Trust, integrity, justice."
-            />
-            <div className="card">
-              <span className="label">Start here</span>
-              <h3>Have a legal requirement?</h3>
-              <p className="muted">Submit a request online. You do not need an account.</p>
-              <Link className="btn" href="/request">
-                Submit a request
-              </Link>
-              <Link href="/how-it-works">How it works →</Link>
+        <div className="wrap about-svc">
+          {GROUPS.map((g) => (
+            <div className="card" key={g.aud}>
+              <h2>{g.title}</h2>
+              <ul className="about-list">
+                {servicesFor(g.aud)
+                  .filter((s) => s.slug !== "other")
+                  .map((s) => (
+                    <li key={s.slug}>
+                      <Link href={`/services/${s.slug}`}>
+                        <b>{s.name}</b>
+                      </Link>
+                      <span className="muted">{s.short}</span>
+                    </li>
+                  ))}
+              </ul>
+              <Link href={g.path}>See all →</Link>
             </div>
-          </div>
+          ))}
         </div>
       </section>
-      <section className="blk">
-        <div className="wrap">
-          <div className="sec-head">
-            <span className="label">Where we serve</span>
-            <h2>Our locations</h2>
-          </div>
-          <BranchTiles />
+      <section className="blk" style={{ paddingTop: 0 }}>
+        <div className="wrap prose" style={{ maxWidth: "68ch" }}>
+          <h2>Good to know</h2>
+          <ul>
+            <li>We do not give legal advice. Advice and court work come only from an advocate of your choice.</li>
+            <li>You can write to us in your own language, and you do not need an account to send a request.</li>
+          </ul>
+          <p>
+            <Link className="btn" href="/request">
+              Submit a request
+            </Link>{" "}
+            <Link className="btn ghost" href="/disclaimer">
+              Legal disclaimer
+            </Link>
+          </p>
         </div>
       </section>
     </>

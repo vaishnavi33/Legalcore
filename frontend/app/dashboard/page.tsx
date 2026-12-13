@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { PriorityPill, StatusPill } from "@/components/Blocks";
+import InfoBanner from "@/components/InfoBanner";
 import RequireUser from "@/components/RequireUser";
 import {
   api,
@@ -45,7 +46,7 @@ function actionsFor(user: User): [string, string][] {
     out.push(["Submit drafting request", "/lawyers/drafting"], ["Submit research request", "/lawyers/research"], ["Submit document preparation request", "/lawyers/documents"]);
   if (isBusiness(user))
     out.push(["Submit business legal request", "/businesses/support"], ["Business agreements", "/businesses/agreements"], ["Employment documentation", "/businesses/employment"]);
-  out.push(["Submit a legal request", "/individuals/request"], ["Ask for a legal opinion", "/individuals/legal-opinion"]);
+  out.push(["Submit a legal request", "/individuals/request"], ["Not sure? Describe your situation", "/individuals/legal-query"]);
   return out;
 }
 
@@ -480,9 +481,17 @@ function Dashboard({ user }: { user: User }) {
               Reports and admin
             </Link>
           )}
+          <Link className="btn ghost" href="/account">
+            My account
+          </Link>
           <NewRequestMenu user={user} />
         </div>
       </div>
+      {!staff && (
+        <InfoBanner id="dash-help" tone="help" title="Your dashboard">
+          Every request you send while signed in is saved here with its full history: status changes, messages and documents. Open a request to reply to our team or add papers.
+        </InfoBanner>
+      )}
       <div className="tabs" role="tablist">
         {tabs.map(([k, label]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>

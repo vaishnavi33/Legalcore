@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { isAdmin, isManager, isStaff } from "@/lib/api";
 import { ROLE_LABELS } from "@/lib/content";
-import { NAV, UTILITY } from "@/lib/nav";
-import { ACCOUNTS_ENABLED } from "@/lib/site";
-import { Chevron, Logo, SearchIcon } from "./Icons";
+import { MAIN_LINKS, MEGA, RESOURCES } from "@/lib/nav";
+import { ACCOUNTS_ENABLED, SIGNIN_ENABLED } from "@/lib/site";
+import DisplayPrefs from "./DisplayPrefs";
+import { BookIcon, BuildingIcon, ChecklistIcon, Chevron, Logo, PersonIcon, QuestionIcon, ScaleIcon, SearchIcon, ShieldIcon } from "./Icons";
+import LanguageSwitcher from "./LanguageSwitcher";
 import SiteSearch from "./SiteSearch";
 import { useUser } from "./UserProvider";
 
@@ -19,6 +21,8 @@ function Dropdown({
   children,
   right,
   current,
+  mega,
+  res,
 }: {
   id: string;
   title: React.ReactNode;
@@ -27,6 +31,8 @@ function Dropdown({
   children: React.ReactNode;
   right?: boolean;
   current?: boolean;
+  mega?: boolean;
+  res?: boolean;
 }) {
   return (
     <div className={`dd${open ? " open" : ""}${right ? " right" : ""}${current ? " cur" : ""}`}>
@@ -34,18 +40,20 @@ function Dropdown({
         {title}
         <Chevron />
       </button>
-      <div className="panel" id={id} hidden={!open}>
+      <div className={`panel${mega ? " mega" : ""}${res ? " res" : ""}`} id={id} hidden={!open}>
         {children}
       </div>
     </div>
   );
 }
 
+const ICONS = { lawyer: <ScaleIcon />, individual: <PersonIcon />, business: <BuildingIcon /> };
+const RES_ICONS = { book: <BookIcon size={22} />, list: <ChecklistIcon size={22} />, faq: <QuestionIcon size={22} />, shield: <ShieldIcon /> };
+
 export default function Header() {
   const [openDd, setOpenDd] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
   const nav = useRef<HTMLElement>(null);
   const { user, logout } = useUser();
 
@@ -80,23 +88,6 @@ export default function Header() {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <div className="topbar">
-        <div className="wrap topbar-in">
-          <span className="tagline">Your legal work. Simplified.</span>
-          <nav aria-label="Site">
-            {UTILITY.map(([t, h]) => (
-              <Link key={h} href={h} aria-current={here(h) ? "page" : undefined}>
-                {t}
-              </Link>
-            ))}
-            {ACCOUNTS_ENABLED && (
-              <Link href="/track-request" aria-current={here("/track-request") ? "page" : undefined}>
-                Track Request
-              </Link>
-            )}
-          </nav>
-        </div>
-      </div>
       <div className="wrap bar">
         <Link className="brand" href="/" aria-label="Legal Core Solutions home">
           <Logo />
@@ -105,42 +96,79 @@ export default function Header() {
             <small>Legal support &amp; coordination</small>
           </span>
         </Link>
+        <div className="bar-tools mobile-bar">
+          <DisplayPrefs />
+          <LanguageSwitcher compact />
+        </div>
         <button className="burger" aria-expanded={menuOpen} aria-controls="menu" onClick={() => setMenuOpen((m) => !m)}>
-          {menuOpen ? "Close" : "Menu"}
+          <span className="burger-lines" aria-hidden="true" />
+          <span className="burger-label">{menuOpen ? "Close" : "Menu"}</span>
         </button>
         <nav className={`menu${menuOpen ? " show" : ""}`} id="menu" aria-label="Main" ref={nav}>
           <div className="mobile-only" style={{ paddingBlock: 6 }} hidden={!menuOpen}>
             <SiteSearch onGo={close} />
           </div>
-          <div className="mobile-only util" hidden={!menuOpen}>
-            {UTILITY.map(([t, h]) => (
-              <Link key={h} href={h} onClick={close}>
-                {t}
+          <Dropdown id="dd-services" title="Services" mega open={openDd === "services"} onToggle={() => toggle("services")} current={["/services", "/lawyers", "/individuals", "/businesses", "/locations"].some(here)}>
+            <div className="mega-cols">
+              {MEGA.map((g) => (
+                <div className="mega-col" key={g.href}>
+                  <Link className="mega-head" href={g.href} onClick={close}>
+                    <span className="mega-ico">{ICONS[g.icon]}</span>
+                    <span>
+                      <b>{g.title}</b>
+                      <small>{g.hint}</small>
+                    </span>
+                  </Link>
+                  {g.items.map(([t, h]) => (
+                    <Link key={h} href={h} onClick={close}>
+                      {t}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div className="mega-foot">
+              <Link href="/services" onClick={close}>
+                All services →
+              </Link>
+              <Link href="/locations" onClick={close}>
+                Our Locations →
+              </Link>
+              {ACCOUNTS_ENABLED && (
+                <Link href="/track-request" onClick={close}>
+                  Track Request →
+                </Link>
+              )}
+            </div>
+          </Dropdown>
+          <Dropdown id="dd-res" title="Resources" res open={openDd === "res"} onToggle={() => toggle("res")} current={["/knowledge", "/faq", "/checklists", "/disclaimer"].some(here)}>
+            {RESOURCES.map((r) => (
+              <Link key={r.href} className="res-item" href={r.href} onClick={close}>
+                {RES_ICONS[r.icon]}
+                <span>
+                  <b>{r.title}</b>
+                  <small>{r.hint}</small>
+                </span>
               </Link>
             ))}
-          </div>
-          {NAV.map((g, i) => (
-            <Dropdown
-              key={g.title}
-              id={`dd${i}`}
-              title={g.title}
-              open={openDd === g.title}
-              onToggle={() => toggle(g.title)}
-              current={here(g.all[1])}
-            >
-              {g.items.map(([t, h]) => (
-                <Link key={t} href={h} onClick={close}>
-                  {t}
-                </Link>
-              ))}
-              <Link className="all" href={g.all[1]} onClick={close}>
-                {g.all[0]} →
-              </Link>
-            </Dropdown>
+          </Dropdown>
+          {MAIN_LINKS.map(([t, h]) => (
+            <Link key={h} href={h} onClick={close} aria-current={here(h) ? "page" : undefined}>
+              {t}
+            </Link>
           ))}
+          <Link className="mobile-only-link" href="/feedback" onClick={close}>
+            Feedback
+          </Link>
           <Link className="search-link" href="/search" aria-label="Search">
             <SearchIcon />
           </Link>
+          <span className="prefs-desk">
+            <DisplayPrefs />
+          </span>
+          <span className="lang-desk">
+            <LanguageSwitcher compact />
+          </span>
           {user ? (
             <Dropdown
               id="dd-user"
@@ -162,6 +190,9 @@ export default function Header() {
               </div>
               <Link href="/dashboard" onClick={close}>
                 My dashboard
+              </Link>
+              <Link href="/account" onClick={close}>
+                My account
               </Link>
               <Link href="/dashboard?tab=mine" onClick={close}>
                 My requests
@@ -189,18 +220,25 @@ export default function Header() {
                 className="all"
                 onClick={async () => {
                   close();
-                  await logout();
-                  router.push("/");
+                  await logout("/");
                 }}
               >
                 Sign out
               </button>
             </Dropdown>
-          ) : ACCOUNTS_ENABLED ? (
-            <Link className="signin" href={`/login${pathname && pathname !== "/" && pathname !== "/login" ? `?next=${encodeURIComponent(pathname)}` : ""}`}>
-              Sign In
-            </Link>
+          ) : SIGNIN_ENABLED ? (
+            <span className="auth-btns">
+              <Link className="signin" href={`/login${pathname && !["/", "/login", "/register", "/forgot-password"].includes(pathname) ? `?next=${encodeURIComponent(pathname)}` : ""}`}>
+                Sign In
+              </Link>
+              <Link className="register mobile-only-link" href="/register">
+                Register
+              </Link>
+            </span>
           ) : null}
+          <Link className="btn gold nav-cta" href="/request" onClick={close}>
+            Submit a request
+          </Link>
         </nav>
       </div>
     </header>

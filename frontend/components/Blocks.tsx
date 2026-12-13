@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ACCOUNTS_ENABLED } from "@/lib/site";
+import { ACCOUNTS_ENABLED, SIGNIN_ENABLED } from "@/lib/site";
 import { ARTICLES, type Article } from "@/lib/articles";
 import { BRANCHES, PRIORITY_LABELS, type ServiceInfo } from "@/lib/content";
 import { BuildingIcon, PersonIcon, ScaleIcon } from "./Icons";
@@ -45,7 +45,7 @@ export function Fork() {
           <PersonIcon />
         </span>
         <h3>For Individuals</h3>
-        <p>Legal opinions and consultations from qualified advocates, legal notices, agreements and help with property papers.</p>
+        <p>Legal notices, agreements, property papers and help reading and organising documents.</p>
         <span className="go">Get legal help →</span>
       </Link>
       <Link className="path biz" href="/businesses">
@@ -82,7 +82,6 @@ export function ServiceCards({ list, hrefFor }: { list: ServiceInfo[]; hrefFor?:
           <WhoTags who={s.who} />
           <h3>{s.name}</h3>
           <p className="muted">{s.short}</p>
-          {s.advocate && <span className="note">Handled by a qualified advocate</span>}
           <span className="more">Learn more →</span>
         </Link>
       ))}
@@ -106,13 +105,13 @@ export function BranchTiles() {
 }
 
 export const PROCESS: [string, string][] = [
-  ["Submit your request", ACCOUNTS_ENABLED ? "Use the online form, with or without an account. Attach whatever papers you have." : "Use the online form. No account needed. Attach whatever papers you have."],
+  ["Submit your request", SIGNIN_ENABLED ? "Use the online form, with or without an account. Attach whatever papers you have." : "Use the online form. No account needed. Attach whatever papers you have."],
   ["Request received", ACCOUNTS_ENABLED ? "You get a reference number straight away. Keep it to track your request." : "You get a reference number straight away. Quote it when you call or WhatsApp us."],
   ["Initial screening", "Our team reads your request to understand what is needed."],
   ["Information and document review", "We check the documents and ask for anything missing."],
   ["Professional assignment", "Staff allocate the work to a suitable professional, after a conflict-of-interest check."],
   ["Work in progress", "The drafting, research or documentation work is done."],
-  ["Advocate review, where applicable", "Opinions, advice and other legal content are reviewed by a qualified advocate."],
+  ["Legal review, where applicable", "Where the work contains legal content, it is checked by an advocate before it is released."],
   ["Final quality check", "We check the work for completeness and accuracy before it is released."],
   ["Completion and delivery", "You receive the final documents and can ask for revisions."],
 ];
@@ -146,7 +145,7 @@ export function ArticleCards({ list = ARTICLES }: { list?: Article[] }) {
   );
 }
 
-export function Band({ title = "Not sure which service you need?", text = "Describe your situation. Our team will review it and route it to the right service and professional.", href = "/individuals/legal-query", cta = "Describe your situation" }: { title?: string; text?: string; href?: string; cta?: string }) {
+export function Band({ title = "Not sure which service you need?", text = "Describe your situation. Our team will review it and tell you which service fits.", href = "/individuals/legal-query", cta = "Describe your situation" }: { title?: string; text?: string; href?: string; cta?: string }) {
   return (
     <section className="blk">
       <div className="wrap">

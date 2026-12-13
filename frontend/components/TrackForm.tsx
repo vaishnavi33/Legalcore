@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { api, ApiError, type Doc, fmtDate, fmtSize, upload } from "@/lib/api";
 import { DOC_KIND_LABELS } from "@/lib/content";
+import { SIGNIN_ENABLED } from "@/lib/site";
 import FileUploader from "./FileUploader";
 import Timeline, { PREVIEW_STEPS, type Step } from "./Timeline";
 
@@ -225,12 +226,12 @@ export default function TrackForm() {
             <p>
               {ch.sent_to.length
                 ? `We have sent a 6-digit code to your ${ch.sent_to.join(" and ")}.`
-                : "Messages could not be sent from this demonstration site, so the code is shown below."}{" "}
+                : "We could not send the code by message just now, so it is shown below."}{" "}
               It expires in {Math.round(ch.expires_in / 60)} minutes.
             </p>
             {ch.demo_code && (
               <p className="banner">
-                Demo only: your code is <b className="mono">{ch.demo_code}</b>
+                Your code is <b className="mono">{ch.demo_code}</b>
               </p>
             )}
             <div className="field" style={{ maxWidth: 260 }}>
@@ -257,7 +258,9 @@ export default function TrackForm() {
         <span className="label">What you will see</span>
         <Timeline steps={PREVIEW_STEPS} />
         <p className="note">
-          For your privacy, we show request details only after you enter a one-time code. If you have an account, sign in to see full details and documents.
+          {SIGNIN_ENABLED
+            ? "For your privacy, we show request details only after you enter a one-time code. If you have an account, sign in to see full details and documents."
+            : "For your privacy, we show request details only after you enter a one-time code."}
         </p>
       </div>
     </div>

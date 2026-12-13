@@ -25,6 +25,7 @@ def user_out(u: User) -> UserOut:
         lawyer_status=lp.verification_status if lp else None,
         enrolment_number=lp.enrolment_number if lp else None,
         is_active=u.is_active,
+        created_at=u.created_at,
     )
 
 

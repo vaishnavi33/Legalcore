@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,6 +17,9 @@ class Settings(BaseSettings):
 
     environment: str = "development"  # development | staging | production
     database_url: str = "postgresql+psycopg://legalcore:legalcore@localhost:5432/legalcore"
+    # When set (docker-compose passes it in) and DATABASE_URL has no password, it is put into DATABASE_URL, safely encoded, so the API always
+    # uses the same password as the database container, even if it has characters such as @ : / # %.
+    postgres_password: str = ""
     secret_key: str = Field(default="change-me-in-production-please-use-64-random-chars")
     access_token_minutes: int = 60 * 12
     cookie_name: str = "lc_session"
@@ -49,6 +52,10 @@ class Settings(BaseSettings):
     # Defaults to the Legal Core Solutions script (legalcoresolutions8@gmail.com). Set OWNER_ALERT_WEBHOOK to another URL to
     # override, or to "off" to turn it off. Left blank (as in a .env copied from .env.example), the default is used.
     owner_alert_webhook: str = OWNER_ALERT_WEBHOOK_DEFAULT
+    # Where website feedback goes (the "Send feedback" form). Saved in the Feedback tab of the Google Sheet as well.
+    feedback_email: str = "legalcoresolutions8@gmail.com"
+    # The address the Google Apps Script already emails for every form (NOTIFY_EMAIL in the script).
+    webhook_notify_email: str = "legalcoresolutions8@gmail.com"
     # Public address of the website, used for the "open in admin" link in owner alerts, e.g. https://legalcore.in
     public_site_url: str = ""
     sms_provider: str = ""  # not yet integrated; reserved for an Indian SMS gateway (DLT-registered templates)
@@ -85,6 +92,17 @@ class Settings(BaseSettings):
             if v.startswith(prefix):
                 return "postgresql+psycopg://" + v[len(prefix):]
         return v
+
+    @model_validator(mode="after")
+    def _db_password(self):
+        # Only fills in an address that has no password of its own, so a full DATABASE_URL (Render, Neon) is never changed.
+        if self.postgres_password and self.database_url.startswith("postgresql"):
+            from sqlalchemy.engine import make_url
+
+            url = make_url(self.database_url)
+            if url.password is None:
+                self.database_url = url.set(password=self.postgres_password).render_as_string(hide_password=False)
+        return self
 
     @property
     def is_production(self) -> bool:

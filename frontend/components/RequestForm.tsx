@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ApiError, earliestNeededBy, fmtDay, isLawyer, upload } from "@/lib/api";
 import { AUDIENCES, type Aud, servicesFor, TOPICS } from "@/lib/content";
-import { ACCOUNTS_ENABLED, SITE, telHref, waHref } from "@/lib/site";
+import { ACCOUNTS_ENABLED, SIGNIN_ENABLED, SITE, telHref, waHref } from "@/lib/site";
 import FileUploader from "./FileUploader";
 import KeepReady from "./KeepReady";
 import { useUser } from "./UserProvider";
@@ -211,7 +211,7 @@ export default function RequestForm({
               Submit another request
             </button>
           </div>
-          {ACCOUNTS_ENABLED && !done.linked_to_account && (
+          {SIGNIN_ENABLED && !done.linked_to_account && (
             <p className="note">
               Optional: <Link href="/register">create an account</Link> to see future requests, messages and documents in one place.
             </p>
@@ -228,7 +228,7 @@ export default function RequestForm({
         <h2>{title}</h2>
         <p className="muted">
           No account needed. Fields marked <span aria-hidden="true">*</span>
-          <span className="sr-only">with an asterisk</span> are required. You may write in English or Telugu.
+          <span className="sr-only">with an asterisk</span> are required. You may write in any language you are comfortable with.
         </p>
       </div>
       <form onSubmit={submit} noValidate>
@@ -309,7 +309,12 @@ export default function RequestForm({
               <input id="f-due" data-f="due" type="date" min={minDate || undefined} value={f.due} onChange={set("due")} aria-describedby="h-due" aria-invalid={errs.due ? true : undefined} />
               <span className="note" id="h-due">
                 {NEEDED_BY_HELP}
-                {minDate && ` The earliest date you can choose is ${fmtDay(minDate)}.`}
+                {minDate && (
+                  <>
+                    {" "}
+                    <span>The earliest date you can choose is</span> <b translate="no">{fmtDay(minDate)}</b>
+                  </>
+                )}
               </span>
               {err("due")}
             </div>
@@ -382,7 +387,7 @@ export default function RequestForm({
           <label className="check" htmlFor="f-ok">
             <input type="checkbox" id="f-ok" data-f="consent" checked={consent} onChange={(e) => (setConsent(e.target.checked), setErrs({ ...errs, consent: undefined }))} />
             <span>
-              I have read the <Link href="/privacy">Privacy Notice</Link>. I agree that Legal Core Solutions may use the details and documents I provide to handle
+              I have read the <Link href="/privacy">Privacy Policy</Link>. I agree that Legal Core Solutions may use the details and documents I provide to handle
               this request and contact me about it. *
             </span>
           </label>
@@ -398,7 +403,7 @@ export default function RequestForm({
           <button className="btn" type="submit" disabled={progress != null}>
             {progress != null ? "Submitting…" : "Submit request"}
           </button>
-          {ACCOUNTS_ENABLED && !user && (
+          {SIGNIN_ENABLED && !user && (
             <span className="note">
               Have an account? <Link href="/login">Sign in</Link> to keep your requests together. It is optional.
             </span>

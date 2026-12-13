@@ -1,0 +1,30 @@
+# Production add-on for one server (for example AWS Lightsail, Mumbai). Used together with docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# deploy/configure.sh writes COMPOSE_FILE into .env, so plain "docker compose ..." picks this file up by itself.
+# Caddy answers on ports 80 and 443, gets free HTTPS certificates from Let's Encrypt and renews them by itself.
+services:
+  web:
+    # Only Caddy is reachable from the internet; the website is no longer published on port 3000.
+    ports: !reset []
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env, for example legalcore.in}
+      # Other domains that redirect to DOMAIN, space-separated, e.g. "legalcore.com www.legalcore.com"
+      ALIAS_DOMAINS: ${ALIAS_DOMAINS:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+
+volumes:
+  caddy_data:
+  caddy_config:

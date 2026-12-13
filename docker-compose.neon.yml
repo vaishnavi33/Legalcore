@@ -1,0 +1,11 @@
+# Optional: use a Neon (hosted Postgres) database instead of the db container on the server.
+# Add it after docker-compose.prod.yml. deploy/configure.sh does this when you answer "yes" to Neon:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.prod.yml:docker-compose.neon.yml
+# The API then uses DATABASE_URL from .env (the Neon connection string, with ?sslmode=require).
+services:
+  db:
+    # Not started: it only runs when the "local-db" profile is asked for.
+    profiles: ["local-db"]
+  api:
+    environment: !reset {}
+    depends_on: !reset {}

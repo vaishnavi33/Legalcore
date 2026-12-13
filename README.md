@@ -17,7 +17,7 @@ Everyone uses one sign-in. Staff see their branch's work queue and admins see ev
 | Database | PostgreSQL 16 | Docker volume `pgdata` |
 | Documents | Private disk storage behind an authorised download endpoint (switch to S3 later) | Docker volume `uploads` |
 
-The design and the reasons behind it are in [documentation/architecture.md](documentation/architecture.md). The steps to put the platform online are in [documentation/deployment.md](documentation/deployment.md).
+The design and the reasons behind it are in [documentation/architecture.md](documentation/architecture.md). The steps to put the platform online are in [documentation/deployment.md](documentation/deployment.md); for AWS Lightsail (Mumbai) with automatic HTTPS, follow [documentation/deploy-lightsail.md](documentation/deploy-lightsail.md).
 
 ## Free online preview
 
@@ -29,7 +29,41 @@ Alternatively, create one Render **Web Service** from this repository with the *
 
  It loads fictional demo users and shows a demo banner, so use it for trying things out only. Set `DEMO_PASSWORD` in the Render dashboard (never in the repository). Free services sleep when nobody visits, and the first page after a while takes about a minute to load.
 
-## Run it on your computer
+## Run it with Docker on your computer
+
+Easiest: one container with everything inside (data is lost when it stops, like the free preview).
+
+```bash
+docker build -t legalcore .
+docker run --rm -p 10000:10000 -e COOKIE_SECURE=false legalcore
+# open http://localhost:10000
+```
+
+Or the full setup with its own database (`docker-compose.yml`):
+
+```bash
+cp .env.example .env
+# In .env, for your own computer: ENVIRONMENT=development, COOKIE_SECURE=false, CORS_ORIGINS=["http://localhost:3000"],
+# and set SECRET_KEY (python3 -c "import secrets; print(secrets.token_urlsafe(48))") and POSTGRES_PASSWORD.
+# docker compose builds the API's database address from POSTGRES_PASSWORD, so DATABASE_URL in .env is not needed here.
+# Postgres keeps the password it was first created with: after changing POSTGRES_PASSWORD, run "docker compose down -v" once.
+docker compose up -d --build
+docker compose ps            # api should say "healthy"
+# open http://localhost:3000
+```
+
+If a form says "Legal Core Solutions is starting up" for more than a minute, the website cannot reach the API:
+
+```bash
+docker compose ps                 # is "api" running and healthy, or restarting?
+docker compose logs --tail=50 api # the reason, for example "SECRET_KEY must be set" or a database password error
+docker compose up -d --build      # start again after fixing .env
+```
+
+With ENVIRONMENT=production the API refuses to start without a long SECRET_KEY, on purpose.
+COOKIE_SECURE=true (the default) needs https, so on plain http://localhost sign-in only stays if it is false.
+
+## Run it on your computer (without Docker)
 
 You need Python 3.12+, Node 22+ and PostgreSQL 16.
 
@@ -86,6 +120,9 @@ GitHub Actions runs the backend tests against PostgreSQL and type-checks and bui
 - **Advocate verification.** Admins check enrolment numbers against the State Bar Council roll in Admin, Advocate verification. A submitted number is never treated as proof.
 - **Head office contact and grievance officer.** Set `NEXT_PUBLIC_CONTACT_*` and `NEXT_PUBLIC_GRIEVANCE_*` (see `.env.example`).
 - **New-request emails to the owner.** Easiest: deploy `documentation/google-apps-script.js` as a Google Apps Script web app and set `OWNER_ALERT_WEBHOOK` to its `/exec` URL. Every form becomes a row in your Google Sheet (tabs Requests, Registrations, Follow-ups), files go to Google Drive, and email is optional (no SMTP needed). Or set `SMTP_*` and `OWNER_ALERT_EMAILS`. Every form a customer fills in is emailed with all its details: new requests from every lawyer, individual and business page, new account registrations, and messages or files a customer adds to a request later. Files are attached (up to `OWNER_ALERT_ATTACH_MB`) and Reply-To is the customer.
+- **Emails to customers (sign-in codes, password resets, request updates).** Without SMTP (Render's free plan blocks it), these are sent from the owner's Gmail by version 2 of the Google Apps Script. The website asks the script for its version and only uses it for customer emails when it is version 2, so update the deployed script (see the top of `documentation/google-apps-script.js`). Until then, "Sign in with a one-time code" is hidden and "Forgot password?" asks people to call.
+- **Website feedback.** The Send feedback form saves each message in the database, adds a row to the Feedback tab of the Google Sheet (emailed to the owner by the script), and emails `FEEDBACK_EMAIL` when that is a different address. Admins can list it at `/api/v1/admin/feedback`.
+- **Languages.** The language button shows the site in English, Telugu, Hindi, Urdu (right to left), Kannada, Tamil or Malayalam. Translations are in `frontend/lib/translations.ts`, keyed by the English text; detailed legal pages (articles, privacy, terms) stay in English with a note.
 - **Email, virus scanning.** Set `SMTP_*` and `CLAMD_HOST`. Admin, System shows what is set up and logs every notification attempt with its real result.
 - **Knowledge Centre articles.** Edit `frontend/lib/articles.ts`. Articles show "Awaiting review by a qualified advocate" until `reviewedBy` is filled in.
 - **Staff accounts and roles.** Admin, People and roles.

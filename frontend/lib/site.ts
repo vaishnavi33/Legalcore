@@ -9,11 +9,19 @@ export const SITE = {
   grievanceEmail: process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL || "legalcoresolutions8@gmail.com",
 };
 
-// Customer accounts and request tracking (Sign In, Register, Track Request, the "Open/Track this request" links).
-// Off while the site runs without a lasting database: accounts and request statuses would vanish on every restart.
-// To turn them back on, set NEXT_PUBLIC_ENABLE_ACCOUNTS=true where the site is built (for example in Render's
-// environment settings) and redeploy, or change the fallback below to true. No code was removed.
+// Customer accounts and request tracking (Sign In, Register, Track Request, My account, request history).
+// Off for now (owner's decision, 2026-12-13): no sign-up, sign-in or Track Request on the public site.
+// After a request is sent, the customer sees the head office phone and WhatsApp instead of a tracking link.
+// Staff still sign in at /login. To show them, set NEXT_PUBLIC_ENABLE_ACCOUNTS=true where the site is built and redeploy.
 export const ACCOUNTS_ENABLED = process.env.NEXT_PUBLIC_ENABLE_ACCOUNTS === "true";
+
+// Keep public login and registration links hidden until the client portal is ready.
+export const PUBLIC_AUTH_LINKS_ENABLED = false;
+
+// Sign In and Create account buttons and links everywhere on the site (header, footer, forms, search, FAQ wording).
+// Hidden for now (2026-12-11). Guest tracking still works, and staff can still open /login directly.
+// To show them again, set PUBLIC_AUTH_LINKS_ENABLED to true above, or NEXT_PUBLIC_SHOW_SIGNIN=true where the site is built.
+export const SIGNIN_ENABLED = ACCOUNTS_ENABLED && (PUBLIC_AUTH_LINKS_ENABLED || process.env.NEXT_PUBLIC_SHOW_SIGNIN === "true");
 
 // Digits only, for tel: links.
 export const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, "")}`;

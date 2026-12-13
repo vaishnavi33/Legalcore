@@ -28,7 +28,6 @@ export const NAV: NavGroup[] = [
       ["Agreement Drafting", "/services/agreement-drafting"],
       ["Legal Notices", "/services/legal-notices"],
       ["Document Assistance", "/services/document-assistance"],
-      ["Advocate Consultation", "/services/advocate-consultation"],
       ["Other Services", "/services/other"],
     ],
     all: ["All services", "/services"],
@@ -40,7 +39,7 @@ export const NAV: NavGroup[] = [
   },
   {
     title: "For Individuals",
-    items: [...pick("individual", ["request", "legal-opinion", "legal-notice", "agreement", "property", "document-review", "consultation"]), ...TRACK],
+    items: [...pick("individual", ["request", "legal-notice", "agreement", "property", "document-review", "legal-query"]), ...TRACK],
     all: ["Help for individuals", "/individuals"],
   },
   {
@@ -58,4 +57,31 @@ export const UTILITY: Item[] = [
   ["How It Works", "/how-it-works"],
   ["Knowledge Centre", "/knowledge"],
   ["Contact Us", "/contact"],
+];
+
+// The simpler header (hanish_UI): one "Services" menu grouped by who it is for, then a few plain links.
+export interface MegaGroup {
+  title: string;
+  hint: string;
+  href: string;
+  icon: "lawyer" | "individual" | "business";
+  items: Item[];
+}
+export const MEGA: MegaGroup[] = [
+  { title: "For Lawyers", hint: "Drafting and research support", href: "/lawyers", icon: "lawyer", items: pick("lawyer", ["drafting", "research", "documents", "case-preparation"]) },
+  { title: "For Individuals", hint: "Notices, agreements and papers", href: "/individuals", icon: "individual", items: pick("individual", ["legal-notice", "agreement", "property", "document-review"]) },
+  { title: "For Businesses", hint: "Contracts and documentation", href: "/businesses", icon: "business", items: pick("business", ["agreements", "contracts", "employment", "support"]) },
+];
+export const MAIN_LINKS: Item[] = [
+  ["How It Works", "/how-it-works"],
+  ["About Us", "/about"],
+  ["Contact Us", "/contact"],
+];
+
+// Free, general information (no advertising): the Resources menu.
+export const RESOURCES: { title: string; hint: string; href: string; icon: "book" | "list" | "faq" | "shield" }[] = [
+  { title: "Knowledge Centre", hint: "Plain-language guides to common legal topics", href: "/knowledge", icon: "book" },
+  { title: "Document checklists", hint: "What papers to gather before you start", href: "/checklists", icon: "list" },
+  { title: "Questions and answers", hint: "How requests, tracking and privacy work", href: "/faq", icon: "faq" },
+  { title: "Legal disclaimer", hint: "What we are, and what we are not", href: "/disclaimer", icon: "shield" },
 ];

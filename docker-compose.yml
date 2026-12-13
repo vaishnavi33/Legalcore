@@ -21,11 +21,23 @@ services:
     build: ./backend
     restart: unless-stopped
     env_file: .env
+    environment:
+      # Always talk to the db container above with the same POSTGRES_PASSWORD it was created with. The API puts the
+      # password into this address itself (safely encoded), so DATABASE_URL in .env is not used here.
+      DATABASE_URL: postgresql+psycopg://legalcore@db:5432/legalcore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     depends_on:
       db:
         condition: service_healthy
     volumes:
       - uploads:/data/uploads
+    # "docker compose ps" shows "healthy" once the API answers. If it keeps restarting, run "docker compose logs api".
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
 
   web:
     build:
@@ -35,11 +47,13 @@ services:
         NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
         NEXT_PUBLIC_CONTACT_WHATSAPP: ${NEXT_PUBLIC_CONTACT_WHATSAPP:-}
         NEXT_PUBLIC_ENABLE_ACCOUNTS: ${NEXT_PUBLIC_ENABLE_ACCOUNTS:-}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
     restart: unless-stopped
     environment:
       API_URL: http://api:8000
     depends_on:
-      - api
+      api:
+        condition: service_healthy
     ports:
       - "3000:3000"
 

@@ -8,7 +8,8 @@ interface Ctx {
   loading: boolean;
   refresh: () => Promise<User | null>;
   setUser: (u: User | null) => void;
-  logout: () => Promise<void>;
+  /** Signs out. With a page address, goes there with a full page load (clears every screen's state). */
+  logout: (goTo?: string) => Promise<void>;
 }
 
 const UserContext = createContext<Ctx>({ user: null, loading: true, refresh: async () => null, setUser: () => {}, logout: async () => {} });
@@ -30,12 +31,14 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const logout = useCallback(async () => {
+  const logout = useCallback(async (goTo?: string) => {
     try {
       await api("/auth/logout", { method: "POST" });
-    } finally {
-      setUser(null);
+    } catch {
+      /* signed out on this device anyway */
     }
+    if (goTo) window.location.assign(goTo);
+    else setUser(null);
   }, []);
 
   useEffect(() => {

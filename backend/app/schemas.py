@@ -25,25 +25,78 @@ class ORM(BaseModel):
 
 # ---------- auth ----------
 class RegisterIn(BaseModel):
+    """Sign up with a mobile number, an email, or both. At least one is needed to sign in later."""
+
     name: str = Field(min_length=2, max_length=120)
-    mobile: str
+    mobile: str | None = None
     email: EmailStr | None = None
     password: str = Field(min_length=8, max_length=128)
 
     @field_validator("mobile")
     @classmethod
-    def _m(cls, v: str) -> str:
-        return normalize_mobile(v)
+    def _m(cls, v: str | None) -> str | None:
+        return normalize_mobile(v) if v and v.strip() else None
 
     @field_validator("name")
     @classmethod
     def _n(cls, v: str) -> str:
         return v.strip()
 
+    @model_validator(mode="after")
+    def _one(self):
+        if not self.mobile and not self.email:
+            raise ValueError("Enter a mobile number or an email address")
+        return self
+
 
 class LoginIn(BaseModel):
     identifier: str = Field(min_length=3, max_length=254, description="Mobile number or email")
     password: str = Field(min_length=1, max_length=128)
+
+
+class CodeStart(BaseModel):
+    identifier: str = Field(min_length=3, max_length=254, description="Mobile number or email")
+    purpose: str = Field(pattern="^(login|reset)$")
+
+
+class CodeStarted(BaseModel):
+    challenge_id: uuid.UUID
+    sent_to: list[str]
+    expires_in: int
+
+
+class CodeVerify(BaseModel):
+    challenge_id: uuid.UUID
+    code: str = Field(min_length=4, max_length=10)
+    new_password: str | None = Field(default=None, min_length=8, max_length=128)
+
+
+class ProfileIn(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=120)
+    email: EmailStr | None = None
+    mobile: str | None = None
+    current_password: str | None = Field(default=None, max_length=128)
+
+    @field_validator("mobile")
+    @classmethod
+    def _m(cls, v: str | None) -> str | None:
+        return normalize_mobile(v) if v and v.strip() else v
+
+
+class PasswordChange(BaseModel):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+class FeedbackIn(BaseModel):
+    name: str = Field(default="", max_length=120)
+    email: EmailStr | None = None
+    phone: str = Field(default="", max_length=20)
+    category: str = Field(default="General", max_length=40)
+    rating: int | None = Field(default=None, ge=1, le=5)
+    message: str = Field(min_length=5, max_length=4000)
+    page: str = Field(default="", max_length=200)
+    language: str = Field(default="", max_length=8)
 
 
 class BranchBrief(ORM):
@@ -63,6 +116,7 @@ class UserOut(ORM):
     lawyer_status: str | None = None
     enrolment_number: str | None = None
     is_active: bool = True
+    created_at: datetime | None = None
 
 
 # ---------- catalogue ----------
