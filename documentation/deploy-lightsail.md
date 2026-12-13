@@ -87,6 +87,8 @@ It asks three questions:
 
 It creates a file called `.env` with secure random keys and passwords, and **shows the admin password once. Write it down now.**
 
+Sign-up, customer sign-in and Track Request stay hidden on the public site for now (staff still sign in at `/login`). To show them later, add `NEXT_PUBLIC_ENABLE_ACCOUNTS=true` to `.env` and run `bash deploy/start.sh`.
+
 Optional extras (Gmail sending, office hours, grievance officer name) can be added later with `nano .env` (save with Ctrl+O, Enter, exit with Ctrl+X), then `bash deploy/start.sh` again.
 
 ## Step 9. Start the site
