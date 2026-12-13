@@ -25,6 +25,14 @@ read -r -p "Your domain, without www or https (for example legalcore.in): " DOMA
 DOMAIN="$(echo "$DOMAIN" | sed -E 's#^https?://##; s#^www\.##; s#/.*$##' | tr 'A-Z' 'a-z')"
 [ -n "$DOMAIN" ] || { echo "A domain is needed." >&2; exit 1; }
 
+read -r -p "Other domains you own that should open the same site, separated by spaces (Enter for none): " ALIASES
+ALIAS_DOMAINS=""
+for d in $ALIASES; do
+  d="$(echo "$d" | sed -E 's#^https?://##; s#^www\.##; s#/.*$##' | tr 'A-Z' 'a-z')"
+  [ -n "$d" ] && [ "$d" != "$DOMAIN" ] && ALIAS_DOMAINS="$ALIAS_DOMAINS $d www.$d"
+done
+ALIAS_DOMAINS="${ALIAS_DOMAINS# }"
+
 read -r -p "Email address for the first admin sign-in [legalcoresolutions8@gmail.com]: " ADMIN_EMAIL
 ADMIN_EMAIL="${ADMIN_EMAIL:-legalcoresolutions8@gmail.com}"
 
@@ -45,6 +53,7 @@ PG="${OLD_PG:-}"; [ -n "$PG" ] && [ "$PG" != "change-me" ] || PG="$(rand 24)"
 ADMIN_PW="${OLD_ADMIN_PW:-}"; [ -n "$ADMIN_PW" ] || ADMIN_PW="$(rand 9)"
 
 env_set DOMAIN "$DOMAIN"
+env_set ALIAS_DOMAINS "\"$ALIAS_DOMAINS\""
 env_set ENVIRONMENT production
 env_set SECRET_KEY "$SECRET_KEY"
 env_set COOKIE_SECURE true
@@ -66,6 +75,7 @@ fi
 
 echo
 echo "Saved .env (only readable by you). Website address: https://$DOMAIN"
+[ -z "$ALIAS_DOMAINS" ] || echo "These redirect to it: $ALIAS_DOMAINS"
 echo "Database: $([ -n "$NEON_URL" ] && echo 'Neon' || echo 'Postgres on this server')"
 echo
 echo "  First admin sign-in (write this down now, then change it after signing in):"

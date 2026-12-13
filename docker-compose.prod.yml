@@ -12,6 +12,8 @@ services:
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN:?set DOMAIN in .env, for example legalcore.in}
+      # Other domains that redirect to DOMAIN, space-separated, e.g. "legalcore.com www.legalcore.com"
+      ALIAS_DOMAINS: ${ALIAS_DOMAINS:-}
     ports:
       - "80:80"
       - "443:443"

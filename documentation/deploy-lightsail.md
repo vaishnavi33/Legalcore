@@ -48,6 +48,7 @@ Do this now, because it can take anything from a few minutes to a few hours to s
    - If there is more than one A record for `@`, delete the extra ones. Delete any **AAAA** record for `@` too.
 3. For **www**: if there is already a **CNAME** with **Name www** and **Value @**, leave it. If not, add one (Type CNAME, Name `www`, Value `@`).
 4. If GoDaddy shows **Forwarding** set up for the domain, remove it (Forwarding overrides the A record).
+5. **Own a second domain too** (for example both `.in` and `.com`)? Repeat 2 to 4 for it, pointing at the same static IP. The server sends visitors from the second domain to the main one.
 
 Check it from your own computer after some minutes: open <https://dnschecker.org>, type your domain, choose **A**. When most places show your static IP, it is ready.
 
@@ -79,11 +80,12 @@ cd legalcore
 bash deploy/configure.sh
 ```
 
-It asks three questions:
+It asks four questions:
 
 1. **Your domain**: type it without `www` or `https`, for example `legalcore.in`.
-2. **Email for the first admin sign-in**: press Enter to use `legalcoresolutions8@gmail.com`, or type another.
-3. **Use a Neon hosted database?** Press Enter for **No** (recommended, see "Database choice" below).
+2. **Other domains you own**: for example `legalcore.com`, or press Enter for none. They redirect to the main domain.
+3. **Email for the first admin sign-in**: press Enter to use `legalcoresolutions8@gmail.com`, or type another.
+4. **Use a Neon hosted database?** Press Enter for **No** (recommended, see "Database choice" below).
 
 It creates a file called `.env` with secure random keys and passwords, and **shows the admin password once. Write it down now.**
 
